@@ -2,7 +2,8 @@
 <html lang="en" data-theme="dark" data-motion="on">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
   <title>buntatoes.dev — Systems Runtimes, Custom Engines &amp; Zero-Dependency Tools</title>
   <meta name="description" content="Open-source systems projects by buntatoes: Vodka, Bitters, Anvil Browser, Pisco, Cinderboot, EU5 RPC, and RubyLock RPC — engineered in Zig, Rust, Go, C++20, inline assembly, and Ruby." />
   <meta name="theme-color" content="#090b10" />
@@ -115,8 +116,30 @@
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
+
+        <button id="mobileMenuToggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav" title="Menu">
+          <svg class="icon-menu-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg class="icon-menu-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
+
+    <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#projects">Projects</a>
+        <a href="#wikis">Wikis</a>
+        <a href="#stack">Architecture</a>
+        <a href="#notices">Notices</a>
+        <a href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
@@ -196,8 +219,11 @@
             <pre class="terminal-body"><code id="terminalOutput"></code></pre>
             <form id="terminalForm" class="terminal-input-row" autocomplete="off">
               <label class="terminal-prompt-label" for="terminalInput"><span class="t-prompt">$</span></label>
-              <input id="terminalInput" class="terminal-input" type="text" placeholder="Type 'help', 'ls', 'info anvil', 'wiki vodka', 'theme'..." spellcheck="false" aria-label="Interactive terminal command" />
-              <span class="terminal-hint" aria-hidden="true">Enter ↵</span>
+              <input id="terminalInput" class="terminal-input" type="text" placeholder="Type 'help', 'ls', 'info anvil', 'wiki vodka', 'theme'..." spellcheck="false" autocapitalize="none" autocorrect="off" enterkeyhint="send" aria-label="Interactive terminal command" />
+              <button class="terminal-submit-btn" type="submit" aria-label="Run command">
+                <span class="hint-desktop">Enter ↵</span>
+                <span class="hint-mobile">Run ↵</span>
+              </button>
             </form>
           </aside>
         </div>
@@ -572,8 +598,8 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="paletteInput" class="palette-input" type="text" placeholder="Jump to a project, wiki, command, or action..." autocomplete="off" spellcheck="false" />
-        <kbd class="palette-esc">Esc</kbd>
+        <input id="paletteInput" class="palette-input" type="text" placeholder="Jump to a project, wiki, command, or action..." autocomplete="off" spellcheck="false" enterkeyhint="search" />
+        <button id="paletteClose" class="palette-esc" type="button" aria-label="Close command palette">Esc</button>
       </div>
       <div id="paletteList" class="palette-list" role="listbox"></div>
       <div class="palette-footer">

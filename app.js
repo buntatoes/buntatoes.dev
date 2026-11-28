@@ -318,8 +318,66 @@ const LANG_COLORS = {
 let activeFilter = 'all';
 let activeTermKey = 'vodka';
 let motionEnabled = true;
+let shaderNeedsRedraw = true;
 const liveMeta = new Map();
 const accentTarget = { r: 56, g: 189, b: 248 };
+
+function isCoarsePointer() {
+  return (
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(hover: none)').matches
+  );
+}
+
+function isLowPowerMobile() {
+  if (navigator.connection?.saveData) return true;
+  if (!isCoarsePointer()) return false;
+  const mem = typeof navigator.deviceMemory === 'number' ? navigator.deviceMemory : null;
+  const cores = typeof navigator.hardwareConcurrency === 'number' ? navigator.hardwareConcurrency : null;
+  if (mem !== null && mem <= 2) return true;
+  if (cores !== null && cores <= 4) return true;
+  return false;
+}
+
+function syncBodyScrollLock() {
+  const modalOpen = !document.getElementById('projectModal')?.hidden;
+  const paletteOpen = !document.getElementById('commandPalette')?.hidden;
+  document.body.style.overflow = modalOpen || paletteOpen ? 'hidden' : '';
+}
+
+function updateThemeColorMeta(theme) {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute('content', theme === 'light' ? '#f6f8fc' : '#090b10');
+  }
+}
+
+async function copyToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to legacy textarea copy for mobile webviews / non-HTTPS contexts.
+    }
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    ta.style.pointerEvents = 'none';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
 
 function escapeHtml(str) {
   return String(str)
@@ -571,7 +629,8 @@ function initHeroLangBar() {
       btn.setAttribute('aria-pressed', String(activeFilter === filter));
     }
 
-    btn.addEventListener('pointerenter', () => {
+    btn.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
       if (accent) setActiveAccent(accent);
     });
 
@@ -854,34 +913,47 @@ function openModal(projectId) {
   `;
 
   modal.hidden = false;
-  document.body.style.overflow = 'hidden';
+  syncBodyScrollLock();
 }
 
 function closeModal() {
   const modal = document.getElementById('projectModal');
   if (!modal) return;
   modal.hidden = true;
-  document.body.style.overflow = '';
+  syncBodyScrollLock();
 }
 
 function toggleTheme() {
   const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   document.documentElement.dataset.theme = next;
-  localStorage.setItem('buntatoes_theme', next);
+  updateThemeColorMeta(next);
+  shaderNeedsRedraw = true;
+  try {
+    localStorage.setItem('buntatoes_theme', next);
+  } catch {
+    // Ignore storage errors in private mobile browsing modes.
+  }
   return next;
 }
 
 function initTheme() {
-  const saved = localStorage.getItem('buntatoes_theme');
+  let saved = null;
+  try {
+    saved = localStorage.getItem('buntatoes_theme');
+  } catch {
+    saved = null;
+  }
   if (saved === 'light' || saved === 'dark') {
     document.documentElement.dataset.theme = saved;
   }
+  updateThemeColorMeta(document.documentElement.dataset.theme || 'dark');
   const btn = document.getElementById('themeToggle');
   btn?.addEventListener('click', toggleTheme);
 }
 
 function setMotionState(enabled) {
   motionEnabled = enabled;
+  shaderNeedsRedraw = true;
   document.documentElement.dataset.motion = enabled ? 'on' : 'off';
   const btn = document.getElementById('motionToggle');
   if (btn) {
@@ -893,19 +965,81 @@ function setMotionState(enabled) {
 function toggleMotion() {
   const next = !motionEnabled;
   setMotionState(next);
-  localStorage.setItem('buntatoes_motion', next ? 'on' : 'off');
+  try {
+    localStorage.setItem('buntatoes_motion', next ? 'on' : 'off');
+  } catch {
+    // Ignore storage errors in private mobile browsing modes.
+  }
   return next;
 }
 
 function initMotionToggle() {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saved = localStorage.getItem('buntatoes_motion');
-  if (saved === 'off' || (saved === null && prefersReduced)) {
+  let saved = null;
+  try {
+    saved = localStorage.getItem('buntatoes_motion');
+  } catch {
+    saved = null;
+  }
+  if (saved === 'off' || (saved === null && (prefersReduced || isLowPowerMobile()))) {
     setMotionState(false);
   } else {
     setMotionState(true);
   }
   document.getElementById('motionToggle')?.addEventListener('click', toggleMotion);
+}
+
+function initMobileNav() {
+  const toggle = document.getElementById('mobileMenuToggle');
+  const nav = document.getElementById('mobileNav');
+  const header = document.querySelector('.site-header');
+  if (!toggle || !nav) return;
+
+  function setOpen(open) {
+    nav.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+  }
+
+  toggle.addEventListener('click', () => {
+    setOpen(nav.hidden);
+  });
+
+  document.getElementById('paletteTrigger')?.addEventListener('click', () => {
+    if (!nav.hidden) setOpen(false);
+  });
+
+  nav.addEventListener('click', (e) => {
+    const target = e.target;
+    if (target instanceof Element && target.closest('a')) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (nav.hidden) return;
+    const target = e.target;
+    if (header && target instanceof Node && !header.contains(target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !nav.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  window.addEventListener(
+    'resize',
+    () => {
+      if (window.innerWidth > 768 && !nav.hidden) {
+        setOpen(false);
+      }
+    },
+    { passive: true }
+  );
 }
 
 async function hydrateGitHubMetadata() {
@@ -1151,18 +1285,31 @@ function initFluidShader() {
   const uPulse = gl.getUniformLocation(prog, 'u_pulse');
   const uPulsePos = gl.getUniformLocation(prog, 'u_pulsePos');
 
+  const coarse = isCoarsePointer();
   let w = 0;
   let h = 0;
-  function resize() {
-    const scale = Math.min(window.devicePixelRatio || 1, 1.25) * 0.65;
-    w = Math.max(240, Math.floor(window.innerWidth * scale));
-    h = Math.max(180, Math.floor(window.innerHeight * scale));
+  let lastInnerW = 0;
+  let lastInnerH = 0;
+  function resize(force = false) {
+    const iw = window.innerWidth;
+    const ih = window.innerHeight;
+    if (!force && coarse && iw === lastInnerW && Math.abs(ih - lastInnerH) < 160) {
+      return;
+    }
+    lastInnerW = iw;
+    lastInnerH = ih;
+    const scale = coarse
+      ? Math.min(window.devicePixelRatio || 1, 1.2) * 0.42
+      : Math.min(window.devicePixelRatio || 1, 1.25) * 0.65;
+    w = Math.max(200, Math.floor(iw * scale));
+    h = Math.max(160, Math.floor(ih * scale));
     canvas.width = w;
     canvas.height = h;
     gl.viewport(0, 0, w, h);
+    shaderNeedsRedraw = true;
   }
-  window.addEventListener('resize', resize, { passive: true });
-  resize();
+  window.addEventListener('resize', () => resize(false), { passive: true });
+  resize(true);
 
   const state = {
     tx: 0.5,
@@ -1182,6 +1329,7 @@ function initFluidShader() {
   window.addEventListener(
     'pointermove',
     (e) => {
+      if (e.pointerType === 'touch') return;
       const nx = e.clientX / Math.max(window.innerWidth, 1);
       const ny = 1 - e.clientY / Math.max(window.innerHeight, 1);
       state.vx = (nx - state.tx) * 2.2 + state.vx * 0.6;
@@ -1205,12 +1353,18 @@ function initFluidShader() {
 
   let rafId = 0;
   let drewOnce = false;
+  let lastDraw = 0;
+  const minFrameMs = coarse ? 33 : 0;
   const start = performance.now();
 
   function render(now) {
     rafId = requestAnimationFrame(render);
-    if (document.hidden || (!motionEnabled && drewOnce)) return;
+    if (document.hidden) return;
+    if (!motionEnabled && drewOnce && !shaderNeedsRedraw) return;
+    if (minFrameMs && now - lastDraw < minFrameMs && !shaderNeedsRedraw) return;
+    lastDraw = now;
     drewOnce = true;
+    shaderNeedsRedraw = false;
 
     state.mx += (state.tx - state.mx) * 0.085;
     state.my += (state.ty - state.my) * 0.085;
@@ -1268,8 +1422,11 @@ function initReactiveField() {
     [225, 29, 72]
   ];
 
+  const coarse = isCoarsePointer();
   let width = 0;
   let height = 0;
+  let lastInnerW = 0;
+  let lastInnerH = 0;
   let dpr = 1;
   let meshNodes = [];
   let filaments = [];
@@ -1288,7 +1445,7 @@ function initReactiveField() {
 
   function buildScene() {
     // Architectural spring-damper gravity dot mesh
-    const spacing = width < 720 ? 58 : 54;
+    const spacing = coarse ? (width < 720 ? 72 : 64) : width < 720 ? 58 : 54;
     meshNodes = [];
     for (let y = spacing * 0.5; y < height + spacing * 0.5; y += spacing) {
       for (let x = spacing * 0.5; x < width + spacing * 0.5; x += spacing) {
@@ -1305,7 +1462,9 @@ function initReactiveField() {
     }
 
     // Subtle velocity-advected orbital filaments
-    const count = Math.min(72, Math.max(28, Math.floor((width * height) / 26000)));
+    const maxFilaments = coarse ? 28 : 72;
+    const minFilaments = coarse ? 16 : 28;
+    const count = Math.min(maxFilaments, Math.max(minFilaments, Math.floor((width * height) / 26000)));
     filaments = [];
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
@@ -1324,10 +1483,17 @@ function initReactiveField() {
     }
   }
 
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
+  function resize(force = false) {
+    const iw = window.innerWidth;
+    const ih = window.innerHeight;
+    if (!force && coarse && iw === lastInnerW && Math.abs(ih - lastInnerH) < 160) {
+      return;
+    }
+    lastInnerW = iw;
+    lastInnerH = ih;
+    dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.25 : 2);
+    width = iw;
+    height = ih;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     canvas.style.width = `${width}px`;
@@ -1336,13 +1502,13 @@ function initReactiveField() {
     buildScene();
   }
 
-  window.addEventListener('resize', resize, { passive: true });
-  resize();
+  window.addEventListener('resize', () => resize(false), { passive: true });
+  resize(true);
 
   window.addEventListener(
     'pointermove',
     (e) => {
-      if (!motionEnabled) return;
+      if (!motionEnabled || coarse || e.pointerType === 'touch') return;
       if (pointer.active) {
         pointer.vx = (e.clientX - pointer.x) * 0.55 + pointer.vx * 0.45;
         pointer.vy = (e.clientY - pointer.y) * 0.55 + pointer.vy * 0.45;
@@ -1368,7 +1534,7 @@ function initReactiveField() {
         x: e.clientX,
         y: e.clientY,
         radius: 14,
-        maxRadius: 340,
+        maxRadius: coarse ? 260 : 340,
         alpha: 0.52
       });
       if (ripples.length > 4) ripples.shift();
@@ -1378,12 +1544,17 @@ function initReactiveField() {
 
   let rafId = 0;
   let lastTime = performance.now();
+  const minFrameMs = coarse ? 33 : 0;
 
   function frame(now) {
     rafId = requestAnimationFrame(frame);
-    if (document.hidden || !motionEnabled) return;
+    if (document.hidden || !motionEnabled) {
+      lastTime = now;
+      return;
+    }
+    if (minFrameMs && now - lastTime < minFrameMs) return;
 
-    const dt = Math.min(32, now - lastTime) / 16.667;
+    const dt = Math.min(48, now - lastTime) / 16.667;
     lastTime = now;
     const t = now * 0.00042;
     const isLight = document.documentElement.dataset.theme === 'light';
@@ -1742,7 +1913,7 @@ function initCommandPalette() {
         kind: 'Copy',
         accent: p.accent,
         keywords: `copy cmd command build run ${p.id} ${p.name}`.toLowerCase(),
-        run: () => navigator.clipboard?.writeText(p.cmd).catch(() => {})
+        run: () => copyToClipboard(p.cmd)
       });
     }
 
@@ -1859,7 +2030,7 @@ function initCommandPalette() {
 
   function openPalette() {
     backdrop.hidden = false;
-    document.body.style.overflow = 'hidden';
+    syncBodyScrollLock();
     input.value = '';
     selectedIndex = 0;
     renderList('');
@@ -1869,7 +2040,7 @@ function initCommandPalette() {
   function closePalette() {
     if (backdrop.hidden) return;
     backdrop.hidden = true;
-    document.body.style.overflow = '';
+    syncBodyScrollLock();
   }
 
   function runSelected() {
@@ -1880,6 +2051,7 @@ function initCommandPalette() {
   }
 
   trigger?.addEventListener('click', openPalette);
+  document.getElementById('paletteClose')?.addEventListener('click', closePalette);
 
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) {
@@ -1950,6 +2122,7 @@ function initCommandPalette() {
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initMotionToggle();
+  initMobileNav();
   renderTerminal('vodka');
   renderProjects();
   hydrateGitHubMetadata();
@@ -1984,13 +2157,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const copyBtn = target.closest('[data-copy]');
     if (copyBtn instanceof HTMLElement) {
       const text = copyBtn.dataset.copy || '';
-      navigator.clipboard?.writeText(text).then(() => {
+      copyToClipboard(text).then((ok) => {
+        if (!ok) return;
         const orig = copyBtn.textContent;
         copyBtn.textContent = 'Copied';
         setTimeout(() => {
           copyBtn.textContent = orig;
         }, 1400);
-      }).catch(() => {});
+      });
       return;
     }
 
