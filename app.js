@@ -34,6 +34,38 @@ const PROJECTS = [
     ]
   },
   {
+    id: 'anvil-browser',
+    repo: 'buntatoes/anvil-browser',
+    name: 'Anvil Browser',
+    subtitle: 'Custom-Engine Desktop Browser (Proof of Concept)',
+    category: 'browser',
+    langs: ['rust', 'go', 'c++20', 'ts'],
+    featured: true,
+    accent: '#ff6b24',
+    icon: 'assets/anvil-browser.png',
+    release: 'v.28',
+    license: 'Apache-2.0',
+    platforms: 'Windows · Linux (x86_64)',
+    description:
+      'Small experimental desktop browser built mostly from scratch in Rust, Go, C++20, and TypeScript — running its own Forge HTML/layout, Prism CSS, and Cinder JS/WebAssembly engines.',
+    highlights: [
+      '14-crate Rust workspace spanning DOM, CSS cascade, flex/grid/table layout, display-list painting, TrueType/OpenType rasterization, and CPU/OpenGL/Direct3D 11 compositing.',
+      'Custom Forge (HTML/layout), Prism (CSS), and Cinder (JavaScript/WebAssembly + x86-64 compiler) engines with built-in adblock-rust filtering and process sandboxing.',
+      'Clean-room WebM (VP8/Opus) & MP4 media pipeline streaming PCM16 audio directly to native WinMM WaveOut on Windows and ALSA PCM on Linux.'
+    ],
+    deepDetails: [
+      'Stable & testing branches track v.28 (0.28.0); unstable development tracks v.29 (0.29.0) with prebuilt 64-bit Windows and Linux releases.',
+      'Includes custom HTTP/1.1, HTTP/2, TLS, AES/SHA-256/HMAC/HKDF cipher primitives, C++20 native windowing (ui/), and TypeScript built-in pages (frontend/).',
+      'Source code is Apache-2.0; the "Anvil", "Anvil Browser", "Forge", "Cinder", and "Prism" marks and emblem remain All Rights Reserved.'
+    ],
+    cmd: 'cargo run --release -p anvil-browser --bin anvil',
+    links: [
+      { label: 'Source', url: 'https://github.com/buntatoes/anvil-browser', primary: true },
+      { label: 'Wiki', url: 'https://github.com/buntatoes/anvil-browser/wiki' },
+      { label: 'Releases', url: 'https://github.com/buntatoes/anvil-browser/releases/latest' }
+    ]
+  },
+  {
     id: 'protonxr',
     repo: 'buntatoes/ProtonXR',
     name: 'ProtonXR',
@@ -172,6 +204,17 @@ const TERMINAL_SNIPPETS = {
       '',
       '<span class="t-prompt">$</span> <span class="t-cmd">./zig-out/bin/vodka64-preloader ./zig-out/bin/vodka64 vodka_vk_3d.exe</span>',
       '<span class="t-ok">VODKA_VULKAN_3D_DEPTH_RENDER_OK</span> <span class="t-accent">(AMD Radeon RX 7900 XT · RADV NAVI31)</span>'
+    ]
+  },
+  anvil: {
+    title: 'buntatoes@linux ~/anvil-browser',
+    lines: [
+      '<span class="t-prompt">$</span> <span class="t-cmd">cargo test -- --test-threads=1</span>',
+      '<span class="t-dim">testing 14 crates: Forge · Prism · Cinder · anvil-gpu · anvil-net · anvil-sandbox...</span>',
+      '<span class="t-ok">workspace test suite passed</span>',
+      '',
+      '<span class="t-prompt">$</span> <span class="t-cmd">cargo run --release -p anvil-browser --bin anvil</span>',
+      '<span class="t-accent">Anvil Browser v.28 (0.28.0)</span> <span class="t-ok">· CPU/OpenGL/D3D11 compositor + adblock-rust ready</span>'
     ]
   },
   protonxr: {
