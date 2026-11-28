@@ -174,7 +174,7 @@ const PROJECTS = [
     license: 'GPL-3.0',
     platforms: 'Windows (.exe) · Linux',
     description:
-      'Zero-dependency pure Ruby Discord Rich Presence client for Valve\'s Deadlock displaying your hero, match mode, elapsed timer, party size, and live game phase.',
+      "Zero-dependency pure Ruby Discord Rich Presence client for Valve's Deadlock displaying your hero, match mode, elapsed timer, party size, and live game phase.",
     highlights: [
       '100% pure Ruby 3.2+ stdlib (zero external gems) with native Windows .exe installer and Linux GUI/CLI setup.',
       'Five hero portrait styles via the Deadlock API with an offline fallback table and persistent Windows/Linux system tray.',
@@ -259,9 +259,27 @@ const TERMINAL_SNIPPETS = {
   }
 };
 
+const LANG_COLORS = {
+  Zig: '#f7a41d',
+  Rust: '#ff6b24',
+  Go: '#00add8',
+  'C++': '#f34b7d',
+  C: '#94a3b8',
+  TypeScript: '#3178c6',
+  JavaScript: '#facc15',
+  Ruby: '#f43f5e',
+  Shell: '#4ade80',
+  Assembly: '#a78bfa',
+  HTML: '#fb923c',
+  CSS: '#38bdf8'
+};
+
 // State
 let activeFilter = 'all';
+let activeTermKey = 'vodka';
+let motionEnabled = true;
 const liveMeta = new Map();
+const accentTarget = { r: 56, g: 189, b: 248 };
 
 function escapeHtml(str) {
   return String(str)
@@ -271,26 +289,89 @@ function escapeHtml(str) {
     .replaceAll('"', '&quot;');
 }
 
+function hexToRgb(hex) {
+  const clean = String(hex || '').replace('#', '').trim();
+  if (clean.length !== 6) return null;
+  const num = Number.parseInt(clean, 16);
+  if (Number.isNaN(num)) return null;
+  return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+}
+
+function setActiveAccent(hex) {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return;
+  accentTarget.r = rgb.r;
+  accentTarget.g = rgb.g;
+  accentTarget.b = rgb.b;
+  document.documentElement.style.setProperty('--active-accent', hex);
+}
+
+function formatRelativeTime(iso) {
+  if (!iso) return '';
+  const ts = Date.parse(iso);
+  if (Number.isNaN(ts)) return '';
+  const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (diffSec < 3600) {
+    const mins = Math.max(1, Math.floor(diffSec / 60));
+    return `Updated ${mins}m ago`;
+  }
+  if (diffSec < 86400) {
+    return `Updated ${Math.floor(diffSec / 3600)}h ago`;
+  }
+  const days = Math.floor(diffSec / 86400);
+  if (days < 30) return `Updated ${days}d ago`;
+  const months = Math.floor(days / 30);
+  return `Updated ${months}mo ago`;
+}
+
+function renderLangBar(languages) {
+  if (!Array.isArray(languages) || languages.length === 0) return '';
+  const segments = languages
+    .map((lang) => {
+      const color = LANG_COLORS[lang.name] || '#64748b';
+      return `<span style="width: ${Math.max(2, lang.pct)}%; background: ${color}" title="${escapeHtml(lang.name)} ${lang.pct}%"></span>`;
+    })
+    .join('');
+
+  const legend = languages
+    .slice(0, 3)
+    .map((lang) => {
+      const color = LANG_COLORS[lang.name] || '#64748b';
+      return `<span class="lang-legend-item"><span class="lang-swatch" style="background: ${color}"></span>${escapeHtml(lang.name)} ${lang.pct}%</span>`;
+    })
+    .join('');
+
+  return `
+    <div class="lang-bar-wrap" aria-label="Repository languages">
+      <div class="lang-bar">${segments}</div>
+      <div class="lang-legend">${legend}</div>
+    </div>
+  `;
+}
+
 function matchesFilter(project, filter) {
   if (filter === 'all') return true;
   if (project.category === filter) return true;
   return project.langs.includes(filter);
 }
 
-function renderProjects() {
+function renderProjects(animate = false) {
   const grid = document.getElementById('projectsGrid');
   if (!grid) return;
 
   const visible = PROJECTS.filter((p) => matchesFilter(p, activeFilter));
   grid.innerHTML = visible
-    .map((p) => {
+    .map((p, idx) => {
       const meta = liveMeta.get(p.id);
       const releaseLabel = meta?.release || p.release;
-      const starText = typeof meta?.stars === 'number' ? `★ ${meta.stars}` : '';
+      const starText = typeof meta?.stars === 'number' && meta.stars > 0 ? `★ ${meta.stars}` : '';
+      const freshness = formatRelativeTime(meta?.pushedAt);
       const featuredClass = activeFilter === 'all' && p.featured ? ' featured' : '';
+      const enterClass = animate ? ' card-enter' : '';
+      const delayStyle = animate ? ` animation-delay: ${idx * 38}ms;` : '';
 
       return `
-        <article class="project-card${featuredClass}" style="--card-accent: ${p.accent}" data-id="${p.id}">
+        <article class="project-card${featuredClass}${enterClass}" style="--card-accent: ${p.accent};${delayStyle}" data-id="${p.id}">
           <div class="card-top">
             <div class="card-identity">
               <img class="card-icon" src="${p.icon}" alt="${escapeHtml(p.name)} logo" width="52" height="52" loading="lazy" />
@@ -301,6 +382,7 @@ function renderProjects() {
             </div>
             <div class="card-meta-right">
               <span class="release-pill">${escapeHtml(releaseLabel)}${starText ? ` · ${escapeHtml(starText)}` : ''}</span>
+              ${freshness ? `<span class="freshness-pill"><span class="freshness-dot" aria-hidden="true"></span>${escapeHtml(freshness)}</span>` : ''}
             </div>
           </div>
 
@@ -309,6 +391,8 @@ function renderProjects() {
           <ul class="card-highlights">
             ${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
           </ul>
+
+          ${renderLangBar(meta?.languages)}
 
           <div class="tag-row">
             ${p.langs.map((l) => `<span class="tag">${escapeHtml(l.toUpperCase())}</span>`).join('')}
@@ -336,24 +420,313 @@ function renderProjects() {
     .join('');
 }
 
-function renderTerminal(key) {
-  const snip = TERMINAL_SNIPPETS[key] || TERMINAL_SNIPPETS.vodka;
+let decodeRaf = 0;
+function decodeTitle(el, targetText) {
+  if (!el) return;
+  cancelAnimationFrame(decodeRaf);
+  if (!motionEnabled || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = targetText;
+    return;
+  }
+
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789/_-~';
+  const start = performance.now();
+  const duration = 240;
+
+  function step(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    const revealed = Math.floor(progress * targetText.length);
+    let out = '';
+    for (let i = 0; i < targetText.length; i++) {
+      if (i < revealed || targetText[i] === ' ') {
+        out += targetText[i];
+      } else {
+        out += chars[(i * 7 + Math.floor(now / 28)) % chars.length];
+      }
+    }
+    el.textContent = out;
+    if (progress < 1) {
+      decodeRaf = requestAnimationFrame(step);
+    } else {
+      el.textContent = targetText;
+    }
+  }
+
+  decodeRaf = requestAnimationFrame(step);
+}
+
+function renderTerminal(key, customLines = null, customTitle = null) {
+  if (key && TERMINAL_SNIPPETS[key]) activeTermKey = key;
+  const snip = TERMINAL_SNIPPETS[activeTermKey] || TERMINAL_SNIPPETS.vodka;
   const titleEl = document.getElementById('terminalTitle');
   const outEl = document.getElementById('terminalOutput');
-  if (titleEl) titleEl.textContent = snip.title;
+  const lines = customLines || snip.lines;
+
+  decodeTitle(titleEl, customTitle || snip.title);
+
   if (outEl) {
-    outEl.innerHTML = snip.lines
+    outEl.innerHTML = lines
       .map(
         (line, i) =>
-          `<span class="terminal-line" style="animation-delay: ${i * 42}ms">${line || '&nbsp;'}</span>`
+          `<span class="terminal-line" style="animation-delay: ${Math.min(i * 34, 240)}ms">${line || '&nbsp;'}</span>`
       )
       .join('');
+    outEl.scrollTop = outEl.scrollHeight;
   }
 
   document.querySelectorAll('.term-tab').forEach((btn) => {
-    const active = btn.dataset.term === key;
+    const active = !customLines && btn.dataset.term === activeTermKey;
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-selected', String(active));
+  });
+}
+
+function findProjectByQuery(query) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return null;
+  return (
+    PROJECTS.find((p) => p.id === q || p.name.toLowerCase() === q) ||
+    PROJECTS.find(
+      (p) =>
+        p.id.includes(q) ||
+        p.name.toLowerCase().includes(q) ||
+        p.repo.toLowerCase().includes(q)
+    ) ||
+    null
+  );
+}
+
+function applyFilter(filter, scrollToGrid = false) {
+  const validBtn = Array.from(document.querySelectorAll('.filter-btn')).find(
+    (b) => b.dataset.filter === filter
+  );
+  if (!validBtn) return false;
+  activeFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === validBtn));
+  renderProjects(true);
+  if (scrollToGrid) {
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  return true;
+}
+
+function initInteractiveTerminal() {
+  const form = document.getElementById('terminalForm');
+  const input = document.getElementById('terminalInput');
+  if (!(form instanceof HTMLFormElement) || !(input instanceof HTMLInputElement)) return;
+
+  const history = [];
+  let histIdx = -1;
+  const knownCommands = ['help', 'ls', 'projects', 'info', 'open', 'wiki', 'filter', 'stack', 'theme', 'motion', 'clear'];
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp') {
+      if (history.length === 0) return;
+      e.preventDefault();
+      histIdx = histIdx <= 0 ? history.length - 1 : histIdx - 1;
+      input.value = history[histIdx];
+    } else if (e.key === 'ArrowDown') {
+      if (history.length === 0) return;
+      e.preventDefault();
+      histIdx = histIdx >= history.length - 1 ? -1 : histIdx + 1;
+      input.value = histIdx === -1 ? '' : history[histIdx];
+    } else if (e.key === 'Tab') {
+      const val = input.value.trim().toLowerCase();
+      if (!val) return;
+      e.preventDefault();
+      const parts = val.split(/\s+/);
+      if (parts.length === 1) {
+        const hit = knownCommands.find((c) => c.startsWith(parts[0]));
+        if (hit) input.value = hit + (['info', 'open', 'wiki', 'filter'].includes(hit) ? ' ' : '');
+      } else if (parts.length === 2 && ['info', 'open', 'wiki'].includes(parts[0])) {
+        const match = PROJECTS.find((p) => p.id.startsWith(parts[1]) || p.name.toLowerCase().startsWith(parts[1]));
+        if (match) input.value = `${parts[0]} ${match.id}`;
+      }
+    }
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = input.value.trim();
+    if (!raw) return;
+
+    history.push(raw);
+    if (history.length > 25) history.shift();
+    histIdx = -1;
+    input.value = '';
+
+    const [cmdRaw, ...rest] = raw.split(/\s+/);
+    const cmd = cmdRaw.toLowerCase();
+    const arg = rest.join(' ').trim();
+    const echo = `<span class="t-prompt">$</span> <span class="t-cmd">${escapeHtml(raw)}</span>`;
+
+    if (cmd === 'clear') {
+      renderTerminal(activeTermKey);
+      return;
+    }
+
+    if (cmd === 'help' || cmd === '?') {
+      renderTerminal(
+        activeTermKey,
+        [
+          echo,
+          '<span class="t-accent">ls</span>                 <span class="t-dim">list all 6 featured projects</span>',
+          '<span class="t-accent">info &lt;project&gt;</span>     <span class="t-dim">show stack, release, and build command</span>',
+          '<span class="t-accent">open &lt;project&gt;</span>     <span class="t-dim">open project detail sheet (e.g. open anvil)</span>',
+          '<span class="t-accent">wiki &lt;project&gt;</span>     <span class="t-dim">launch project GitHub Wiki</span>',
+          '<span class="t-accent">filter &lt;tag&gt;</span>       <span class="t-dim">filter showcase (all|zig|rust|go|ruby|browser|rpc)</span>',
+          '<span class="t-accent">stack | theme | motion | clear</span>'
+        ],
+        'buntatoes@web ~ help'
+      );
+      return;
+    }
+
+    if (cmd === 'ls' || cmd === 'projects') {
+      const rows = PROJECTS.map((p) => {
+        const meta = liveMeta.get(p.id);
+        const rel = meta?.release || p.release;
+        const pad = p.id.padEnd(15, ' ');
+        return `<span class="t-ok">${escapeHtml(pad)}</span> <span class="t-accent">${escapeHtml(rel.padEnd(13, ' '))}</span> <span class="t-dim">${escapeHtml(p.langs.join('/'))}</span>`;
+      });
+      renderTerminal(activeTermKey, [echo, ...rows], 'buntatoes@web ~/projects');
+      return;
+    }
+
+    if (cmd === 'stack') {
+      renderTerminal(
+        activeTermKey,
+        [
+          echo,
+          '<span class="t-ok">Zig + asm</span>      <span class="t-dim">Vodka runtime (375 PE modules), ProtonXR, EU5 RPC</span>',
+          '<span class="t-accent">Rust + C++20</span>   <span class="t-dim">Anvil Browser (Forge, Prism, Cinder JS/Wasm)</span>',
+          '<span class="t-prompt">Go (stdlib)</span>    <span class="t-dim">Cinderboot static USB flasher + Anvil Forge libs</span>',
+          '<span class="t-cmd">Ruby 3.2+</span>      <span class="t-dim">RubyLock RPC (zero-gem Deadlock Discord RPC)</span>'
+        ],
+        'buntatoes@web ~ stack'
+      );
+      return;
+    }
+
+    if (cmd === 'theme') {
+      const next = toggleTheme();
+      renderTerminal(
+        activeTermKey,
+        [echo, `<span class="t-ok">Switched color theme -&gt; ${escapeHtml(next)}</span>`],
+        `buntatoes@web ~ theme:${next}`
+      );
+      return;
+    }
+
+    if (cmd === 'motion') {
+      const next = toggleMotion();
+      renderTerminal(
+        activeTermKey,
+        [echo, `<span class="t-ok">Reactive gravity mesh -&gt; ${next ? 'enabled' : 'paused'}</span>`],
+        `buntatoes@web ~ motion:${next ? 'on' : 'off'}`
+      );
+      return;
+    }
+
+    if (cmd === 'filter') {
+      const target = (arg || 'all').toLowerCase();
+      if (applyFilter(target, true)) {
+        renderTerminal(
+          activeTermKey,
+          [echo, `<span class="t-ok">Filtered projects by "${escapeHtml(target)}"</span>`],
+          `buntatoes@web ~ filter:${target}`
+        );
+      } else {
+        renderTerminal(
+          activeTermKey,
+          [
+            echo,
+            `<span class="t-accent">Unknown filter "${escapeHtml(target)}".</span> <span class="t-dim">Try: all, runtime, browser, utility, rpc, zig, rust, go, ruby</span>`
+          ],
+          'buntatoes@web ~ filter'
+        );
+      }
+      return;
+    }
+
+    if (cmd === 'info' || cmd === 'open' || cmd === 'wiki') {
+      const p = findProjectByQuery(arg);
+      if (!p) {
+        renderTerminal(
+          activeTermKey,
+          [
+            echo,
+            `<span class="t-accent">Project not found.</span> <span class="t-dim">Available: ${PROJECTS.map((x) => x.id).join(', ')}</span>`
+          ],
+          'buntatoes@web ~ error'
+        );
+        return;
+      }
+
+      setActiveAccent(p.accent);
+
+      if (cmd === 'open') {
+        openModal(p.id);
+        renderTerminal(
+          activeTermKey,
+          [echo, `<span class="t-ok">Opened details for ${escapeHtml(p.name)}</span>`],
+          `buntatoes@web ~ ${p.id}`
+        );
+        return;
+      }
+
+      if (cmd === 'wiki') {
+        const wikiLink = p.links.find((l) => l.label.toLowerCase() === 'wiki');
+        if (wikiLink) {
+          window.open(wikiLink.url, '_blank', 'noopener,noreferrer');
+          renderTerminal(
+            activeTermKey,
+            [echo, `<span class="t-ok">Opening ${escapeHtml(p.name)} Wiki -&gt;</span> <span class="t-dim">${escapeHtml(wikiLink.url)}</span>`],
+            `buntatoes@web ~ ${p.id}/wiki`
+          );
+        } else {
+          renderTerminal(
+            activeTermKey,
+            [echo, `<span class="t-accent">${escapeHtml(p.name)} does not have a separate Wiki yet.</span>`],
+            `buntatoes@web ~ ${p.id}`
+          );
+        }
+        return;
+      }
+
+      const meta = liveMeta.get(p.id);
+      const rel = meta?.release || p.release;
+      renderTerminal(
+        activeTermKey,
+        [
+          echo,
+          `<span class="t-ok">${escapeHtml(p.name)}</span> <span class="t-accent">(${escapeHtml(rel)} · ${escapeHtml(p.license)})</span>`,
+          `<span class="t-dim">${escapeHtml(p.subtitle)}</span>`,
+          `<span class="t-dim">platforms: ${escapeHtml(p.platforms)}</span>`,
+          `<span class="t-prompt">&gt;</span> <span class="t-cmd">${escapeHtml(p.cmd)}</span>`
+        ],
+        `buntatoes@web ~ ${p.id}`
+      );
+      return;
+    }
+
+    // Shortcut: typing a project name directly switches to its snippet
+    const direct = findProjectByQuery(cmd);
+    if (direct) {
+      const tabKey = direct.id === 'anvil-browser' ? 'anvil' : direct.id === 'eu5-rpc' ? 'eu5' : direct.id === 'rubylock-rpc' ? 'rubylock' : direct.id;
+      setActiveAccent(direct.accent);
+      renderTerminal(tabKey);
+      return;
+    }
+
+    renderTerminal(
+      activeTermKey,
+      [
+        echo,
+        `<span class="t-accent">Unknown command: ${escapeHtml(cmd)}</span> <span class="t-dim">— type "help" for available commands.</span>`
+      ],
+      'buntatoes@web ~ ?'
+    );
   });
 }
 
@@ -365,16 +738,18 @@ function openModal(projectId) {
 
   const meta = liveMeta.get(p.id);
   const releaseLabel = meta?.release || p.release;
+  const freshness = formatRelativeTime(meta?.pushedAt);
 
   content.innerHTML = `
     <div class="card-identity" style="margin-bottom: 1rem;">
       <img class="card-icon" src="${p.icon}" alt="${escapeHtml(p.name)} logo" width="56" height="56" />
       <div class="card-title-wrap">
         <h2 id="modalTitle" style="font-size: 1.6rem;">${escapeHtml(p.name)}</h2>
-        <div class="card-subtitle">${escapeHtml(p.subtitle)} · ${escapeHtml(releaseLabel)} · ${escapeHtml(p.license)}</div>
+        <div class="card-subtitle">${escapeHtml(p.subtitle)} · ${escapeHtml(releaseLabel)} · ${escapeHtml(p.license)}${freshness ? ` · ${escapeHtml(freshness)}` : ''}</div>
       </div>
     </div>
     <p class="card-desc">${escapeHtml(p.description)}</p>
+    ${renderLangBar(meta?.languages)}
     <div class="modal-section-title">Key Capabilities</div>
     <ul class="modal-list">
       ${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
@@ -409,20 +784,80 @@ function closeModal() {
   document.body.style.overflow = '';
 }
 
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('buntatoes_theme', next);
+  return next;
+}
+
 function initTheme() {
   const saved = localStorage.getItem('buntatoes_theme');
   if (saved === 'light' || saved === 'dark') {
     document.documentElement.dataset.theme = saved;
   }
   const btn = document.getElementById('themeToggle');
-  btn?.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('buntatoes_theme', next);
-  });
+  btn?.addEventListener('click', toggleTheme);
+}
+
+function setMotionState(enabled) {
+  motionEnabled = enabled;
+  document.documentElement.dataset.motion = enabled ? 'on' : 'off';
+  const btn = document.getElementById('motionToggle');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(enabled));
+    btn.title = enabled ? 'Pause reactive motion' : 'Enable reactive motion';
+  }
+}
+
+function toggleMotion() {
+  const next = !motionEnabled;
+  setMotionState(next);
+  localStorage.setItem('buntatoes_motion', next ? 'on' : 'off');
+  return next;
+}
+
+function initMotionToggle() {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const saved = localStorage.getItem('buntatoes_motion');
+  if (saved === 'off' || (saved === null && prefersReduced)) {
+    setMotionState(false);
+  } else {
+    setMotionState(true);
+  }
+  document.getElementById('motionToggle')?.addEventListener('click', toggleMotion);
 }
 
 async function hydrateGitHubMetadata() {
+  // Primary path: prebuilt live.json snapshot refreshed every 6h via GitHub Actions (zero rate limits)
+  try {
+    const snapRes = await fetch('data/live.json', { cache: 'no-cache' });
+    if (snapRes.ok) {
+      const snap = await snapRes.json();
+      if (snap && typeof snap.repos === 'object' && snap.repos) {
+        let updated = false;
+        for (const p of PROJECTS) {
+          const entry = snap.repos[p.id];
+          if (entry && typeof entry === 'object') {
+            liveMeta.set(p.id, {
+              stars: typeof entry.stars === 'number' ? entry.stars : undefined,
+              release: entry.release || p.release,
+              pushedAt: entry.pushedAt || null,
+              languages: Array.isArray(entry.languages) ? entry.languages : []
+            });
+            updated = true;
+          }
+        }
+        if (updated) {
+          renderProjects();
+          return;
+        }
+      }
+    }
+  } catch {
+    // Fall through to direct GitHub public API for local preview.
+  }
+
   try {
     const res = await fetch('https://api.github.com/users/buntatoes/repos?per_page=30', {
       headers: { Accept: 'application/vnd.github+json' }
@@ -437,7 +872,9 @@ async function hydrateGitHubMetadata() {
       if (match) {
         liveMeta.set(p.id, {
           stars: typeof match.stargazers_count === 'number' ? match.stargazers_count : undefined,
-          release: p.release
+          release: p.release,
+          pushedAt: match.pushed_at || null,
+          languages: []
         });
       }
     }
@@ -447,10 +884,30 @@ async function hydrateGitHubMetadata() {
   }
 }
 
-function initReactiveField() {
+function initCounters() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) return;
+  if (reduced || !motionEnabled) return;
 
+  const nodes = document.querySelectorAll('.metric-value[data-count]');
+  const start = performance.now();
+  const duration = 880;
+
+  function tick(now) {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    nodes.forEach((el) => {
+      const target = Number(el.getAttribute('data-count') || '0');
+      const suffix = el.getAttribute('data-suffix') || '';
+      const val = Math.round(target * eased);
+      el.textContent = `${val}${suffix}`;
+    });
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+}
+
+function initReactiveField() {
   const canvas = document.getElementById('reactiveField');
   const aura = document.getElementById('cursorAura');
   if (!(canvas instanceof HTMLCanvasElement)) return;
@@ -459,25 +916,27 @@ function initReactiveField() {
 
   const paletteDark = [
     [56, 189, 248],
+    [255, 107, 36],
     [129, 140, 248],
     [251, 146, 60],
-    [244, 63, 94],
-    [52, 211, 153]
+    [244, 63, 94]
   ];
   const paletteLight = [
     [2, 132, 199],
-    [79, 70, 229],
     [234, 88, 12],
-    [225, 29, 72],
-    [5, 150, 105]
+    [79, 70, 229],
+    [217, 119, 6],
+    [225, 29, 72]
   ];
 
   let width = 0;
   let height = 0;
   let dpr = 1;
-  let particles = [];
+  let meshNodes = [];
+  let filaments = [];
   const ripples = [];
 
+  const accentCurr = { r: 56, g: 189, b: 248 };
   const pointer = {
     x: -9999,
     y: -9999,
@@ -488,26 +947,39 @@ function initReactiveField() {
     active: false
   };
 
-  function createParticles() {
-    const count = Math.min(135, Math.max(52, Math.floor((width * height) / 14500)));
-    particles = [];
+  function buildScene() {
+    // Architectural spring-damper gravity dot mesh
+    const spacing = width < 720 ? 58 : 54;
+    meshNodes = [];
+    for (let y = spacing * 0.5; y < height + spacing * 0.5; y += spacing) {
+      for (let x = spacing * 0.5; x < width + spacing * 0.5; x += spacing) {
+        meshNodes.push({
+          ox: x,
+          oy: y,
+          x,
+          y,
+          vx: 0,
+          vy: 0,
+          glow: 0
+        });
+      }
+    }
+
+    // Subtle velocity-advected orbital filaments
+    const count = Math.min(72, Math.max(28, Math.floor((width * height) / 26000)));
+    filaments = [];
     for (let i = 0; i < count; i++) {
-      const x = Math.random() * width;
-      const y = Math.random() * height;
       const angle = Math.random() * Math.PI * 2;
-      particles.push({
-        x,
-        y,
-        homeX: x,
-        homeY: y,
+      filaments.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
         vx: Math.cos(angle) * 0.25,
         vy: Math.sin(angle) * 0.25,
         angle,
-        size: 1.5 + Math.random() * 2.1,
-        len: 4 + Math.random() * 8,
+        size: 1.35 + Math.random() * 1.5,
+        len: 4 + Math.random() * 7,
         colorIdx: i % paletteDark.length,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.35 + Math.random() * 0.65,
+        speed: 0.35 + Math.random() * 0.6,
         energy: 0
       });
     }
@@ -522,7 +994,7 @@ function initReactiveField() {
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    createParticles();
+    buildScene();
   }
 
   window.addEventListener('resize', resize, { passive: true });
@@ -531,6 +1003,7 @@ function initReactiveField() {
   window.addEventListener(
     'pointermove',
     (e) => {
+      if (!motionEnabled) return;
       if (pointer.active) {
         pointer.vx = (e.clientX - pointer.x) * 0.55 + pointer.vx * 0.45;
         pointer.vy = (e.clientY - pointer.y) * 0.55 + pointer.vy * 0.45;
@@ -551,14 +1024,15 @@ function initReactiveField() {
   window.addEventListener(
     'pointerdown',
     (e) => {
+      if (!motionEnabled) return;
       ripples.push({
         x: e.clientX,
         y: e.clientY,
-        radius: 12,
-        maxRadius: 280,
-        alpha: 0.45
+        radius: 14,
+        maxRadius: 340,
+        alpha: 0.52
       });
-      if (ripples.length > 5) ripples.shift();
+      if (ripples.length > 4) ripples.shift();
     },
     { passive: true }
   );
@@ -568,19 +1042,27 @@ function initReactiveField() {
 
   function frame(now) {
     rafId = requestAnimationFrame(frame);
-    if (document.hidden) return;
+    if (document.hidden || !motionEnabled) return;
 
     const dt = Math.min(32, now - lastTime) / 16.667;
     lastTime = now;
-    const t = now * 0.00045;
+    const t = now * 0.00042;
     const isLight = document.documentElement.dataset.theme === 'light';
     const palette = isLight ? paletteLight : paletteDark;
 
+    // Smoothly morph active ambient RGB toward hovered/focused project accent
+    accentCurr.r += (accentTarget.r - accentCurr.r) * 0.06 * dt;
+    accentCurr.g += (accentTarget.g - accentCurr.g) * 0.06 * dt;
+    accentCurr.b += (accentTarget.b - accentCurr.b) * 0.06 * dt;
+    const ar = Math.round(accentCurr.r);
+    const ag = Math.round(accentCurr.g);
+    const ab = Math.round(accentCurr.b);
+
     if (pointer.active) {
-      pointer.smoothX += (pointer.x - pointer.smoothX) * 0.14 * dt;
-      pointer.smoothY += (pointer.y - pointer.smoothY) * 0.14 * dt;
-      pointer.vx *= 0.9;
-      pointer.vy *= 0.9;
+      pointer.smoothX += (pointer.x - pointer.smoothX) * 0.16 * dt;
+      pointer.smoothY += (pointer.y - pointer.smoothY) * 0.16 * dt;
+      pointer.vx *= 0.88;
+      pointer.vy *= 0.88;
       if (aura) {
         aura.style.transform = `translate3d(${pointer.smoothX}px, ${pointer.smoothY}px, 0)`;
       }
@@ -588,67 +1070,120 @@ function initReactiveField() {
 
     ctx.clearRect(0, 0, width, height);
 
-    // Update and draw expanding click ripples
+    // 1) Update expanding harmonic click ripples
     for (let i = ripples.length - 1; i >= 0; i--) {
       const r = ripples[i];
-      r.radius += 7.5 * dt;
-      r.alpha *= 0.94;
+      r.radius += 8.2 * dt;
+      r.alpha *= 0.945;
       if (r.radius >= r.maxRadius || r.alpha < 0.015) {
         ripples.splice(i, 1);
         continue;
       }
       ctx.beginPath();
       ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-      ctx.strokeStyle = isLight
-        ? `rgba(2, 132, 199, ${r.alpha * 0.45})`
-        : `rgba(56, 189, 248, ${r.alpha * 0.6})`;
+      ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${r.alpha * (isLight ? 0.35 : 0.48)})`;
       ctx.lineWidth = 1.25;
       ctx.stroke();
     }
 
-    const interactRadius = 210;
-    const linkRadius = 115;
+    // 2) Spring-damper gravity-well dot mesh (taut elastic reaction under cursor & ripples)
+    const meshRadius = 195;
+    for (let i = 0; i < meshNodes.length; i++) {
+      const n = meshNodes[i];
+      let targetGlow = 0;
+
+      // Spring restoration toward origin
+      n.vx += (n.ox - n.x) * 0.085 * dt;
+      n.vy += (n.oy - n.y) * 0.085 * dt;
+
+      if (pointer.active) {
+        const dx = n.x - pointer.smoothX;
+        const dy = n.y - pointer.smoothY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < meshRadius && dist > 0.5) {
+          const f = 1 - dist / meshRadius;
+          const nx = dx / dist;
+          const ny = dy / dist;
+          // Smooth radial push + slight cursor velocity drag
+          const impulse = f * f * 1.45;
+          n.vx += (nx * impulse + pointer.vx * f * 0.03) * dt;
+          n.vy += (ny * impulse + pointer.vy * f * 0.03) * dt;
+          targetGlow = f;
+        }
+      }
+
+      for (let j = 0; j < ripples.length; j++) {
+        const r = ripples[j];
+        const dx = n.x - r.x;
+        const dy = n.y - r.y;
+        const dist = Math.hypot(dx, dy);
+        const band = Math.abs(dist - r.radius);
+        if (band < 42 && dist > 1) {
+          const wave = (1 - band / 42) * r.alpha;
+          n.vx += (dx / dist) * wave * 3.1 * dt;
+          n.vy += (dy / dist) * wave * 3.1 * dt;
+          targetGlow = Math.max(targetGlow, wave * 1.4);
+        }
+      }
+
+      n.vx *= 0.8;
+      n.vy *= 0.8;
+      n.x += n.vx * dt;
+      n.y += n.vy * dt;
+      n.glow += (targetGlow - n.glow) * 0.16 * dt;
+
+      // Render crisp micro-dot (only brighten/scale where energized so idle state stays ultra-clean)
+      const baseAlpha = isLight ? 0.09 : 0.11;
+      const alpha = Math.min(0.85, baseAlpha + n.glow * (isLight ? 0.45 : 0.62));
+      const radius = 1.05 + n.glow * 1.65;
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, radius, 0, Math.PI * 2);
+      if (n.glow > 0.05) {
+        ctx.fillStyle = `rgba(${ar}, ${ag}, ${ab}, ${alpha})`;
+      } else {
+        ctx.fillStyle = isLight ? `rgba(15, 23, 42, ${alpha})` : `rgba(148, 163, 184, ${alpha})`;
+      }
+      ctx.fill();
+    }
+
+    // 3) Velocity-advected orbital filaments & cursor constellation links
+    const interactRadius = 215;
+    const linkRadius = 110;
     const energized = [];
 
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-
-      // Ambient fluid flow field drift
+    for (let i = 0; i < filaments.length; i++) {
+      const p = filaments[i];
       const flowAngle =
-        Math.sin(p.x * 0.0032 + t) * Math.cos(p.y * 0.0032 - t * 0.8) * Math.PI * 2;
-      p.vx += Math.cos(flowAngle) * 0.022 * p.speed * dt;
-      p.vy += Math.sin(flowAngle) * 0.022 * p.speed * dt;
+        Math.sin(p.x * 0.003 + t) * Math.cos(p.y * 0.003 - t * 0.85) * Math.PI * 2;
+      p.vx += Math.cos(flowAngle) * 0.02 * p.speed * dt;
+      p.vy += Math.sin(flowAngle) * 0.02 * p.speed * dt;
 
       let targetEnergy = 0;
 
-      // Fluid magnetic cursor swirl & wake
       if (pointer.active) {
         const dx = p.x - pointer.smoothX;
         const dy = p.y - pointer.smoothY;
         const dist = Math.hypot(dx, dy);
-
         if (dist < interactRadius && dist > 1) {
           const force = 1 - dist / interactRadius;
           const nx = dx / dist;
           const ny = dy / dist;
           targetEnergy = force;
-
-          // Gentle inner repulsion + orbital swirl + cursor wake advection
-          const repel = dist < 68 ? (1 - dist / 68) * 0.85 : -force * 0.06;
-          const swirl = force * 0.34;
-          p.vx += (nx * repel - ny * swirl + pointer.vx * force * 0.032) * dt;
-          p.vy += (ny * repel + nx * swirl + pointer.vy * force * 0.032) * dt;
+          const repel = dist < 64 ? (1 - dist / 64) * 0.8 : -force * 0.05;
+          const swirl = force * 0.32;
+          p.vx += (nx * repel - ny * swirl + pointer.vx * force * 0.03) * dt;
+          p.vy += (ny * repel + nx * swirl + pointer.vy * force * 0.03) * dt;
         }
       }
 
-      // Click ripple impulse
       for (let j = 0; j < ripples.length; j++) {
         const r = ripples[j];
         const dx = p.x - r.x;
         const dy = p.y - r.y;
         const dist = Math.hypot(dx, dy);
-        if (Math.abs(dist - r.radius) < 34 && dist > 1) {
-          const push = (1 - Math.abs(dist - r.radius) / 34) * r.alpha * 2.2;
+        if (Math.abs(dist - r.radius) < 36 && dist > 1) {
+          const push = (1 - Math.abs(dist - r.radius) / 36) * r.alpha * 2.4;
           p.vx += (dx / dist) * push * dt;
           p.vy += (dy / dist) * push * dt;
           targetEnergy = Math.max(targetEnergy, push);
@@ -660,15 +1195,14 @@ function initReactiveField() {
       p.vy *= 0.94;
 
       const speed = Math.hypot(p.vx, p.vy);
-      if (speed > 4.2) {
-        p.vx = (p.vx / speed) * 4.2;
-        p.vy = (p.vy / speed) * 4.2;
+      if (speed > 4) {
+        p.vx = (p.vx / speed) * 4;
+        p.vy = (p.vy / speed) * 4;
       }
 
       p.x += p.vx * dt;
       p.y += p.vy * dt;
 
-      // Seamless viewport wrap
       if (p.x < -20) p.x = width + 20;
       else if (p.x > width + 20) p.x = -20;
       if (p.y < -20) p.y = height + 20;
@@ -682,13 +1216,12 @@ function initReactiveField() {
         p.angle += diff * 0.16 * dt;
       }
 
-      if (p.energy > 0.16) energized.push(p);
+      if (p.energy > 0.18) energized.push(p);
 
-      // Draw luminous capsule aligned with particle velocity
       const [r, g, b] = palette[p.colorIdx];
-      const baseAlpha = isLight ? 0.18 : 0.24;
-      const alpha = Math.min(0.92, baseAlpha + p.energy * 0.62);
-      const length = p.len + p.energy * 10 + Math.min(speed * 2.2, 7);
+      const baseAlpha = isLight ? 0.14 : 0.18;
+      const alpha = Math.min(0.88, baseAlpha + p.energy * 0.58);
+      const length = p.len + p.energy * 9 + Math.min(speed * 2, 6);
       const half = length * 0.5;
       const cos = Math.cos(p.angle);
       const sin = Math.sin(p.angle);
@@ -697,12 +1230,11 @@ function initReactiveField() {
       ctx.moveTo(p.x - cos * half, p.y - sin * half);
       ctx.lineTo(p.x + cos * half, p.y + sin * half);
       ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
-      ctx.lineWidth = p.size + p.energy * 0.85;
+      ctx.lineWidth = p.size + p.energy * 0.7;
       ctx.lineCap = 'round';
       ctx.stroke();
     }
 
-    // Draw delicate constellation links among cursor-energized particles
     for (let i = 0; i < energized.length; i++) {
       const a = energized[i];
       for (let j = i + 1; j < energized.length; j++) {
@@ -710,13 +1242,12 @@ function initReactiveField() {
         const dist = Math.hypot(a.x - b.x, a.y - b.y);
         if (dist < linkRadius) {
           const alpha =
-            (1 - dist / linkRadius) * Math.min(a.energy, b.energy) * (isLight ? 0.22 : 0.3);
-          const [cr, cg, cb] = palette[a.colorIdx];
+            (1 - dist / linkRadius) * Math.min(a.energy, b.energy) * (isLight ? 0.2 : 0.26);
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha})`;
-          ctx.lineWidth = 0.9;
+          ctx.strokeStyle = `rgba(${ar}, ${ag}, ${ab}, ${alpha})`;
+          ctx.lineWidth = 0.85;
           ctx.stroke();
         }
       }
@@ -724,22 +1255,21 @@ function initReactiveField() {
   }
 
   rafId = requestAnimationFrame(frame);
-
   window.addEventListener('pagehide', () => cancelAnimationFrame(rafId));
 }
 
 function initInteractiveSurfaces() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = window.matchMedia('(pointer: fine)').matches;
-  if (reduced || !finePointer) return;
+  if (!finePointer) return;
 
   const surfaceSelector =
     '.project-card, .wiki-card, .principle-card, .notice-card, .terminal-card';
-  const magneticSelector = '.btn-primary, .btn-secondary, .icon-btn';
+  const magneticSelector = '.btn-primary, .btn-secondary, .icon-btn, .cmd-trigger';
 
   document.addEventListener(
     'pointermove',
     (e) => {
+      if (!motionEnabled) return;
       const target = e.target;
       if (!(target instanceof Element)) return;
 
@@ -751,23 +1281,20 @@ function initInteractiveSurfaces() {
         card.style.setProperty('--mx', `${x}px`);
         card.style.setProperty('--my', `${y}px`);
 
-        // Shift global cursor aura toward hovered card's accent
         const cardAccent = card.style.getPropertyValue('--card-accent');
-        if (cardAccent) {
-          document.documentElement.style.setProperty('--active-accent', cardAccent.trim());
-        }
+        if (cardAccent) setActiveAccent(cardAccent.trim());
 
         const nx = (x / rect.width - 0.5) * 2;
         const ny = (y / rect.height - 0.5) * 2;
-        const maxTilt = card.classList.contains('terminal-card') ? 2.4 : 3.2;
+        const maxTilt = card.classList.contains('terminal-card') ? 2.0 : 2.8;
         card.style.transform = `perspective(950px) rotateX(${(-ny * maxTilt).toFixed(2)}deg) rotateY(${(nx * maxTilt).toFixed(2)}deg) translateY(-3px)`;
       }
 
       const mag = target.closest(magneticSelector);
       if (mag instanceof HTMLElement) {
         const rect = mag.getBoundingClientRect();
-        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
-        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.12;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.12;
         mag.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
       }
     },
@@ -829,24 +1356,283 @@ function initScrollEffects() {
   targets.forEach((el) => observer.observe(el));
 }
 
+function initCommandPalette() {
+  const backdrop = document.getElementById('commandPalette');
+  const input = document.getElementById('paletteInput');
+  const list = document.getElementById('paletteList');
+  const trigger = document.getElementById('paletteTrigger');
+  if (!backdrop || !(input instanceof HTMLInputElement) || !list) return;
+
+  let selectedIndex = 0;
+  let visibleItems = [];
+
+  function buildItems() {
+    const items = [];
+
+    for (const p of PROJECTS) {
+      items.push({
+        group: 'Projects',
+        title: p.name,
+        sub: p.subtitle,
+        kind: 'Details',
+        accent: p.accent,
+        keywords: `${p.id} ${p.name} ${p.langs.join(' ')} ${p.category} ${p.subtitle}`.toLowerCase(),
+        run: () => {
+          setActiveAccent(p.accent);
+          openModal(p.id);
+        }
+      });
+
+      const wikiLink = p.links.find((l) => l.label.toLowerCase() === 'wiki');
+      if (wikiLink) {
+        items.push({
+          group: 'Wikis',
+          title: `${p.name} Wiki`,
+          sub: wikiLink.url.replace('https://', ''),
+          kind: 'Wiki ↗',
+          accent: p.accent,
+          keywords: `wiki docs documentation ${p.id} ${p.name}`.toLowerCase(),
+          run: () => window.open(wikiLink.url, '_blank', 'noopener,noreferrer')
+        });
+      }
+
+      items.push({
+        group: 'Quick Commands',
+        title: `Copy ${p.name} command`,
+        sub: p.cmd,
+        kind: 'Copy',
+        accent: p.accent,
+        keywords: `copy cmd command build run ${p.id} ${p.name}`.toLowerCase(),
+        run: () => navigator.clipboard?.writeText(p.cmd).catch(() => {})
+      });
+    }
+
+    const filters = [
+      ['all', 'Show All Projects'],
+      ['zig', 'Filter by Zig'],
+      ['rust', 'Filter by Rust'],
+      ['go', 'Filter by Go'],
+      ['ruby', 'Filter by Ruby'],
+      ['browser', 'Filter by Browser'],
+      ['rpc', 'Filter by Discord RPC']
+    ];
+    for (const [key, label] of filters) {
+      items.push({
+        group: 'Filters',
+        title: label,
+        sub: `Showcase filter: ${key}`,
+        kind: 'Filter',
+        accent: '#38bdf8',
+        keywords: `filter ${key} ${label}`.toLowerCase(),
+        run: () => applyFilter(key, true)
+      });
+    }
+
+    items.push(
+      {
+        group: 'Actions',
+        title: 'Toggle Dark / Light Theme',
+        sub: 'Switch site color palette',
+        kind: 'Action',
+        accent: '#818cf8',
+        keywords: 'theme dark light mode color'.toLowerCase(),
+        run: () => toggleTheme()
+      },
+      {
+        group: 'Actions',
+        title: 'Toggle Reactive Gravity Mesh',
+        sub: 'Pause or resume live background motion',
+        kind: 'Action',
+        accent: '#38bdf8',
+        keywords: 'motion animation canvas particles calm pause'.toLowerCase(),
+        run: () => toggleMotion()
+      },
+      {
+        group: 'Actions',
+        title: 'Focus Interactive Terminal',
+        sub: 'Type commands like help, ls, info anvil, wiki vodka',
+        kind: 'Action',
+        accent: '#4ade80',
+        keywords: 'terminal cli console shell'.toLowerCase(),
+        run: () => {
+          const termInput = document.getElementById('terminalInput');
+          termInput?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => termInput?.focus(), 200);
+        }
+      },
+      {
+        group: 'Actions',
+        title: 'Open GitHub Profile',
+        sub: 'github.com/buntatoes',
+        kind: 'External ↗',
+        accent: '#94a3b8',
+        keywords: 'github profile repos source'.toLowerCase(),
+        run: () => window.open('https://github.com/buntatoes', '_blank', 'noopener,noreferrer')
+      }
+    );
+
+    return items;
+  }
+
+  const allItems = buildItems();
+
+  function renderList(query = '') {
+    const q = query.trim().toLowerCase();
+    visibleItems = q
+      ? allItems.filter(
+          (item) =>
+            item.title.toLowerCase().includes(q) ||
+            item.sub.toLowerCase().includes(q) ||
+            item.keywords.includes(q)
+        )
+      : allItems.filter((item) => item.group === 'Projects' || item.group === 'Wikis' || item.group === 'Actions');
+
+    if (selectedIndex >= visibleItems.length) selectedIndex = 0;
+
+    if (visibleItems.length === 0) {
+      list.innerHTML = '<div class="palette-empty">No matching projects, wikis, or commands.</div>';
+      return;
+    }
+
+    let html = '';
+    let lastGroup = '';
+    visibleItems.forEach((item, idx) => {
+      if (item.group !== lastGroup) {
+        html += `<div class="palette-group-label">${escapeHtml(item.group)}</div>`;
+        lastGroup = item.group;
+      }
+      html += `
+        <button class="palette-item${idx === selectedIndex ? ' selected' : ''}" type="button" role="option" aria-selected="${idx === selectedIndex}" data-pidx="${idx}">
+          <span class="palette-item-main">
+            <span class="palette-dot" style="background: ${item.accent}"></span>
+            <span>
+              <span class="palette-item-title">${escapeHtml(item.title)}</span>
+              <span class="palette-item-sub"> — ${escapeHtml(item.sub)}</span>
+            </span>
+          </span>
+          <span class="palette-item-kind">${escapeHtml(item.kind)}</span>
+        </button>
+      `;
+    });
+
+    list.innerHTML = html;
+  }
+
+  function openPalette() {
+    backdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+    input.value = '';
+    selectedIndex = 0;
+    renderList('');
+    setTimeout(() => input.focus(), 10);
+  }
+
+  function closePalette() {
+    if (backdrop.hidden) return;
+    backdrop.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function runSelected() {
+    const item = visibleItems[selectedIndex];
+    if (!item) return;
+    closePalette();
+    item.run();
+  }
+
+  trigger?.addEventListener('click', openPalette);
+
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) {
+      closePalette();
+      return;
+    }
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    const btn = target.closest('[data-pidx]');
+    if (btn instanceof HTMLElement) {
+      selectedIndex = Number(btn.dataset.pidx || '0');
+      runSelected();
+    }
+  });
+
+  input.addEventListener('input', () => {
+    selectedIndex = 0;
+    renderList(input.value);
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (visibleItems.length > 0) {
+        selectedIndex = (selectedIndex + 1) % visibleItems.length;
+        renderList(input.value);
+        list.querySelector('.palette-item.selected')?.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (visibleItems.length > 0) {
+        selectedIndex = (selectedIndex - 1 + visibleItems.length) % visibleItems.length;
+        renderList(input.value);
+        list.querySelector('.palette-item.selected')?.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      runSelected();
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      closePalette();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (backdrop.hidden) openPalette();
+      else closePalette();
+      return;
+    }
+    if (e.key === '/' && backdrop.hidden) {
+      const active = document.activeElement;
+      const inInput =
+        active instanceof HTMLInputElement ||
+        active instanceof HTMLTextAreaElement ||
+        (active instanceof HTMLElement && active.isContentEditable);
+      if (!inInput) {
+        e.preventDefault();
+        openPalette();
+      }
+    } else if (e.key === 'Escape' && !backdrop.hidden) {
+      closePalette();
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initMotionToggle();
   renderTerminal('vodka');
   renderProjects();
   hydrateGitHubMetadata();
+  initCounters();
+  initInteractiveTerminal();
+  initCommandPalette();
   initReactiveField();
   initInteractiveSurfaces();
   initScrollEffects();
 
   document.querySelectorAll('.term-tab').forEach((btn) => {
-    btn.addEventListener('click', () => renderTerminal(btn.dataset.term));
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.term || 'vodka';
+      const match = findProjectByQuery(key);
+      if (match) setActiveAccent(match.accent);
+      renderTerminal(key);
+    });
   });
 
   document.querySelectorAll('.filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      activeFilter = btn.dataset.filter || 'all';
-      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      renderProjects();
+      applyFilter(btn.dataset.filter || 'all', false);
     });
   });
 
