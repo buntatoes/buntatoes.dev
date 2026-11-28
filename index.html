@@ -14,7 +14,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://buntatoes.dev/" />
   <meta property="og:title" content="buntatoes.dev — Systems Runtimes, Custom Engines &amp; Zero-Dependency Tools" />
-  <meta property="og:description" content="Standalone Windows compatibility runtimes, a custom-engine desktop browser, Steam Play tooling, bootable USB creators, and VAC-safe Discord Rich Presence clients." />
+  <meta property="og:description" content="Standalone Windows compatibility runtimes, a Direct3D-to-Vulkan 1.4 translator, a custom-engine desktop browser, Steam Play tooling, bootable USB creators, and VAC-safe Discord Rich Presence clients." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -155,7 +155,7 @@
             Built from <span class="gradient-text">bare metal</span><br />up to the desktop.
           </h1>
           <p class="hero-lead">
-            Standalone Windows compatibility runtimes, a custom-engine web browser, Steam Play tooling, and VAC-safe Discord telemetry — engineered from scratch in <strong>Zig</strong>, <strong>Rust</strong>, <strong>Go</strong>, <strong>C++20</strong>, <strong>asm</strong>, and <strong>Ruby</strong>.
+            Standalone Windows compatibility runtimes, a Direct3D-to-Vulkan 1.4 translator, a custom-engine web browser, Steam Play tooling, and VAC-safe Discord telemetry — engineered from scratch in <strong>Zig</strong>, <strong>Rust</strong>, <strong>Go</strong>, <strong>C++20</strong>, <strong>asm</strong>, and <strong>Ruby</strong>.
           </p>
 
           <div class="hero-ctas">
@@ -343,7 +343,7 @@
         <span>RUST · 14-CRATE BROWSER WORKSPACE</span>
         <span>FORGE · PRISM · CINDER JIT/WASM</span>
         <span>VULKAN 1.4 · WAYLAND · DIRECT3D 11</span>
-        <span>BITTERS · D3D8–11 TO VULKAN 1.4 (COMING SOON)</span>
+        <span>BITTERS · DXGI/D3D11 → SPIR-V 1.6 → VULKAN 1.4</span>
         <span>PURE GO STDLIB · CGO=0</span>
         <span>PURE RUBY 3.2+ · ZERO GEMS</span>
         <span>ZERO TELEMETRY · ZERO BLOAT</span>
@@ -351,7 +351,7 @@
         <span>RUST · 14-CRATE BROWSER WORKSPACE</span>
         <span>FORGE · PRISM · CINDER JIT/WASM</span>
         <span>VULKAN 1.4 · WAYLAND · DIRECT3D 11</span>
-        <span>BITTERS · D3D8–11 TO VULKAN 1.4 (COMING SOON)</span>
+        <span>BITTERS · DXGI/D3D11 → SPIR-V 1.6 → VULKAN 1.4</span>
         <span>PURE GO STDLIB · CGO=0</span>
         <span>PURE RUBY 3.2+ · ZERO GEMS</span>
         <span>ZERO TELEMETRY · ZERO BLOAT</span>
@@ -405,7 +405,7 @@
               </div>
               <span class="wiki-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>Architecture, 43-opcode vodkaserver RPC, hardware PE32/WoW64 &amp; PE64 loader, x86_64 SEH/VEH, dynamic Vulkan 1.4 WSI, PipeWire audio, and 731 PE modules.</p>
+            <p>Architecture, 43-opcode vodkaserver RPC, hardware PE32/WoW64 &amp; PE64 loader, x86_64 SEH/VEH, Vulkan 1.4 WSI &amp; GPU quirks, PipeWire audio, 731 PE modules, 116 PE64 utilities, and 21 Zig tools.</p>
           </a>
 
           <a class="wiki-card" style="--card-accent: #ff6b24" href="https://github.com/buntatoes/anvil-browser/wiki" target="_blank" rel="noopener noreferrer">
@@ -429,7 +429,7 @@
               </div>
               <span class="wiki-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>Vodka runtime integration, zero-Python Zig launcher &amp; code generators, <code>PROTON_ENABLE_WAYLAND=1</code> fractional scaling, build/install guides, and troubleshooting.</p>
+            <p>Vodka runtime integration, zero-Python Zig launcher &amp; code generators, <code>PISCO_ENABLE_WAYLAND=1</code> fractional scaling, PCI sysfs GPU vendor profiles, and royalty-free open media codecs.</p>
           </a>
 
           <a class="wiki-card" style="--card-accent: #fb923c" href="https://github.com/buntatoes/cinderboot/wiki" target="_blank" rel="noopener noreferrer">
@@ -491,7 +491,7 @@
               </div>
             </div>
             <h3>Deterministic Native Binaries</h3>
-            <p>Freestanding ELF &amp; Mach-O preloaders, multi-arch Windows PE cross-compilation (<code>x86_64</code>, <code>i386</code>, <code>aarch64</code>), Vulkan 1.4 bridges, and Steam Play launchers compiled straight to native code with <code>glibc 2.31</code> compatibility.</p>
+            <p>Freestanding ELF &amp; Mach-O preloaders, multi-arch Windows PE cross-compilation (<code>x86_64</code>, <code>i386</code>, <code>aarch64</code>), DXBC→SPIR-V 1.6 Vulkan 1.4 graphics translation, and Steam Play launchers compiled straight to native code with <code>glibc 2.31</code> compatibility.</p>
           </article>
 
           <article class="principle-card" style="--card-accent: #ff6b24">
@@ -565,7 +565,7 @@
             <h3>Hardware Testing Matrix</h3>
           </div>
           <p>
-            <strong>Vodka</strong>, <strong>Bitters</strong>, and <strong>Pisco</strong> are currently developed and live-verified exclusively on an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT (RADV NAVI31)</strong> on Linux. NVIDIA and Intel GPU/CPU support is currently untested — hardware reports and pull requests are welcome on GitHub.
+            <strong>Vodka</strong>, <strong>Bitters</strong>, and <strong>Pisco</strong> are developed and live-verified on an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT (Mesa RADV NAVI31)</strong> on Linux (Wayland). Experimental GPU vendor profiles, WSI quirks, and PCI sysfs defaults are included for <strong>NVIDIA RTX 2000+</strong> and <strong>Intel Arc / Xe (Gen12+)</strong>, though live hardware verification on NVIDIA and Intel GPUs is still pending — hardware reports and pull requests are welcome on GitHub.
           </p>
         </div>
       </div>

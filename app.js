@@ -15,16 +15,16 @@ const PROJECTS = [
     license: 'Apache-2.0',
     platforms: 'Linux (x86_64 · i386 · aarch64)',
     description:
-      '100% standalone Apache-2.0 Windows compatibility runtime written from scratch in Zig and inline assembly — powering Pisco with zero legacy C or LGPL code.',
+      'Standalone Apache-2.0 Windows compatibility runtime built from scratch in Zig and inline assembly — powering Pisco and Bitters with zero legacy C or LGPL code.',
     highlights: [
-      'Freestanding zero-libc ELF/Mach-O preloaders, native vodkaserver/vodkaboot/vodkapath tooling, hardware CS=0x23 PE32/WoW64, and real x86_64 SEH/VEH.',
-      'Futex-backed Win32 sync & TLS, BCrypt/WinHTTP TLS, zero-dependency Wayland driver, PipeWire/ALSA WASAPI audio, dynamic Win64->SysV Vulkan 1.4 WSI bridge, and D3D11-over-Vulkan.',
-      '731 multi-architecture Windows PE DLLs & drivers (x86_64 · i386 · aarch64) covering NT/Kernel/.sys drivers, CRT/C++, DirectX 8–12, OpenGL 4.6, XAudio2, WinRT, and Media Foundation.'
+      'Freestanding zero-libc ELF/Mach-O preloaders, 43-opcode vodkaserver RPC with /dev/ntsync, hardware CS=0x23 PE32/WoW64, and real x86_64 SEH/VEH.',
+      'Native Wayland display driver (wp_fractional_scale_v1), PipeWire/ALSA WASAPI audio, and dynamic Win64->SysV Vulkan 1.4 WSI bridge with experimental NVIDIA RTX 2000+ & Intel Arc/Xe quirk profiles.',
+      '731 cross-compiled multi-arch Windows PE modules (x86_64 · i386 · aarch64), 116 PE64 utilities, and 21 pure-Zig developer/compiler tools.'
     ],
     deepDetails: [
-      '315k+ active lines of original Zig & inline assembly with 100% of legacy C/LGPL code removed.',
-      'Live-verified against real MinGW GCC 16.2 PE64 & PE32 C++ executables (threads, SEH, TLS, files, hardware CS=0x23 WoW64, and Vulkan 1.4 WSI on RADV NAVI31).',
-      'Designed as the standalone runtime foundation for Pisco and the upcoming Bitters Direct3D-to-Vulkan translation layer.',
+      '315k+ active lines of original Zig & inline assembly in a standalone non-fork Apache-2.0 repository with zero legacy C or LGPL code.',
+      'Live-verified on AMD Ryzen + AMD Radeon RX 7900 XT (RADV NAVI31) running MinGW PE64/PE32 C++ executables, hardware CS=0x23 WoW64, Vulkan 1.4 WSI, and Bitters DXGI/D3D11 3D rendering.',
+      'Includes experimental Vulkan/Wayland WSI quirk profiles (vk_vendor_quirks.zig) for NVIDIA RTX 2000+ (explicit sync, FIFO Wayland) and Intel Arc/Xe (ANV clamping, iGPU VRAM synthesis).',
       'Vodka name, wordmark, and logo remain All Rights Reserved.'
     ],
     cmd: 'zig build -Doptimize=ReleaseSafe -Dglibc-compat=true',
@@ -79,18 +79,18 @@ const PROJECTS = [
     license: 'Apache-2.0 + Proton',
     platforms: 'Linux · Steam Play · Wayland/X11',
     description:
-      'Custom Steam Play compatibility tool pairing a zero-Python native Zig launcher & toolchain with Vodka, native Wayland fractional scaling, and OpenXR support.',
+      'Standalone Steam Play compatibility tool pairing a zero-Python native Zig launcher & toolchain with Vodka, native Wayland fractional scaling, PCI sysfs GPU vendor detection, and royalty-free open codecs.',
     highlights: [
-      'Replaces Python entirely with native compiled Zig binaries: pisco launcher, default_pfx, steampipe_fixups, font_merge, symstore, and cross-compiled steam.exe.',
-      'Pure-Zig code generators (make_openxr, gen_vrclient) targeting glibc 2.31 for Steam Linux Runtime compatibility.',
-      'Opt-in PROTON_ENABLE_WAYLAND=1 with wp_fractional_scale_v1 mixed-DPI support and automatic X11 fallback.'
+      'Replaces Python entirely with native Zig binaries targeting glibc 2.31: pisco launcher, default_pfx, steampipe_fixups, font_merge, symstore, make_openxr, gen_vrclient, and 3-arch steam.exe.',
+      'Automatic PCI sysfs GPU vendor detection (AMD verified; experimental NVIDIA RTX 2000+ & Intel Arc/Xe defaults) and opt-in PISCO_ENABLE_WAYLAND=1 mixed-DPI fractional scaling with X11 fallback.',
+      'Royalty-free open media codecs and audio only (AV1 via dav1d, Opus, Vorbis, VP8/VP9, and FAudio) — zero patented codec bundles or proprietary SDK headers.'
     ],
     deepDetails: [
-      'Includes structured per-game quirk tables, user_settings.json & legacy user_settings.py parsing, and SteamRT SDK container builds.',
-      'Points its Vodka submodule directly at the standalone buntatoes/vodka (Vodka_Stable branch).',
+      'Standalone non-fork repository pointing its Vodka submodule directly at buntatoes/vodka (Vodka_Stable branch), with structured per-game quirk tables and user_settings.json / legacy user_settings.py parsing.',
+      'Live-verified on AMD Ryzen + AMD Radeon RX 7900 XT (RADV); experimental Wayland/Vulkan defaults apply automatically for NVIDIA RTX 2000+ (explicit sync, GBM_BACKEND=nvidia-drm) and Intel Arc/Xe (ANV mailbox).',
       'Anti-cheat notice: experimental compatibility runtime — using it with anti-cheat multiplayer titles is strictly at your own risk.'
     ],
-    cmd: 'PROTON_ENABLE_WAYLAND=1 %command%',
+    cmd: 'PISCO_ENABLE_WAYLAND=1 %command%',
     links: [
       { label: 'Source', url: 'https://github.com/buntatoes/pisco', primary: true },
       { label: 'Wiki', url: 'https://github.com/buntatoes/pisco/wiki' }
@@ -100,31 +100,33 @@ const PROJECTS = [
     id: 'bitters',
     repo: 'buntatoes/bitters',
     name: 'Bitters',
-    subtitle: 'Coming Soon · From-Scratch D3D8–11 & DXGI to Vulkan 1.4',
+    subtitle: 'From-Scratch DXGI & D3D8–11 to Vulkan 1.4 Translator',
     category: 'runtime',
     langs: ['zig'],
     featured: true,
     accent: '#d94626',
     icon: 'assets/bitters-logo.png',
-    release: 'Coming Soon',
+    release: 'unstable (Alpha)',
     license: 'Apache-2.0',
     platforms: 'Windows PE (x86_64 · i386 · aarch64)',
     description:
-      'Standalone Direct3D 8/9/10/11 and DXGI to Vulkan 1.4 translation layer being built from scratch in Zig with @Vector SIMD for Pisco and Vodka — zero copied shader or driver code.',
+      'Standalone Apache-2.0 Direct3D 8/9/10/11 & DXGI to Vulkan 1.4 translation layer built from scratch in Zig with @Vector SIMD for Vodka and Pisco — with inline Direct3D 12 support planned.',
     highlights: [
-      'Coming Soon: ground-up DXBC & DXSO bytecode-to-SPIR-V 1.6 compiler targeting Vulkan 1.4 dynamic rendering, graphics pipeline libraries, and descriptor buffers.',
-      'Zig @Vector SIMD hot-path kernels for constant-buffer/state hashing, command-stream translation, and lock-free multi-threaded submission.'
+      'Live-verified DXGI + D3D11 + Vulkan 1.3/1.4 3D cube rendering under Vodka on AMD RX 7900 XT (RADV) via a pure-Zig Vulkan dynamic loader, segregated GPU allocator, Sync2 barriers, and timeline semaphores.',
+      'From-scratch DXBC (SM 4.0/5.0) -> SSA IR -> SPIR-V 1.6 shader compiler (VS/PS/CS, spirv-val validated) with explicit COM ABI vtables and Zig @Vector SIMD + BLAKE3 state kernels.',
+      'Cross-compiles native Windows PE DLLs (dxgi.dll, d3d11.dll, d3d10core.dll, d3d9.dll, d3d8.dll) across x86_64, i386, and aarch64 directly from Linux via zig build.'
     ],
     deepDetails: [
-      'Active development tracked on unstable with milestone promotion to stable; Phase 0 foundation, architecture, shader pipeline spec, and roadmap are live.',
-      'Cross-compiles native Windows PE DLLs (dxgi.dll, d3d11.dll, d3d10core.dll, d3d9.dll, d3d8.dll) directly from Linux via zig build.',
-      'Licensed under Apache-2.0; built from scratch specifically to pair with Vodka and Pisco.'
+      'Active development on unstable: DXGI/Vulkan 1.4 core backend, Direct3D 11 core, and the DXBC->SPIR-V 1.6 shader compiler are live-verified under Vodka.',
+      'Built-in GPU vendor profiles (src/vk/vendor.zig) verified on AMD RX 7900 XT (RADV NAVI31), with experimental NVIDIA RTX 2000+ (explicit sync, ReBAR/staging guards) and Intel Arc/Xe (unified memory) support.',
+      'Roadmap covers D3D10/D3D9 + DXSO (SM 1.1–3.0) shader compilation, async graphics pipeline library caching, Pisco integration, and planned inline Direct3D 12 support.',
+      'Source code is Apache-2.0; Bitters name, wordmark, and logo remain All Rights Reserved.'
     ],
-    cmd: 'git clone https://github.com/buntatoes/bitters.git && zig build test',
+    cmd: 'zig build && zig build test',
     links: [
       { label: 'Source', url: 'https://github.com/buntatoes/bitters', primary: true },
-      { label: 'Architecture', url: 'https://github.com/buntatoes/bitters/blob/stable/docs/ARCHITECTURE.md' },
-      { label: 'Roadmap', url: 'https://github.com/buntatoes/bitters/blob/stable/docs/ROADMAP.md' }
+      { label: 'Architecture', url: 'https://github.com/buntatoes/bitters/blob/unstable/docs/ARCHITECTURE.md' },
+      { label: 'Roadmap', url: 'https://github.com/buntatoes/bitters/blob/unstable/docs/ROADMAP.md' }
     ]
   },
   {
@@ -177,7 +179,7 @@ const PROJECTS = [
     highlights: [
       'Zero runtime dependencies: telemetry daemon, Discord IPC client, persistent tray icon, GitHub auto-updater, and Windows GUI installer all in pure Zig.',
       '100% VAC-safe, Ironman & Achievement safe — strictly external and read-only across all 11 official EU5 languages.',
-      'Detects native, Proton, Wine, Flatpak, Snap, Gamescope, and Vesktop/Canary/PTB Discord clients out of the box.'
+      'Detects native, Proton, Flatpak, Snap, Gamescope, and Vesktop/Canary/PTB Discord clients out of the box.'
     ],
     deepDetails: [
       'Tracks mid-game nation swaps, formables, custom nations, and all six historical Ages starting in 1337.',
@@ -227,23 +229,23 @@ const PROJECTS = [
 
 const TERMINAL_SNIPPETS = {
   vodka: {
-    title: 'buntatoes@linux ~/vodka',
+    title: 'buntatoes@linux ~/vodka (Vodka_Stable)',
     lines: [
       '<span class="t-prompt">$</span> <span class="t-cmd">zig build -Doptimize=ReleaseSafe -Dglibc-compat=true</span>',
-      '<span class="t-dim">compiling 731 multi-arch PE modules (x86_64 · i386 · aarch64) · 0 legacy C files...</span>',
+      '<span class="t-dim">compiling 731 multi-arch PE modules, 116 PE64 utilities &amp; 21 Zig tools...</span>',
       '<span class="t-ok">standalone Zig + inline asm runtime built · 0 errors</span>',
       '',
-      '<span class="t-prompt">$</span> <span class="t-cmd">./zig-out/bin/vodka64-preloader ./zig-out/bin/vodka64 mingw64_d3d11_vk.exe</span>',
-      '<span class="t-ok">MINGW64_CPP_DEEP_OK · MINGW32_WOW64_DEEP_OK · MINGW64_D3D11_VK_WSI_OK</span> <span class="t-accent">(RADV NAVI31)</span>'
+      '<span class="t-prompt">$</span> <span class="t-cmd">./zig-out/bin/vodka64-preloader ./zig-out/bin/vodka64 vodka_vk_3d.exe</span>',
+      '<span class="t-ok">PE64 · CS=0x23 WoW64 · SEH/VEH · Vulkan 1.4 WSI OK</span> <span class="t-accent">(AMD RADV NAVI31)</span>'
     ]
   },
   bitters: {
-    title: 'buntatoes@linux ~/bitters (coming soon)',
+    title: 'buntatoes@linux ~/bitters (unstable)',
     lines: [
-      '<span class="t-prompt">$</span> <span class="t-cmd">git clone https://github.com/buntatoes/bitters.git &amp;&amp; zig build test</span>',
-      '<span class="t-dim">branches: stable + unstable · Zig + @Vector SIMD · Apache-2.0 standalone</span>',
-      '<span class="t-accent">pipeline: DXGI / D3D8–11 -&gt; DXBC/DXSO -&gt; SPIR-V 1.6 -&gt; Vulkan 1.4</span>',
-      '<span class="t-ok">Phase 0 foundation live · full Direct3D translator coming soon</span>'
+      '<span class="t-prompt">$</span> <span class="t-cmd">zig build &amp;&amp; zig build test</span>',
+      '<span class="t-dim">building dxgi, d3d11, d3d10core, d3d9, d3d8 PE DLLs (x86_64 · i386 · aarch64)...</span>',
+      '<span class="t-accent">DXBC (SM 4/5) -&gt; SSA IR -&gt; SPIR-V 1.6 (spirv-val verified) -&gt; Vulkan 1.4</span>',
+      '<span class="t-ok">live D3D11 3D cube verified under Vodka · AMD RADV (exp. NVIDIA RTX 2000+ / Intel Arc)</span>'
     ]
   },
   anvil: {
@@ -258,14 +260,14 @@ const TERMINAL_SNIPPETS = {
     ]
   },
   pisco: {
-    title: 'buntatoes@linux ~/pisco',
+    title: 'buntatoes@linux ~/pisco (Pisco_Stable)',
     lines: [
       '<span class="t-prompt">$</span> <span class="t-cmd">zig build -Doptimize=ReleaseSafe -Dglibc-compat=true &amp;&amp; zig build test</span>',
       '<span class="t-dim">building native pisco launcher, default_pfx, font_merge, make_openxr, steam.exe...</span>',
-      '<span class="t-ok">All unit tests passed · 0 Python runtime dependencies</span>',
+      '<span class="t-ok">All unit tests passed · 0 Python runtime dependencies · open codecs (dav1d/FAudio)</span>',
       '',
-      '<span class="t-prompt">$</span> <span class="t-cmd">PROTON_ENABLE_WAYLAND=1 %command%</span>',
-      '<span class="t-accent">wp_fractional_scale_v1 active · Vodka runtime attached</span>'
+      '<span class="t-prompt">$</span> <span class="t-cmd">PISCO_ENABLE_WAYLAND=1 %command%</span>',
+      '<span class="t-accent">PCI sysfs GPU profile active · wp_fractional_scale_v1 · Vodka attached</span>'
     ]
   },
   cinderboot: {
@@ -737,7 +739,7 @@ function initInteractiveTerminal() {
         activeTermKey,
         [
           echo,
-          '<span class="t-ok">Zig + asm</span>      <span class="t-dim">Vodka runtime (731 PE modules), Bitters (Coming Soon), Pisco, EU5 RPC</span>',
+          '<span class="t-ok">Zig + asm</span>      <span class="t-dim">Vodka (731 PE modules + 116 PE64 tools), Bitters (DXGI/D3D11-&gt;Vulkan 1.4), Pisco, EU5 RPC</span>',
           '<span class="t-accent">Rust + C++20</span>   <span class="t-dim">Anvil Browser (Forge, Prism, Cinder JS/Wasm)</span>',
           '<span class="t-prompt">Go (stdlib)</span>    <span class="t-dim">Cinderboot static USB flasher + Anvil Forge libs</span>',
           '<span class="t-cmd">Ruby 3.2+</span>      <span class="t-dim">RubyLock RPC (zero-gem Deadlock Discord RPC)</span>'
