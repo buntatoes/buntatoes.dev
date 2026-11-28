@@ -7,7 +7,7 @@ const PROJECTS = [
     name: 'Vodka',
     subtitle: 'Clean-Room Windows Compatibility Runtime',
     category: 'runtime',
-    langs: ['zig', 'asm', 'go'],
+    langs: ['zig', 'asm'],
     featured: true,
     accent: '#38bdf8',
     icon: 'assets/vodka.png',
@@ -15,7 +15,7 @@ const PROJECTS = [
     license: 'Apache-2.0',
     platforms: 'Linux (x86_64 · i386 · aarch64)',
     description:
-      'Ground-up Windows compatibility runtime engineered in Zig, inline assembly, and Go — designed to power ProtonXR with strict ABI compatibility and zero legacy bloat.',
+      'Ground-up Windows compatibility runtime engineered in Zig and inline assembly — designed to power Pisco with strict ABI compatibility and zero legacy bloat.',
     highlights: [
       'Freestanding zero-libc ELF & Mach-O preloaders, native 43-opcode vodkaserver NT daemon, and recursive PE64/PE32/WoW64 loader with PE64 TLS.',
       'Zero-dependency Wayland driver, live Vulkan 1.4 & DXGI/D3D11 bridge, PipeWire/ALSA WASAPI audio, 21 pure-Zig tools, and 116 PE64 utilities.',
@@ -66,15 +66,15 @@ const PROJECTS = [
     ]
   },
   {
-    id: 'protonxr',
-    repo: 'buntatoes/ProtonXR',
-    name: 'ProtonXR',
+    id: 'pisco',
+    repo: 'buntatoes/pisco',
+    name: 'Pisco',
     subtitle: 'Steam Play Compatibility Tool with Native Zig Tooling',
     category: 'runtime',
     langs: ['zig'],
     featured: true,
     accent: '#818cf8',
-    icon: 'assets/protonxr.svg',
+    icon: 'assets/pisco-logo.png',
     release: 'v0.1',
     license: 'Apache-2.0 + Proton',
     platforms: 'Linux · Steam Play · Wayland/X11',
@@ -92,8 +92,8 @@ const PROJECTS = [
     ],
     cmd: 'PROTON_ENABLE_WAYLAND=1 %command%',
     links: [
-      { label: 'Source', url: 'https://github.com/buntatoes/ProtonXR', primary: true },
-      { label: 'Releases', url: 'https://github.com/buntatoes/ProtonXR/releases/latest' }
+      { label: 'Source', url: 'https://github.com/buntatoes/pisco', primary: true },
+      { label: 'Releases', url: 'https://github.com/buntatoes/pisco/releases/latest' }
     ]
   },
   {
@@ -217,8 +217,8 @@ const TERMINAL_SNIPPETS = {
       '<span class="t-accent">Anvil Browser v.28 (0.28.0)</span> <span class="t-ok">· CPU/OpenGL/D3D11 compositor + adblock-rust ready</span>'
     ]
   },
-  protonxr: {
-    title: 'buntatoes@linux ~/ProtonXR',
+  pisco: {
+    title: 'buntatoes@linux ~/pisco',
     lines: [
       '<span class="t-prompt">$</span> <span class="t-cmd">zig build -Doptimize=ReleaseSafe -Dglibc-compat=true &amp;&amp; zig build test</span>',
       '<span class="t-dim">building native proton, default_pfx, font_merge, make_openxr, steam.exe...</span>',
@@ -638,7 +638,7 @@ function initInteractiveTerminal() {
         activeTermKey,
         [
           echo,
-          '<span class="t-ok">Zig + asm</span>      <span class="t-dim">Vodka runtime (375 PE modules), ProtonXR, EU5 RPC</span>',
+          '<span class="t-ok">Zig + asm</span>      <span class="t-dim">Vodka runtime (375 PE modules), Pisco, EU5 RPC</span>',
           '<span class="t-accent">Rust + C++20</span>   <span class="t-dim">Anvil Browser (Forge, Prism, Cinder JS/Wasm)</span>',
           '<span class="t-prompt">Go (stdlib)</span>    <span class="t-dim">Cinderboot static USB flasher + Anvil Forge libs</span>',
           '<span class="t-cmd">Ruby 3.2+</span>      <span class="t-dim">RubyLock RPC (zero-gem Deadlock Discord RPC)</span>'
