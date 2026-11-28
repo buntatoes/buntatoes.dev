@@ -15,16 +15,16 @@ const PROJECTS = [
     license: 'Apache-2.0',
     platforms: 'Linux (x86_64 · i386 · aarch64)',
     description:
-      'Ground-up Windows compatibility runtime engineered in Zig and inline assembly — designed to power Pisco with strict ABI compatibility and zero legacy bloat.',
+      '100% standalone Apache-2.0 Windows compatibility runtime written from scratch in Zig and inline assembly — powering Pisco with zero legacy C or LGPL code.',
     highlights: [
-      'Freestanding zero-libc ELF & Mach-O preloaders, native 43-opcode vodkaserver NT daemon, and recursive PE64/PE32/WoW64 loader with PE64 TLS.',
-      'Zero-dependency Wayland driver, live Vulkan 1.4 & DXGI/D3D11 bridge, PipeWire/ALSA WASAPI audio, 21 pure-Zig tools, and 116 PE64 utilities.',
-      '375 multi-architecture Windows PE modules (1,309 built artifacts) covering NT/Kernel/20 .sys drivers, CRT/C++, DirectX 8–12, OpenGL 4.6, XAudio2, and Media Foundation.'
+      'Freestanding zero-libc ELF/Mach-O preloaders, native vodkaserver/vodkaboot/vodkapath tooling, hardware CS=0x23 PE32/WoW64, and real x86_64 SEH/VEH.',
+      'Futex-backed Win32 sync & TLS, BCrypt/WinHTTP TLS, zero-dependency Wayland driver, PipeWire/ALSA WASAPI audio, dynamic Win64->SysV Vulkan 1.4 WSI bridge, and D3D11-over-Vulkan.',
+      '731 multi-architecture Windows PE DLLs & drivers (x86_64 · i386 · aarch64) covering NT/Kernel/.sys drivers, CRT/C++, DirectX 8–12, OpenGL 4.6, XAudio2, WinRT, and Media Foundation.'
     ],
     deepDetails: [
-      '228k+ active lines of original Zig & inline assembly across 668 source files (over 3.22M legacy lines replaced and removed).',
-      'Five top-level legacy directories (server/, loader/, loader64/, tools/, programs/) 100% replaced and deleted.',
-      'Live-verified on AMD Ryzen + AMD Radeon RX 7900 XT (RADV NAVI31) via freestanding vodka64-preloader -> vodka64 -> libvodka_ntdll.so.',
+      '315k+ active lines of original Zig & inline assembly with 100% of legacy C/LGPL code removed.',
+      'Live-verified against real MinGW GCC 16.2 PE64 & PE32 C++ executables (threads, SEH, TLS, files, hardware CS=0x23 WoW64, and Vulkan 1.4 WSI on RADV NAVI31).',
+      'Designed as the clean-room runtime foundation for Pisco and the upcoming Bitters Direct3D-to-Vulkan translation layer.',
       'Vodka name, wordmark, and logo remain All Rights Reserved.'
     ],
     cmd: 'zig build -Doptimize=ReleaseSafe -Dglibc-compat=true',
@@ -94,6 +94,37 @@ const PROJECTS = [
     links: [
       { label: 'Source', url: 'https://github.com/buntatoes/pisco', primary: true },
       { label: 'Releases', url: 'https://github.com/buntatoes/pisco/releases/latest' }
+    ]
+  },
+  {
+    id: 'bitters',
+    repo: 'buntatoes/bitters',
+    name: 'Bitters',
+    subtitle: 'Coming Soon · Clean-Room D3D8–11 & DXGI to Vulkan 1.4',
+    category: 'runtime',
+    langs: ['zig'],
+    featured: true,
+    accent: '#d94626',
+    icon: 'assets/bitters-logo.png',
+    release: 'Coming Soon',
+    license: 'GPL-3.0',
+    platforms: 'Windows PE (x86_64 · i386 · aarch64)',
+    description:
+      'Clean-room Direct3D 8/9/10/11 and DXGI to Vulkan 1.4 translation layer being built from scratch in Zig with @Vector SIMD for Pisco and Vodka — zero copied shader or driver code.',
+    highlights: [
+      'Coming Soon: ground-up DXBC & DXSO bytecode-to-SPIR-V 1.6 compiler targeting Vulkan 1.4 dynamic rendering, graphics pipeline libraries, and descriptor buffers.',
+      'Zig @Vector SIMD hot-path kernels for constant-buffer/state hashing, command-stream translation, and lock-free multi-threaded submission.'
+    ],
+    deepDetails: [
+      'Active development tracked on unstable with milestone promotion to stable; Phase 0 foundation, architecture, shader pipeline spec, and roadmap are live.',
+      'Cross-compiles native Windows PE DLLs (dxgi.dll, d3d11.dll, d3d10core.dll, d3d9.dll, d3d8.dll) directly from Linux via zig build.',
+      'Licensed under GPL-3.0; clean-room implementation built specifically to pair with Vodka and Pisco.'
+    ],
+    cmd: 'git clone https://github.com/buntatoes/bitters.git && zig build test',
+    links: [
+      { label: 'Source', url: 'https://github.com/buntatoes/bitters', primary: true },
+      { label: 'Architecture', url: 'https://github.com/buntatoes/bitters/blob/stable/docs/ARCHITECTURE.md' },
+      { label: 'Roadmap', url: 'https://github.com/buntatoes/bitters/blob/stable/docs/ROADMAP.md' }
     ]
   },
   {
@@ -199,11 +230,20 @@ const TERMINAL_SNIPPETS = {
     title: 'buntatoes@linux ~/vodka',
     lines: [
       '<span class="t-prompt">$</span> <span class="t-cmd">zig build -Doptimize=ReleaseSafe -Dglibc-compat=true</span>',
-      '<span class="t-dim">compiling 375 PE modules (x86_64 · i386 · aarch64) + 116 PE64 utils...</span>',
-      '<span class="t-ok">built 1,309 native artifacts · 0 errors</span>',
+      '<span class="t-dim">compiling 731 multi-arch PE modules (x86_64 · i386 · aarch64) · 0 legacy C files...</span>',
+      '<span class="t-ok">standalone Zig + inline asm runtime built · 0 errors</span>',
       '',
-      '<span class="t-prompt">$</span> <span class="t-cmd">./zig-out/bin/vodka64-preloader ./zig-out/bin/vodka64 vodka_vk_3d.exe</span>',
-      '<span class="t-ok">VODKA_VULKAN_3D_DEPTH_RENDER_OK</span> <span class="t-accent">(AMD Radeon RX 7900 XT · RADV NAVI31)</span>'
+      '<span class="t-prompt">$</span> <span class="t-cmd">./zig-out/bin/vodka64-preloader ./zig-out/bin/vodka64 mingw64_d3d11_vk.exe</span>',
+      '<span class="t-ok">MINGW64_CPP_DEEP_OK · MINGW32_WOW64_DEEP_OK · MINGW64_D3D11_VK_WSI_OK</span> <span class="t-accent">(RADV NAVI31)</span>'
+    ]
+  },
+  bitters: {
+    title: 'buntatoes@linux ~/bitters (coming soon)',
+    lines: [
+      '<span class="t-prompt">$</span> <span class="t-cmd">git clone https://github.com/buntatoes/bitters.git &amp;&amp; zig build test</span>',
+      '<span class="t-dim">branches: stable + unstable · Zig + @Vector SIMD · GPL-3.0 clean-room</span>',
+      '<span class="t-accent">pipeline: DXGI / D3D8–11 -&gt; DXBC/DXSO -&gt; SPIR-V 1.6 -&gt; Vulkan 1.4</span>',
+      '<span class="t-ok">Phase 0 foundation live · full Direct3D translator coming soon</span>'
     ]
   },
   anvil: {
@@ -610,7 +650,7 @@ function initInteractiveTerminal() {
         activeTermKey,
         [
           echo,
-          '<span class="t-accent">ls</span>                 <span class="t-dim">list all 6 featured projects</span>',
+          '<span class="t-accent">ls</span>                 <span class="t-dim">list all 7 featured projects</span>',
           '<span class="t-accent">info &lt;project&gt;</span>     <span class="t-dim">show stack, release, and build command</span>',
           '<span class="t-accent">open &lt;project&gt;</span>     <span class="t-dim">open project detail sheet (e.g. open anvil)</span>',
           '<span class="t-accent">wiki &lt;project&gt;</span>     <span class="t-dim">launch project GitHub Wiki</span>',
@@ -638,7 +678,7 @@ function initInteractiveTerminal() {
         activeTermKey,
         [
           echo,
-          '<span class="t-ok">Zig + asm</span>      <span class="t-dim">Vodka runtime (375 PE modules), Pisco, EU5 RPC</span>',
+          '<span class="t-ok">Zig + asm</span>      <span class="t-dim">Vodka runtime (731 PE modules), Bitters (Coming Soon), Pisco, EU5 RPC</span>',
           '<span class="t-accent">Rust + C++20</span>   <span class="t-dim">Anvil Browser (Forge, Prism, Cinder JS/Wasm)</span>',
           '<span class="t-prompt">Go (stdlib)</span>    <span class="t-dim">Cinderboot static USB flasher + Anvil Forge libs</span>',
           '<span class="t-cmd">Ruby 3.2+</span>      <span class="t-dim">RubyLock RPC (zero-gem Deadlock Discord RPC)</span>'

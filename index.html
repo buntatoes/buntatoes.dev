@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>buntatoes.dev — Systems Runtimes, Custom Engines &amp; Zero-Dependency Tools</title>
-  <meta name="description" content="Open-source systems projects by buntatoes: Vodka, Anvil Browser, Pisco, Cinderboot, EU5 RPC, and RubyLock RPC — engineered in Zig, Rust, Go, C++20, inline assembly, and Ruby." />
+  <meta name="description" content="Open-source systems projects by buntatoes: Vodka, Bitters, Anvil Browser, Pisco, Cinderboot, EU5 RPC, and RubyLock RPC — engineered in Zig, Rust, Go, C++20, inline assembly, and Ruby." />
   <meta name="theme-color" content="#090b10" />
   <link rel="canonical" href="https://buntatoes.dev/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -149,15 +149,15 @@
 
           <div class="hero-metrics" aria-label="Portfolio highlights">
             <div class="metric">
-              <span class="metric-value" data-count="6">6</span>
+              <span class="metric-value" data-count="7">7</span>
               <span class="metric-label">Featured Repos</span>
             </div>
             <div class="metric">
-              <span class="metric-value" data-count="244" data-suffix="k+">244k+</span>
+              <span class="metric-value" data-count="315" data-suffix="k+">315k+</span>
               <span class="metric-label">Active Zig LOC</span>
             </div>
             <div class="metric">
-              <span class="metric-value" data-count="375">375</span>
+              <span class="metric-value" data-count="731">731</span>
               <span class="metric-label">3-Arch PE Modules</span>
             </div>
             <div class="metric">
@@ -170,7 +170,7 @@
         <div class="hero-stage">
           <div class="stage-orbit-badge badge-top" aria-hidden="true">
             <span class="badge-dot" style="background: #38bdf8"></span>
-            <span>Vulkan 1.4 · Wayland · PE64</span>
+            <span>Vulkan 1.4 · Wayland · PE64/PE32</span>
           </div>
           <div class="stage-orbit-badge badge-bottom" aria-hidden="true">
             <span class="badge-dot" style="background: #ff6b24"></span>
@@ -185,6 +185,7 @@
               <span class="terminal-title" id="terminalTitle">buntatoes@linux ~ vodka</span>
               <div class="terminal-tabs" role="tablist" aria-label="Preview project commands">
                 <button class="term-tab active" data-term="vodka" role="tab" aria-selected="true">vodka</button>
+                <button class="term-tab" data-term="bitters" role="tab" aria-selected="false">bitters</button>
                 <button class="term-tab" data-term="anvil" role="tab" aria-selected="false">anvil</button>
                 <button class="term-tab" data-term="pisco" role="tab" aria-selected="false">pisco</button>
                 <button class="term-tab" data-term="cinderboot" role="tab" aria-selected="false">cinderboot</button>
@@ -213,9 +214,9 @@
               style="--lang-accent: #f7a41d"
               data-lang-filter="zig"
               data-lang-accent="#f7a41d"
-              data-tooltip="Vodka · Pisco · EU5 RPC — Filter"
-              title="Zig — Vodka, Pisco, EU5 RPC (Click to filter)"
-              aria-label="Zig: Vodka, Pisco, EU5 RPC — filter projects"
+              data-tooltip="Vodka · Bitters · Pisco · EU5 RPC — Filter"
+              title="Zig — Vodka, Bitters, Pisco, EU5 RPC (Click to filter)"
+              aria-label="Zig: Vodka, Bitters, Pisco, EU5 RPC — filter projects"
             >
               <svg class="lang-svg" width="18" height="18" aria-hidden="true"><use href="#icon-lang-zig" /></svg>
               <span>Zig</span>
@@ -316,6 +317,7 @@
         <span>RUST · 14-CRATE BROWSER WORKSPACE</span>
         <span>FORGE · PRISM · CINDER JIT/WASM</span>
         <span>VULKAN 1.4 · WAYLAND · DIRECT3D 11</span>
+        <span>BITTERS · D3D8–11 TO VULKAN 1.4 (COMING SOON)</span>
         <span>PURE GO STDLIB · CGO=0</span>
         <span>PURE RUBY 3.2+ · ZERO GEMS</span>
         <span>ZERO TELEMETRY · ZERO BLOAT</span>
@@ -323,6 +325,7 @@
         <span>RUST · 14-CRATE BROWSER WORKSPACE</span>
         <span>FORGE · PRISM · CINDER JIT/WASM</span>
         <span>VULKAN 1.4 · WAYLAND · DIRECT3D 11</span>
+        <span>BITTERS · D3D8–11 TO VULKAN 1.4 (COMING SOON)</span>
         <span>PURE GO STDLIB · CGO=0</span>
         <span>PURE RUBY 3.2+ · ZERO GEMS</span>
         <span>ZERO TELEMETRY · ZERO BLOAT</span>
@@ -339,7 +342,7 @@
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filter projects">
-            <button class="filter-btn active" data-filter="all" type="button">All <span class="count">6</span></button>
+            <button class="filter-btn active" data-filter="all" type="button">All <span class="count">7</span></button>
             <button class="filter-btn" data-filter="runtime" type="button">Runtimes &amp; Gaming</button>
             <button class="filter-btn" data-filter="browser" type="button">Browser</button>
             <button class="filter-btn" data-filter="utility" type="button">System Utilities</button>
@@ -376,7 +379,7 @@
               </div>
               <span class="wiki-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>Architecture, 43-opcode vodkaserver RPC, PE64/PE32/WoW64 loader, DXGI/Vulkan bridge, PipeWire audio, and clean-room roadmap.</p>
+            <p>Architecture, 43-opcode vodkaserver RPC, hardware PE32/WoW64 &amp; PE64 loader, x86_64 SEH/VEH, dynamic Vulkan 1.4 WSI, PipeWire audio, and 731 PE modules.</p>
           </a>
 
           <a class="wiki-card wiki-wide" style="--card-accent: #ff6b24" href="https://github.com/buntatoes/anvil-browser/wiki" target="_blank" rel="noopener noreferrer">
@@ -507,7 +510,7 @@
             <h3>Anti-Cheat &amp; Online Multiplayer — Use at Your Own Risk</h3>
           </div>
           <p>
-            <strong>Vodka</strong> and <strong>Pisco</strong> are experimental compatibility tools under active development. While designed strictly as non-invasive compatibility layers (zero memory tampering, code injection, or anti-cheat bypassing), running online multiplayer games protected by anti-cheat systems (VAC, Easy Anti-Cheat, BattlEye, Warframe's anti-cheat, etc.) through unofficial runtimes is strictly at your own risk.
+            <strong>Vodka</strong>, <strong>Bitters</strong>, and <strong>Pisco</strong> are experimental compatibility tools under active development. While designed strictly as non-invasive compatibility layers (zero memory tampering, code injection, or anti-cheat bypassing), running online multiplayer games protected by anti-cheat systems (VAC, Easy Anti-Cheat, BattlEye, Warframe's anti-cheat, etc.) through unofficial runtimes is strictly at your own risk.
           </p>
           <p class="notice-sub">
             By contrast, <strong>EU5 RPC</strong> and <strong>RubyLock RPC</strong> are strictly external, read-only log/telemetry readers that never touch game memory, inject DLLs, or modify game files.
@@ -524,7 +527,7 @@
             <h3>Hardware Testing Matrix</h3>
           </div>
           <p>
-            <strong>Vodka</strong> and <strong>Pisco</strong> are currently developed and live-verified exclusively on an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT (RADV NAVI31)</strong> on Linux. NVIDIA and Intel GPU/CPU support is currently untested — hardware reports and pull requests are welcome on GitHub.
+            <strong>Vodka</strong>, <strong>Bitters</strong>, and <strong>Pisco</strong> are currently developed and live-verified exclusively on an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT (RADV NAVI31)</strong> on Linux. NVIDIA and Intel GPU/CPU support is currently untested — hardware reports and pull requests are welcome on GitHub.
           </p>
         </div>
       </div>
@@ -543,6 +546,7 @@
 
       <div class="footer-links">
         <a href="https://github.com/buntatoes/vodka" target="_blank" rel="noopener noreferrer">Vodka</a>
+        <a href="https://github.com/buntatoes/bitters" target="_blank" rel="noopener noreferrer">Bitters</a>
         <a href="https://github.com/buntatoes/anvil-browser" target="_blank" rel="noopener noreferrer">Anvil Browser</a>
         <a href="https://github.com/buntatoes/pisco" target="_blank" rel="noopener noreferrer">Pisco</a>
         <a href="https://github.com/buntatoes/cinderboot" target="_blank" rel="noopener noreferrer">Cinderboot</a>
