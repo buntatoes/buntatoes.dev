@@ -5,7 +5,7 @@ const PROJECTS = [
     id: 'vodka',
     repo: 'buntatoes/vodka',
     name: 'Vodka',
-    subtitle: 'Clean-Room Windows Compatibility Runtime',
+    subtitle: 'Standalone Windows Compatibility Runtime',
     category: 'runtime',
     langs: ['zig', 'asm'],
     featured: true,
@@ -24,7 +24,7 @@ const PROJECTS = [
     deepDetails: [
       '315k+ active lines of original Zig & inline assembly with 100% of legacy C/LGPL code removed.',
       'Live-verified against real MinGW GCC 16.2 PE64 & PE32 C++ executables (threads, SEH, TLS, files, hardware CS=0x23 WoW64, and Vulkan 1.4 WSI on RADV NAVI31).',
-      'Designed as the clean-room runtime foundation for Pisco and the upcoming Bitters Direct3D-to-Vulkan translation layer.',
+      'Designed as the standalone runtime foundation for Pisco and the upcoming Bitters Direct3D-to-Vulkan translation layer.',
       'Vodka name, wordmark, and logo remain All Rights Reserved.'
     ],
     cmd: 'zig build -Doptimize=ReleaseSafe -Dglibc-compat=true',
@@ -51,7 +51,7 @@ const PROJECTS = [
     highlights: [
       '14-crate Rust workspace spanning DOM, CSS cascade, flex/grid/table layout, display-list painting, TrueType/OpenType rasterization, and CPU/OpenGL/Direct3D 11 compositing.',
       'Custom Forge (HTML/layout), Prism (CSS), and Cinder (JavaScript/WebAssembly + x86-64 compiler) engines with built-in adblock-rust filtering and process sandboxing.',
-      'Clean-room WebM (VP8/Opus) & MP4 media pipeline streaming PCM16 audio directly to native WinMM WaveOut on Windows and ALSA PCM on Linux.'
+      'From-scratch WebM (VP8/Opus) & MP4 media pipeline streaming PCM16 audio directly to native WinMM WaveOut on Windows and ALSA PCM on Linux.'
     ],
     deepDetails: [
       'Stable & testing branches track v.28 (0.28.0); unstable development tracks v.29 (0.29.0) with prebuilt 64-bit Windows and Linux releases.',
@@ -100,7 +100,7 @@ const PROJECTS = [
     id: 'bitters',
     repo: 'buntatoes/bitters',
     name: 'Bitters',
-    subtitle: 'Coming Soon · Clean-Room D3D8–11 & DXGI to Vulkan 1.4',
+    subtitle: 'Coming Soon · From-Scratch D3D8–11 & DXGI to Vulkan 1.4',
     category: 'runtime',
     langs: ['zig'],
     featured: true,
@@ -110,7 +110,7 @@ const PROJECTS = [
     license: 'Apache-2.0',
     platforms: 'Windows PE (x86_64 · i386 · aarch64)',
     description:
-      'Clean-room Direct3D 8/9/10/11 and DXGI to Vulkan 1.4 translation layer being built from scratch in Zig with @Vector SIMD for Pisco and Vodka — zero copied shader or driver code.',
+      'Standalone Direct3D 8/9/10/11 and DXGI to Vulkan 1.4 translation layer being built from scratch in Zig with @Vector SIMD for Pisco and Vodka — zero copied shader or driver code.',
     highlights: [
       'Coming Soon: ground-up DXBC & DXSO bytecode-to-SPIR-V 1.6 compiler targeting Vulkan 1.4 dynamic rendering, graphics pipeline libraries, and descriptor buffers.',
       'Zig @Vector SIMD hot-path kernels for constant-buffer/state hashing, command-stream translation, and lock-free multi-threaded submission.'
@@ -118,7 +118,7 @@ const PROJECTS = [
     deepDetails: [
       'Active development tracked on unstable with milestone promotion to stable; Phase 0 foundation, architecture, shader pipeline spec, and roadmap are live.',
       'Cross-compiles native Windows PE DLLs (dxgi.dll, d3d11.dll, d3d10core.dll, d3d9.dll, d3d8.dll) directly from Linux via zig build.',
-      'Licensed under Apache-2.0; clean-room implementation built specifically to pair with Vodka and Pisco.'
+      'Licensed under Apache-2.0; built from scratch specifically to pair with Vodka and Pisco.'
     ],
     cmd: 'git clone https://github.com/buntatoes/bitters.git && zig build test',
     links: [
@@ -241,7 +241,7 @@ const TERMINAL_SNIPPETS = {
     title: 'buntatoes@linux ~/bitters (coming soon)',
     lines: [
       '<span class="t-prompt">$</span> <span class="t-cmd">git clone https://github.com/buntatoes/bitters.git &amp;&amp; zig build test</span>',
-      '<span class="t-dim">branches: stable + unstable · Zig + @Vector SIMD · Apache-2.0 clean-room</span>',
+      '<span class="t-dim">branches: stable + unstable · Zig + @Vector SIMD · Apache-2.0 standalone</span>',
       '<span class="t-accent">pipeline: DXGI / D3D8–11 -&gt; DXBC/DXSO -&gt; SPIR-V 1.6 -&gt; Vulkan 1.4</span>',
       '<span class="t-ok">Phase 0 foundation live · full Direct3D translator coming soon</span>'
     ]
