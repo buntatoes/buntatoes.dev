@@ -372,9 +372,10 @@ function renderProjects(animate = false) {
 
       return `
         <article class="project-card${featuredClass}${enterClass}" style="--card-accent: ${p.accent};${delayStyle}" data-id="${p.id}">
-          <div class="card-top">
+          <div class="card-banner">
+            <img class="card-watermark" src="${p.icon}" alt="" aria-hidden="true" loading="lazy" />
             <div class="card-identity">
-              <img class="card-icon" src="${p.icon}" alt="${escapeHtml(p.name)} logo" width="52" height="52" loading="lazy" />
+              <img class="card-icon" src="${p.icon}" alt="${escapeHtml(p.name)} logo" width="56" height="56" loading="lazy" />
               <div class="card-title-wrap">
                 <h3>${escapeHtml(p.name)}</h3>
                 <div class="card-subtitle">${escapeHtml(p.subtitle)}</div>
@@ -386,33 +387,35 @@ function renderProjects(animate = false) {
             </div>
           </div>
 
-          <p class="card-desc">${escapeHtml(p.description)}</p>
+          <div class="card-body">
+            <p class="card-desc">${escapeHtml(p.description)}</p>
 
-          <ul class="card-highlights">
-            ${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
-          </ul>
+            <ul class="card-highlights">
+              ${p.highlights.slice(0, 2).map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+            </ul>
 
-          ${renderLangBar(meta?.languages)}
+            ${renderLangBar(meta?.languages)}
 
-          <div class="tag-row">
-            ${p.langs.map((l) => `<span class="tag">${escapeHtml(l.toUpperCase())}</span>`).join('')}
-            <span class="tag">${escapeHtml(p.license)}</span>
-            <span class="tag">${escapeHtml(p.platforms)}</span>
-          </div>
+            <div class="tag-row">
+              ${p.langs.map((l) => `<span class="tag">${escapeHtml(l.toUpperCase())}</span>`).join('')}
+              <span class="tag">${escapeHtml(p.license)}</span>
+              <span class="tag">${escapeHtml(p.platforms)}</span>
+            </div>
 
-          <div class="card-cmd">
-            <code>${escapeHtml(p.cmd)}</code>
-            <button class="copy-btn" type="button" data-copy="${escapeHtml(p.cmd)}">Copy</button>
-          </div>
+            <div class="card-cmd">
+              <code>${escapeHtml(p.cmd)}</code>
+              <button class="copy-btn" type="button" data-copy="${escapeHtml(p.cmd)}">Copy</button>
+            </div>
 
-          <div class="card-actions">
-            ${p.links
-              .map(
-                (l) =>
-                  `<a class="card-link${l.primary ? ' card-link-primary' : ''}" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`
-              )
-              .join('')}
-            <button class="card-link" type="button" data-details="${p.id}">Details</button>
+            <div class="card-actions">
+              ${p.links
+                .map(
+                  (l) =>
+                    `<a class="card-link${l.primary ? ' card-link-primary' : ''}" href="${l.url}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)} ↗</a>`
+                )
+                .join('')}
+              <button class="card-link" type="button" data-details="${p.id}">Details</button>
+            </div>
           </div>
         </article>
       `;
@@ -905,6 +908,265 @@ function initCounters() {
   }
 
   requestAnimationFrame(tick);
+}
+
+function initFluidShader() {
+  const canvas = document.getElementById('fluidShader');
+  if (!(canvas instanceof HTMLCanvasElement)) return;
+
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' }) ||
+    canvas.getContext('webgl', { alpha: true, antialias: false });
+  if (!gl) return;
+
+  const isWebGL2 = typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+
+  const vertSrc = isWebGL2
+    ? `#version 300 es
+      in vec2 a_pos;
+      out vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }`
+    : `attribute vec2 a_pos;
+      varying vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }`;
+
+  const fragSrc = isWebGL2
+    ? `#version 300 es
+      precision highp float;
+      in vec2 v_uv;
+      out vec4 fragColor;
+      uniform vec2 u_res;
+      uniform float u_time;
+      uniform vec2 u_mouse;
+      uniform vec2 u_vel;
+      uniform vec3 u_accent;
+      uniform float u_light;
+      uniform float u_pulse;
+      uniform vec2 u_pulsePos;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.02;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main() {
+        vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
+        vec2 p = (v_uv - 0.5) * aspect;
+        vec2 m = (u_mouse - 0.5) * aspect;
+        float t = u_time * 0.16;
+
+        vec2 d = p - m;
+        float dist = length(d);
+        float influence = exp(-dist * 3.1);
+
+        // Fluid pointer vortex & velocity wake distortion
+        float swirl = influence * 1.15;
+        mat2 srot = mat2(cos(swirl), -sin(swirl), sin(swirl), cos(swirl));
+        vec2 warped = p + (srot * d - d) * 0.42 - u_vel * influence * 0.45;
+
+        // Click harmonic wave ring
+        vec2 dp = p - (u_pulsePos - 0.5) * aspect;
+        float rDist = length(dp);
+        float ring = exp(-abs(rDist - (1.0 - u_pulse) * 0.95) * 26.0) * u_pulse;
+        warped += normalize(dp + 0.0001) * ring * 0.045;
+
+        vec2 q = vec2(fbm(warped * 1.65 + vec2(t, -t * 0.7)), fbm(warped * 1.65 + vec2(-t * 0.6, t * 0.9) + 4.2));
+        float f = fbm(warped * 2.1 + q * 1.85 + vec2(t * 0.4, -t * 0.35));
+
+        vec3 baseDark = vec3(0.02, 0.025, 0.045);
+        vec3 baseLight = vec3(0.95, 0.97, 0.99);
+        vec3 colA = u_accent;
+        vec3 colB = vec3(0.51, 0.55, 0.97);
+        vec3 colC = vec3(1.0, 0.42, 0.14);
+
+        float ribbon = smoothstep(0.32, 0.78, f);
+        float crest = smoothstep(0.58, 0.92, f);
+        vec3 liquid = mix(colB, colA, clamp(q.x * 1.25, 0.0, 1.0));
+        liquid = mix(liquid, colC, clamp(q.y * 0.65 - 0.15, 0.0, 1.0));
+
+        float cursorGlow = exp(-dist * 2.6) * 0.65 + ring * 0.55;
+        float vignette = smoothstep(1.25, 0.2, length(p));
+
+        vec3 darkScene = baseDark + liquid * (ribbon * 0.30 * vignette + crest * 0.24 + cursorGlow * 0.52);
+        vec3 lightScene = mix(baseLight, liquid, ribbon * 0.16 + cursorGlow * 0.22);
+
+        vec3 outCol = mix(darkScene, lightScene, u_light);
+        fragColor = vec4(outCol, 1.0);
+      }`
+    : `precision mediump float;
+      varying vec2 v_uv;
+      uniform vec2 u_res;
+      uniform float u_time;
+      uniform vec2 u_mouse;
+      uniform vec2 u_vel;
+      uniform vec3 u_accent;
+      uniform float u_light;
+      uniform float u_pulse;
+      uniform vec2 u_pulsePos;
+      void main() {
+        vec2 p = v_uv - u_mouse;
+        float g = exp(-length(p) * 3.2) * 0.45;
+        vec3 base = mix(vec3(0.02, 0.025, 0.045), vec3(0.95, 0.97, 0.99), u_light);
+        gl_FragColor = vec4(base + u_accent * g, 1.0);
+      }`;
+
+  function compile(type, src) {
+    const sh = gl.createShader(type);
+    if (!sh) return null;
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      gl.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
+
+  const vs = compile(gl.VERTEX_SHADER, vertSrc);
+  const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+  if (!vs || !fs) return;
+
+  const prog = gl.createProgram();
+  if (!prog) return;
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+  const posLoc = gl.getAttribLocation(prog, 'a_pos');
+  const uRes = gl.getUniformLocation(prog, 'u_res');
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+  const uVel = gl.getUniformLocation(prog, 'u_vel');
+  const uAccent = gl.getUniformLocation(prog, 'u_accent');
+  const uLight = gl.getUniformLocation(prog, 'u_light');
+  const uPulse = gl.getUniformLocation(prog, 'u_pulse');
+  const uPulsePos = gl.getUniformLocation(prog, 'u_pulsePos');
+
+  let w = 0;
+  let h = 0;
+  function resize() {
+    const scale = Math.min(window.devicePixelRatio || 1, 1.25) * 0.65;
+    w = Math.max(240, Math.floor(window.innerWidth * scale));
+    h = Math.max(180, Math.floor(window.innerHeight * scale));
+    canvas.width = w;
+    canvas.height = h;
+    gl.viewport(0, 0, w, h);
+  }
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+
+  const state = {
+    tx: 0.5,
+    ty: 0.65,
+    mx: 0.5,
+    my: 0.65,
+    vx: 0,
+    vy: 0,
+    ar: 56 / 255,
+    ag: 189 / 255,
+    ab: 248 / 255,
+    pulse: 0,
+    px: 0.5,
+    py: 0.5
+  };
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      const nx = e.clientX / Math.max(window.innerWidth, 1);
+      const ny = 1 - e.clientY / Math.max(window.innerHeight, 1);
+      state.vx = (nx - state.tx) * 2.2 + state.vx * 0.6;
+      state.vy = (ny - state.ty) * 2.2 + state.vy * 0.6;
+      state.tx = nx;
+      state.ty = ny;
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (!motionEnabled) return;
+      state.px = e.clientX / Math.max(window.innerWidth, 1);
+      state.py = 1 - e.clientY / Math.max(window.innerHeight, 1);
+      state.pulse = 1.0;
+    },
+    { passive: true }
+  );
+
+  let rafId = 0;
+  let drewOnce = false;
+  const start = performance.now();
+
+  function render(now) {
+    rafId = requestAnimationFrame(render);
+    if (document.hidden || (!motionEnabled && drewOnce)) return;
+    drewOnce = true;
+
+    state.mx += (state.tx - state.mx) * 0.085;
+    state.my += (state.ty - state.my) * 0.085;
+    state.vx *= 0.92;
+    state.vy *= 0.92;
+    state.pulse *= 0.955;
+    if (state.pulse < 0.01) state.pulse = 0;
+
+    state.ar += (accentTarget.r / 255 - state.ar) * 0.05;
+    state.ag += (accentTarget.g / 255 - state.ag) * 0.05;
+    state.ab += (accentTarget.b / 255 - state.ab) * 0.05;
+
+    const isLight = document.documentElement.dataset.theme === 'light' ? 1.0 : 0.0;
+
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    gl.uniform2f(uRes, w, h);
+    gl.uniform1f(uTime, (now - start) * 0.001);
+    gl.uniform2f(uMouse, state.mx, state.my);
+    gl.uniform2f(uVel, state.vx, state.vy);
+    gl.uniform3f(uAccent, state.ar, state.ag, state.ab);
+    gl.uniform1f(uLight, isLight);
+    gl.uniform1f(uPulse, state.pulse);
+    gl.uniform2f(uPulsePos, state.px, state.py);
+
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  rafId = requestAnimationFrame(render);
+  window.addEventListener('pagehide', () => cancelAnimationFrame(rafId));
 }
 
 function initReactiveField() {
@@ -1617,6 +1879,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initInteractiveTerminal();
   initCommandPalette();
+  initFluidShader();
   initReactiveField();
   initInteractiveSurfaces();
   initScrollEffects();
