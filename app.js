@@ -506,11 +506,48 @@ function applyFilter(filter, scrollToGrid = false) {
   if (!validBtn) return false;
   activeFilter = filter;
   document.querySelectorAll('.filter-btn').forEach((b) => b.classList.toggle('active', b === validBtn));
+  document.querySelectorAll('.lang-logo-btn[data-lang-filter]').forEach((b) => {
+    const isMatch = b.dataset.langFilter === filter;
+    b.classList.toggle('active', isMatch);
+    b.setAttribute('aria-pressed', String(isMatch));
+  });
   renderProjects(true);
   if (scrollToGrid) {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   return true;
+}
+
+function initHeroLangBar() {
+  const buttons = document.querySelectorAll('.lang-logo-btn');
+  if (!buttons.length) return;
+
+  buttons.forEach((btn) => {
+    const accent = btn.dataset.langAccent;
+    const filter = btn.dataset.langFilter;
+    const termKey = btn.dataset.langTerm;
+
+    if (filter) {
+      btn.setAttribute('aria-pressed', String(activeFilter === filter));
+    }
+
+    btn.addEventListener('pointerenter', () => {
+      if (accent) setActiveAccent(accent);
+    });
+
+    btn.addEventListener('focus', () => {
+      if (accent) setActiveAccent(accent);
+    });
+
+    btn.addEventListener('click', () => {
+      if (accent) setActiveAccent(accent);
+      if (filter) {
+        applyFilter(filter, true);
+      } else if (termKey) {
+        renderTerminal(termKey);
+      }
+    });
+  });
 }
 
 function initInteractiveTerminal() {
@@ -1877,6 +1914,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProjects();
   hydrateGitHubMetadata();
   initCounters();
+  initHeroLangBar();
   initInteractiveTerminal();
   initCommandPalette();
   initFluidShader();
