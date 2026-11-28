@@ -92,6 +92,7 @@ const PROJECTS = [
     cmd: 'cinderboot flash --image linux.iso --device /dev/sdX --verify',
     links: [
       { label: 'Source', url: 'https://github.com/buntatoes/cinderboot', primary: true },
+      { label: 'Wiki', url: 'https://github.com/buntatoes/cinderboot/wiki' },
       { label: 'Releases', url: 'https://github.com/buntatoes/cinderboot/releases/latest' }
     ]
   },
@@ -123,6 +124,7 @@ const PROJECTS = [
     cmd: 'zig build -Doptimize=ReleaseSafe && ./zig-out/bin/eu5-rpc --once',
     links: [
       { label: 'Source', url: 'https://github.com/buntatoes/eu5-rpc', primary: true },
+      { label: 'Wiki', url: 'https://github.com/buntatoes/eu5-rpc/wiki' },
       { label: 'Releases', url: 'https://github.com/buntatoes/eu5-rpc/releases/latest' }
     ]
   },
@@ -154,6 +156,7 @@ const PROJECTS = [
     cmd: 'rubylock-rpc --launch-with-command -- %command%',
     links: [
       { label: 'Source', url: 'https://github.com/buntatoes/rubylock-rpc', primary: true },
+      { label: 'Wiki', url: 'https://github.com/buntatoes/rubylock-rpc/wiki' },
       { label: 'Releases', url: 'https://github.com/buntatoes/rubylock-rpc/releases/latest' }
     ]
   }
@@ -295,7 +298,14 @@ function renderTerminal(key) {
   const titleEl = document.getElementById('terminalTitle');
   const outEl = document.getElementById('terminalOutput');
   if (titleEl) titleEl.textContent = snip.title;
-  if (outEl) outEl.innerHTML = snip.lines.join('\n');
+  if (outEl) {
+    outEl.innerHTML = snip.lines
+      .map(
+        (line, i) =>
+          `<span class="terminal-line" style="animation-delay: ${i * 42}ms">${line || '&nbsp;'}</span>`
+      )
+      .join('');
+  }
 
   document.querySelectorAll('.term-tab').forEach((btn) => {
     const active = btn.dataset.term === key;
@@ -394,11 +404,396 @@ async function hydrateGitHubMetadata() {
   }
 }
 
+function initReactiveField() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+
+  const canvas = document.getElementById('reactiveField');
+  const aura = document.getElementById('cursorAura');
+  if (!(canvas instanceof HTMLCanvasElement)) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const paletteDark = [
+    [56, 189, 248],
+    [129, 140, 248],
+    [251, 146, 60],
+    [244, 63, 94],
+    [52, 211, 153]
+  ];
+  const paletteLight = [
+    [2, 132, 199],
+    [79, 70, 229],
+    [234, 88, 12],
+    [225, 29, 72],
+    [5, 150, 105]
+  ];
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let particles = [];
+  const ripples = [];
+
+  const pointer = {
+    x: -9999,
+    y: -9999,
+    smoothX: window.innerWidth * 0.5,
+    smoothY: window.innerHeight * 0.35,
+    vx: 0,
+    vy: 0,
+    active: false
+  };
+
+  function createParticles() {
+    const count = Math.min(135, Math.max(52, Math.floor((width * height) / 14500)));
+    particles = [];
+    for (let i = 0; i < count; i++) {
+      const x = Math.random() * width;
+      const y = Math.random() * height;
+      const angle = Math.random() * Math.PI * 2;
+      particles.push({
+        x,
+        y,
+        homeX: x,
+        homeY: y,
+        vx: Math.cos(angle) * 0.25,
+        vy: Math.sin(angle) * 0.25,
+        angle,
+        size: 1.5 + Math.random() * 2.1,
+        len: 4 + Math.random() * 8,
+        colorIdx: i % paletteDark.length,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.35 + Math.random() * 0.65,
+        energy: 0
+      });
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    createParticles();
+  }
+
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (pointer.active) {
+        pointer.vx = (e.clientX - pointer.x) * 0.55 + pointer.vx * 0.45;
+        pointer.vy = (e.clientY - pointer.y) * 0.55 + pointer.vy * 0.45;
+      }
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      pointer.active = true;
+      aura?.classList.add('active');
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('pointerleave', () => {
+    pointer.active = false;
+    aura?.classList.remove('active');
+  });
+
+  window.addEventListener(
+    'pointerdown',
+    (e) => {
+      ripples.push({
+        x: e.clientX,
+        y: e.clientY,
+        radius: 12,
+        maxRadius: 280,
+        alpha: 0.45
+      });
+      if (ripples.length > 5) ripples.shift();
+    },
+    { passive: true }
+  );
+
+  let rafId = 0;
+  let lastTime = performance.now();
+
+  function frame(now) {
+    rafId = requestAnimationFrame(frame);
+    if (document.hidden) return;
+
+    const dt = Math.min(32, now - lastTime) / 16.667;
+    lastTime = now;
+    const t = now * 0.00045;
+    const isLight = document.documentElement.dataset.theme === 'light';
+    const palette = isLight ? paletteLight : paletteDark;
+
+    if (pointer.active) {
+      pointer.smoothX += (pointer.x - pointer.smoothX) * 0.14 * dt;
+      pointer.smoothY += (pointer.y - pointer.smoothY) * 0.14 * dt;
+      pointer.vx *= 0.9;
+      pointer.vy *= 0.9;
+      if (aura) {
+        aura.style.transform = `translate3d(${pointer.smoothX}px, ${pointer.smoothY}px, 0)`;
+      }
+    }
+
+    ctx.clearRect(0, 0, width, height);
+
+    // Update and draw expanding click ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i];
+      r.radius += 7.5 * dt;
+      r.alpha *= 0.94;
+      if (r.radius >= r.maxRadius || r.alpha < 0.015) {
+        ripples.splice(i, 1);
+        continue;
+      }
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = isLight
+        ? `rgba(2, 132, 199, ${r.alpha * 0.45})`
+        : `rgba(56, 189, 248, ${r.alpha * 0.6})`;
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+    }
+
+    const interactRadius = 210;
+    const linkRadius = 115;
+    const energized = [];
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      // Ambient fluid flow field drift
+      const flowAngle =
+        Math.sin(p.x * 0.0032 + t) * Math.cos(p.y * 0.0032 - t * 0.8) * Math.PI * 2;
+      p.vx += Math.cos(flowAngle) * 0.022 * p.speed * dt;
+      p.vy += Math.sin(flowAngle) * 0.022 * p.speed * dt;
+
+      let targetEnergy = 0;
+
+      // Fluid magnetic cursor swirl & wake
+      if (pointer.active) {
+        const dx = p.x - pointer.smoothX;
+        const dy = p.y - pointer.smoothY;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < interactRadius && dist > 1) {
+          const force = 1 - dist / interactRadius;
+          const nx = dx / dist;
+          const ny = dy / dist;
+          targetEnergy = force;
+
+          // Gentle inner repulsion + orbital swirl + cursor wake advection
+          const repel = dist < 68 ? (1 - dist / 68) * 0.85 : -force * 0.06;
+          const swirl = force * 0.34;
+          p.vx += (nx * repel - ny * swirl + pointer.vx * force * 0.032) * dt;
+          p.vy += (ny * repel + nx * swirl + pointer.vy * force * 0.032) * dt;
+        }
+      }
+
+      // Click ripple impulse
+      for (let j = 0; j < ripples.length; j++) {
+        const r = ripples[j];
+        const dx = p.x - r.x;
+        const dy = p.y - r.y;
+        const dist = Math.hypot(dx, dy);
+        if (Math.abs(dist - r.radius) < 34 && dist > 1) {
+          const push = (1 - Math.abs(dist - r.radius) / 34) * r.alpha * 2.2;
+          p.vx += (dx / dist) * push * dt;
+          p.vy += (dy / dist) * push * dt;
+          targetEnergy = Math.max(targetEnergy, push);
+        }
+      }
+
+      p.energy += (targetEnergy - p.energy) * 0.12 * dt;
+      p.vx *= 0.94;
+      p.vy *= 0.94;
+
+      const speed = Math.hypot(p.vx, p.vy);
+      if (speed > 4.2) {
+        p.vx = (p.vx / speed) * 4.2;
+        p.vy = (p.vy / speed) * 4.2;
+      }
+
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      // Seamless viewport wrap
+      if (p.x < -20) p.x = width + 20;
+      else if (p.x > width + 20) p.x = -20;
+      if (p.y < -20) p.y = height + 20;
+      else if (p.y > height + 20) p.y = -20;
+
+      if (speed > 0.06) {
+        const targetAngle = Math.atan2(p.vy, p.vx);
+        let diff = targetAngle - p.angle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        p.angle += diff * 0.16 * dt;
+      }
+
+      if (p.energy > 0.16) energized.push(p);
+
+      // Draw luminous capsule aligned with particle velocity
+      const [r, g, b] = palette[p.colorIdx];
+      const baseAlpha = isLight ? 0.18 : 0.24;
+      const alpha = Math.min(0.92, baseAlpha + p.energy * 0.62);
+      const length = p.len + p.energy * 10 + Math.min(speed * 2.2, 7);
+      const half = length * 0.5;
+      const cos = Math.cos(p.angle);
+      const sin = Math.sin(p.angle);
+
+      ctx.beginPath();
+      ctx.moveTo(p.x - cos * half, p.y - sin * half);
+      ctx.lineTo(p.x + cos * half, p.y + sin * half);
+      ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      ctx.lineWidth = p.size + p.energy * 0.85;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+
+    // Draw delicate constellation links among cursor-energized particles
+    for (let i = 0; i < energized.length; i++) {
+      const a = energized[i];
+      for (let j = i + 1; j < energized.length; j++) {
+        const b = energized[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < linkRadius) {
+          const alpha =
+            (1 - dist / linkRadius) * Math.min(a.energy, b.energy) * (isLight ? 0.22 : 0.3);
+          const [cr, cg, cb] = palette[a.colorIdx];
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  rafId = requestAnimationFrame(frame);
+
+  window.addEventListener('pagehide', () => cancelAnimationFrame(rafId));
+}
+
+function initInteractiveSurfaces() {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  if (reduced || !finePointer) return;
+
+  const surfaceSelector =
+    '.project-card, .wiki-card, .principle-card, .notice-card, .terminal-card';
+  const magneticSelector = '.btn-primary, .btn-secondary, .icon-btn';
+
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+
+      const card = target.closest(surfaceSelector);
+      if (card instanceof HTMLElement) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mx', `${x}px`);
+        card.style.setProperty('--my', `${y}px`);
+
+        // Shift global cursor aura toward hovered card's accent
+        const cardAccent = card.style.getPropertyValue('--card-accent');
+        if (cardAccent) {
+          document.documentElement.style.setProperty('--active-accent', cardAccent.trim());
+        }
+
+        const nx = (x / rect.width - 0.5) * 2;
+        const ny = (y / rect.height - 0.5) * 2;
+        const maxTilt = card.classList.contains('terminal-card') ? 2.4 : 3.2;
+        card.style.transform = `perspective(950px) rotateX(${(-ny * maxTilt).toFixed(2)}deg) rotateY(${(nx * maxTilt).toFixed(2)}deg) translateY(-3px)`;
+      }
+
+      const mag = target.closest(magneticSelector);
+      if (mag instanceof HTMLElement) {
+        const rect = mag.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.14;
+        mag.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    'pointerout',
+    (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+
+      const card = target.closest(surfaceSelector);
+      if (card instanceof HTMLElement && !card.contains(e.relatedTarget)) {
+        card.style.transform = '';
+      }
+
+      const mag = target.closest(magneticSelector);
+      if (mag instanceof HTMLElement && !mag.contains(e.relatedTarget)) {
+        mag.style.transform = '';
+      }
+    },
+    { passive: true }
+  );
+}
+
+function initScrollEffects() {
+  const bar = document.getElementById('scrollProgress');
+  const updateProgress = () => {
+    if (!bar) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    bar.style.transform = `scaleX(${ratio})`;
+  };
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
+  updateProgress();
+
+  const targets = document.querySelectorAll(
+    '.section-head, .wiki-card, .principle-card, .notice-card'
+  );
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  targets.forEach((el) => el.classList.add('reveal'));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+  );
+  targets.forEach((el) => observer.observe(el));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   renderTerminal('vodka');
   renderProjects();
   hydrateGitHubMetadata();
+  initReactiveField();
+  initInteractiveSurfaces();
+  initScrollEffects();
 
   document.querySelectorAll('.term-tab').forEach((btn) => {
     btn.addEventListener('click', () => renderTerminal(btn.dataset.term));

@@ -21,9 +21,13 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <canvas id="reactiveField" class="reactive-field" aria-hidden="true"></canvas>
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
   <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-3" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -34,6 +38,7 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#projects">Projects</a>
+        <a href="#wikis">Wikis</a>
         <a href="#stack">Architecture</a>
         <a href="#notices">Notices</a>
         <a href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -137,6 +142,69 @@
         </div>
 
         <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Documentation Wikis -->
+    <section id="wikis" class="section section-wikis">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Documentation</span>
+            <h2>Project Wikis</h2>
+          </div>
+          <p class="section-sub">Deep-dive architecture guides, setup instructions, build matrices, and troubleshooting directly from each codebase.</p>
+        </div>
+
+        <div class="wikis-grid">
+          <a class="wiki-card" style="--card-accent: #38bdf8" href="https://github.com/buntatoes/vodka/wiki" target="_blank" rel="noopener noreferrer">
+            <div class="wiki-card-head">
+              <img src="assets/vodka.png" alt="" width="34" height="34" loading="lazy" />
+              <div>
+                <h3>Vodka Wiki</h3>
+                <span>Runtime, PE Loader &amp; Vulkan/Wayland</span>
+              </div>
+              <span class="wiki-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>Architecture, 43-opcode vodkaserver RPC, PE64/PE32/WoW64 loader, DXGI/Vulkan bridge, PipeWire audio, and clean-room roadmap.</p>
+          </a>
+
+          <a class="wiki-card" style="--card-accent: #fb923c" href="https://github.com/buntatoes/cinderboot/wiki" target="_blank" rel="noopener noreferrer">
+            <div class="wiki-card-head">
+              <img src="assets/cinderboot.svg" alt="" width="34" height="34" loading="lazy" />
+              <div>
+                <h3>Cinderboot Wiki</h3>
+                <span>Pure-Go Flashing &amp; UEFI Internals</span>
+              </div>
+              <span class="wiki-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>Quick start, CLI &amp; desktop UI reference, GPT/FAT32/UDF/WIM-split architecture, OS-disk safety guards, and Linux/Windows builds.</p>
+          </a>
+
+          <a class="wiki-card" style="--card-accent: #f59e0b" href="https://github.com/buntatoes/eu5-rpc/wiki" target="_blank" rel="noopener noreferrer">
+            <div class="wiki-card-head">
+              <img src="assets/eu5-rpc.png" alt="" width="34" height="34" loading="lazy" />
+              <div>
+                <h3>EU5 RPC Wiki</h3>
+                <span>Pure-Zig Telemetry &amp; Discord IPC</span>
+              </div>
+              <span class="wiki-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>Installation, <code>config.toml</code> templates, read-only Steam/log state detection across 11 languages, Proton/Flatpak IPC, and troubleshooting.</p>
+          </a>
+
+          <a class="wiki-card" style="--card-accent: #f43f5e" href="https://github.com/buntatoes/rubylock-rpc/wiki" target="_blank" rel="noopener noreferrer">
+            <div class="wiki-card-head">
+              <img src="assets/rubylock-rpc.png" alt="" width="34" height="34" loading="lazy" />
+              <div>
+                <h3>RubyLock RPC Wiki</h3>
+                <span>Zero-Gem Ruby &amp; Deadlock Tracking</span>
+              </div>
+              <span class="wiki-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>Setup &amp; Steam launch options, <code>-condebug</code> log tailing, hero portrait styles, native Win32/D-Bus tray, and VAC-safety guarantees.</p>
+          </a>
+        </div>
       </div>
     </section>
 
