@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>buntatoes.dev — Systems Runtimes, Linux Gaming & Zero-Dependency Tools</title>
+  <meta name="description" content="Open-source systems projects by buntatoes: Vodka, ProtonXR, Cinderboot, EU5 RPC, and RubyLock RPC — engineered in Zig, Go, inline assembly, and Ruby." />
+  <meta name="theme-color" content="#090b10" />
+  <link rel="canonical" href="https://buntatoes.dev/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://buntatoes.dev/" />
+  <meta property="og:title" content="buntatoes.dev — Systems Runtimes & Zero-Dependency Tools" />
+  <meta property="og:description" content="Clean-room Windows compatibility runtimes, Steam Play tooling, bootable USB creators, and VAC-safe Discord Rich Presence clients." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="buntatoes.dev home">
+        <img src="assets/favicon.svg" alt="" width="28" height="28" />
+        <span class="brand-name">buntatoes<span class="brand-tld">.dev</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#stack">Architecture</a>
+        <a href="#notices">Notices</a>
+        <a href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open-Source Systems Engineering</span>
+          </div>
+          <h1>
+            Clean-room runtimes &amp; <span class="gradient-text">zero-bloat</span> native tools.
+          </h1>
+          <p class="hero-lead">
+            Independent Linux gaming runtimes, cross-platform system utilities, and VAC-safe Discord telemetry apps — engineered from scratch in <strong>Zig</strong>, <strong>Go</strong>, <strong>inline assembly</strong>, and <strong>Ruby</strong> with minimal or zero runtime dependencies.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#projects">Explore Projects</a>
+            <a class="btn btn-secondary" href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>github.com/buntatoes</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Portfolio highlights">
+            <div class="metric">
+              <span class="metric-value">5</span>
+              <span class="metric-label">Featured Repos</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">244k+</span>
+              <span class="metric-label">Active Zig LOC</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">375</span>
+              <span class="metric-label">3-Arch PE Modules</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">0</span>
+              <span class="metric-label">Telemetry / Bloat</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="terminal-card" aria-label="Interactive command preview">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title" id="terminalTitle">buntatoes@linux ~ vodka</span>
+            <div class="terminal-tabs" role="tablist" aria-label="Preview project commands">
+              <button class="term-tab active" data-term="vodka" role="tab" aria-selected="true">vodka</button>
+              <button class="term-tab" data-term="protonxr" role="tab" aria-selected="false">protonxr</button>
+              <button class="term-tab" data-term="cinderboot" role="tab" aria-selected="false">cinderboot</button>
+              <button class="term-tab" data-term="eu5" role="tab" aria-selected="false">eu5-rpc</button>
+              <button class="term-tab" data-term="rubylock" role="tab" aria-selected="false">rubylock</button>
+            </div>
+          </div>
+          <pre class="terminal-body"><code id="terminalOutput"></code></pre>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Showcase</span>
+            <h2>Featured Projects</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" type="button">All <span class="count">5</span></button>
+            <button class="filter-btn" data-filter="runtime" type="button">Runtimes &amp; Gaming</button>
+            <button class="filter-btn" data-filter="utility" type="button">System Utilities</button>
+            <button class="filter-btn" data-filter="rpc" type="button">Discord RPC</button>
+            <button class="filter-btn" data-filter="zig" type="button">Zig</button>
+            <button class="filter-btn" data-filter="go" type="button">Go</button>
+            <button class="filter-btn" data-filter="ruby" type="button">Ruby</button>
+          </div>
+        </div>
+
+        <div id="projectsGrid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Architecture & Stack -->
+    <section id="stack" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Engineering Philosophy</span>
+            <h2>Built Close to the Metal</h2>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card">
+            <div class="principle-badge badge-zig">Zig + Assembly</div>
+            <h3>Deterministic Native Binaries</h3>
+            <p>Freestanding ELF &amp; Mach-O preloaders, multi-arch Windows PE cross-compilation (<code>x86_64</code>, <code>i386</code>, <code>aarch64</code>), Vulkan 1.4 bridges, and Steam Play launchers compiled straight to native code with <code>glibc 2.31</code> compatibility.</p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-badge badge-go">Pure Go Stdlib</div>
+            <h3>Zero External Dependencies</h3>
+            <p>Cinderboot implements GPT partitioning, FAT32 formatting, UDF 1.02 reading, ISO9660 inspection, and lossless WIM splitting using <code>CGO_ENABLED=0</code> and only the Go standard library — no Electron, no wrapper bloat.</p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-badge badge-ruby">Pure Ruby 3.2+</div>
+            <h3>Zero-Gem Desktop Integration</h3>
+            <p>RubyLock RPC talks directly to Win32 <code>Shell_NotifyIconW</code>, Linux D-Bus <code>StatusNotifierItem</code>, Windows Named Pipes, and Unix domain sockets using nothing beyond Ruby's standard library.</p>
+          </article>
+
+          <article class="principle-card">
+            <div class="principle-badge badge-safe">Clean-Room &amp; Transparent</div>
+            <h3>Privacy &amp; Anti-Cheat Hygiene</h3>
+            <p>Zero telemetry, zero analytics, and zero memory tampering. RPC tools are strictly external and read-only; Vodka and ProtonXR strictly avoid unauthorized injection, hooking, or anti-cheat evasion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notices -->
+    <section id="notices" class="section">
+      <div class="container notices-grid">
+        <div class="notice-card notice-caution">
+          <div class="notice-title">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+              <path d="M12 9v4"></path>
+              <path d="M12 17h.01"></path>
+            </svg>
+            <h3>Anti-Cheat &amp; Online Multiplayer — Use at Your Own Risk</h3>
+          </div>
+          <p>
+            <strong>Vodka</strong> and <strong>ProtonXR</strong> are experimental compatibility tools under active development. While designed strictly as non-invasive compatibility layers (zero memory tampering, code injection, or anti-cheat bypassing), running online multiplayer games protected by anti-cheat systems (VAC, Easy Anti-Cheat, BattlEye, Warframe's anti-cheat, etc.) through unofficial runtimes is strictly at your own risk.
+          </p>
+          <p class="notice-sub">
+            By contrast, <strong>EU5 RPC</strong> and <strong>RubyLock RPC</strong> are strictly external, read-only log/telemetry readers that never touch game memory, inject DLLs, or modify game files.
+          </p>
+        </div>
+
+        <div class="notice-card notice-hw">
+          <div class="notice-title">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <rect x="9" y="9" width="6" height="6"></rect>
+              <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
+            </svg>
+            <h3>Hardware Testing Matrix</h3>
+          </div>
+          <p>
+            <strong>Vodka</strong> and <strong>ProtonXR</strong> are currently developed and live-verified exclusively on an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT (RADV NAVI31)</strong> on Linux. NVIDIA and Intel GPU/CPU support is currently untested — hardware reports and pull requests are welcome on GitHub.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/favicon.svg" alt="" width="24" height="24" />
+        <div>
+          <strong>buntatoes.dev</strong>
+          <p>Copyright &copy; 2026 buntatoes. All rights reserved. Showcased open-source projects are governed by the licenses in their respective repositories.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/buntatoes/vodka" target="_blank" rel="noopener noreferrer">Vodka</a>
+        <a href="https://github.com/buntatoes/ProtonXR" target="_blank" rel="noopener noreferrer">ProtonXR</a>
+        <a href="https://github.com/buntatoes/cinderboot" target="_blank" rel="noopener noreferrer">Cinderboot</a>
+        <a href="https://github.com/buntatoes/eu5-rpc" target="_blank" rel="noopener noreferrer">EU5 RPC</a>
+        <a href="https://github.com/buntatoes/rubylock-rpc" target="_blank" rel="noopener noreferrer">RubyLock RPC</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Close project details">&times;</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
