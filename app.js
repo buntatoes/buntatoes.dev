@@ -75,25 +75,25 @@ const PROJECTS = [
     featured: true,
     accent: '#818cf8',
     icon: 'assets/pisco-logo.png',
-    release: 'v0.1',
+    release: 'Pisco_Stable',
     license: 'Apache-2.0 + Proton',
     platforms: 'Linux · Steam Play · Wayland/X11',
     description:
       'Custom Steam Play compatibility tool pairing a zero-Python native Zig launcher & toolchain with Vodka, native Wayland fractional scaling, and OpenXR support.',
     highlights: [
-      'Replaces Python entirely with native compiled Zig binaries: proton launcher, default_pfx, steampipe_fixups, font_merge, symstore, and cross-compiled steam.exe.',
+      'Replaces Python entirely with native compiled Zig binaries: pisco launcher, default_pfx, steampipe_fixups, font_merge, symstore, and cross-compiled steam.exe.',
       'Pure-Zig code generators (make_openxr, gen_vrclient) targeting glibc 2.31 for Steam Linux Runtime compatibility.',
       'Opt-in PROTON_ENABLE_WAYLAND=1 with wp_fractional_scale_v1 mixed-DPI support and automatic X11 fallback.'
     ],
     deepDetails: [
       'Includes structured per-game quirk tables, user_settings.json & legacy user_settings.py parsing, and SteamRT SDK container builds.',
-      'Points its Vodka submodule directly at buntatoes/vodka (Vodka_Stable branch).',
+      'Points its Vodka submodule directly at the standalone buntatoes/vodka (Vodka_Stable branch).',
       'Anti-cheat notice: experimental compatibility runtime — using it with anti-cheat multiplayer titles is strictly at your own risk.'
     ],
     cmd: 'PROTON_ENABLE_WAYLAND=1 %command%',
     links: [
       { label: 'Source', url: 'https://github.com/buntatoes/pisco', primary: true },
-      { label: 'Releases', url: 'https://github.com/buntatoes/pisco/releases/latest' }
+      { label: 'Wiki', url: 'https://github.com/buntatoes/pisco/wiki' }
     ]
   },
   {
@@ -107,7 +107,7 @@ const PROJECTS = [
     accent: '#d94626',
     icon: 'assets/bitters-logo.png',
     release: 'Coming Soon',
-    license: 'GPL-3.0',
+    license: 'Apache-2.0',
     platforms: 'Windows PE (x86_64 · i386 · aarch64)',
     description:
       'Clean-room Direct3D 8/9/10/11 and DXGI to Vulkan 1.4 translation layer being built from scratch in Zig with @Vector SIMD for Pisco and Vodka — zero copied shader or driver code.',
@@ -118,7 +118,7 @@ const PROJECTS = [
     deepDetails: [
       'Active development tracked on unstable with milestone promotion to stable; Phase 0 foundation, architecture, shader pipeline spec, and roadmap are live.',
       'Cross-compiles native Windows PE DLLs (dxgi.dll, d3d11.dll, d3d10core.dll, d3d9.dll, d3d8.dll) directly from Linux via zig build.',
-      'Licensed under GPL-3.0; clean-room implementation built specifically to pair with Vodka and Pisco.'
+      'Licensed under Apache-2.0; clean-room implementation built specifically to pair with Vodka and Pisco.'
     ],
     cmd: 'git clone https://github.com/buntatoes/bitters.git && zig build test',
     links: [
@@ -241,7 +241,7 @@ const TERMINAL_SNIPPETS = {
     title: 'buntatoes@linux ~/bitters (coming soon)',
     lines: [
       '<span class="t-prompt">$</span> <span class="t-cmd">git clone https://github.com/buntatoes/bitters.git &amp;&amp; zig build test</span>',
-      '<span class="t-dim">branches: stable + unstable · Zig + @Vector SIMD · GPL-3.0 clean-room</span>',
+      '<span class="t-dim">branches: stable + unstable · Zig + @Vector SIMD · Apache-2.0 clean-room</span>',
       '<span class="t-accent">pipeline: DXGI / D3D8–11 -&gt; DXBC/DXSO -&gt; SPIR-V 1.6 -&gt; Vulkan 1.4</span>',
       '<span class="t-ok">Phase 0 foundation live · full Direct3D translator coming soon</span>'
     ]
@@ -261,7 +261,7 @@ const TERMINAL_SNIPPETS = {
     title: 'buntatoes@linux ~/pisco',
     lines: [
       '<span class="t-prompt">$</span> <span class="t-cmd">zig build -Doptimize=ReleaseSafe -Dglibc-compat=true &amp;&amp; zig build test</span>',
-      '<span class="t-dim">building native proton, default_pfx, font_merge, make_openxr, steam.exe...</span>',
+      '<span class="t-dim">building native pisco launcher, default_pfx, font_merge, make_openxr, steam.exe...</span>',
       '<span class="t-ok">All unit tests passed · 0 Python runtime dependencies</span>',
       '',
       '<span class="t-prompt">$</span> <span class="t-cmd">PROTON_ENABLE_WAYLAND=1 %command%</span>',

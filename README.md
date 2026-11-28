@@ -6,8 +6,8 @@ Source repository for **[https://buntatoes.dev](https://buntatoes.dev)** — sho
 
 - **[Vodka](https://github.com/buntatoes/vodka)** — 100% standalone Apache-2.0 Windows compatibility runtime built in Zig and inline assembly with 731 multi-arch PE modules ([Wiki](https://github.com/buntatoes/vodka/wiki))
 - **[Anvil Browser](https://github.com/buntatoes/anvil-browser)** — Custom-engine desktop browser built in Rust, Go, C++20, and TypeScript with Forge, Prism, and Cinder ([Wiki](https://github.com/buntatoes/anvil-browser/wiki))
-- **[Pisco](https://github.com/buntatoes/pisco)** — Steam Play compatibility tool powered by Vodka and native Zig tooling
-- **[Bitters](https://github.com/buntatoes/bitters)** *(Coming Soon)* — Clean-room GPL-3.0 Direct3D 8/9/10/11 & DXGI to Vulkan 1.4 translation layer built from scratch in Zig with `@Vector` SIMD
+- **[Pisco](https://github.com/buntatoes/pisco)** — Steam Play compatibility tool powered by Vodka and native Zig tooling ([Wiki](https://github.com/buntatoes/pisco/wiki))
+- **[Bitters](https://github.com/buntatoes/bitters)** *(Coming Soon)* — Clean-room Apache-2.0 Direct3D 8/9/10/11 & DXGI to Vulkan 1.4 translation layer built from scratch in Zig with `@Vector` SIMD
 - **[Cinderboot](https://github.com/buntatoes/cinderboot)** — Zero-dependency bootable USB creator for Linux & Windows (pure Go stdlib) ([Wiki](https://github.com/buntatoes/cinderboot/wiki))
 - **[EU5 RPC](https://github.com/buntatoes/eu5-rpc)** — 100% pure Zig Discord Rich Presence for Europa Universalis V ([Wiki](https://github.com/buntatoes/eu5-rpc/wiki))
 - **[RubyLock RPC](https://github.com/buntatoes/rubylock-rpc)** — Zero-dependency pure Ruby Discord Rich Presence for Deadlock ([Wiki](https://github.com/buntatoes/rubylock-rpc/wiki))
