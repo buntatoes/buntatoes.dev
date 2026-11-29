@@ -723,38 +723,6 @@ code {
   font-size: 0.96rem;
 }
 
-/* Developer's Note */
-.dev-note {
-  margin: 0 0 2.2rem;
-  padding: 1.25rem 1.45rem;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent-2);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-
-.dev-note-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-2);
-  margin-bottom: 0.55rem;
-}
-
-.dev-note p {
-  margin: 0;
-  color: var(--text-soft);
-  font-size: 0.97rem;
-  line-height: 1.68;
-  font-style: italic;
-}
-
 /* Interactive Pisco Stack Layer Architecture */
 .stack-visualizer {
   display: grid;

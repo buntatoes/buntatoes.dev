@@ -37,8 +37,12 @@ Serve directly with any static HTTP server:
 python3 -m http.server 8080
 ```
 
-## Copyright
+## Copyright & Licensing
 
 Copyright (c) 2026 buntatoes. All rights reserved.
 
-This repository is public solely to host `buntatoes.dev`; no license is granted to copy, redistribute, or reuse the site design, source code, or branding assets. Individual projects linked on the site are governed by the licenses in their respective repositories.
+This repository is public solely to host `buntatoes.dev`; no license is granted to copy, redistribute, or reuse the site design, source code, or branding assets. Individual open-source projects linked on the site are governed by the licenses in their respective repositories (including Apache-2.0 for the Pisco Stack repositories, with each project's name, wordmark, and logo All Rights Reserved).
+
+## Trademarks & Non-Affiliation
+
+All third-party trademarks, product names, and logos referenced across the portfolio — including Steam, Steam Play, Proton, Windows, DirectX, Direct3D, DXGI, SAPI, Vulkan, SPIR-V, OpenXR, AV1, `dav1d`, GStreamer, Discord, Europa Universalis, and Deadlock — are the property of their respective owners. `buntatoes.dev` and the projects showcased here are independent open-source works and are not affiliated with, endorsed by, or sponsored by Valve Corporation, Microsoft Corporation, The Khronos Group Inc., the Alliance for Open Media, VideoLAN, Paradox Interactive, or Discord Inc.

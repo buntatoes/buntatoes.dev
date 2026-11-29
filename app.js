@@ -217,7 +217,7 @@ const PROJECTS = [
       'Stage 1 implements OBU/LEB128 framing, sequence header parsing, and C-ABI scaffolding; roadmap progresses to entropy coding, transforms, and AVX2/NEON assembly kernels.'
     ],
     deepDetails: [
-      'Designed to provide a clean-room Apache-2.0 Zig + Assembly AV1 decoder inside Pisco.',
+      'Designed to provide a from-scratch Apache-2.0 Zig + Assembly AV1 decoder inside Pisco.',
       'Zero external C dependencies; builds cleanly with Zig 0.17+ targeting glibc 2.31.',
       'Independent implementation strictly for C-ABI interoperability; not affiliated with or endorsed by VideoLAN.'
     ],
@@ -272,7 +272,7 @@ const PROJECTS = [
       'Small experimental desktop web browser for Windows and Linux built mostly from scratch in Rust, Go, C++20, and TypeScript — running its own Forge (HTML/layout), Prism (CSS), and Cinder (JS/Wasm) engines.',
     highlights: [
       'Custom modular engine suite: Forge (HTML tree & block/inline/flex/grid/table layout), Prism (CSS cascade & media queries), and Cinder (JS interpreter, x86-64 JIT, and WebAssembly).',
-      'Built-in HTTP/1.1 & HTTP/2 networking, TLS/crypto primitives, TrueType/OpenType rasterizer, clean-room WebM/PCM media decoding, and ad blocking via adblock-rust.',
+      'Built-in HTTP/1.1 & HTTP/2 networking, TLS/crypto primitives, TrueType/OpenType rasterizer, from-scratch WebM/PCM media decoding, and ad blocking via adblock-rust.',
       'Supports CPU, OpenGL, and Direct3D 11 compositor passes with process sandboxing for window and tab workers.'
     ],
     deepDetails: [
@@ -486,7 +486,7 @@ const TERMINAL_SNIPPETS = {
     lines: [
       '<span class="t-prompt">$</span> <span class="t-cmd">cargo run --release -p anvil-browser --bin anvil</span>',
       '<span class="t-dim">initializing custom engines: Forge (HTML) · Prism (CSS) · Cinder (JS/Wasm)</span>',
-      '<span class="t-accent">compositor: CPU / OpenGL / D3D11 · clean-room media · sandboxed tabs</span>',
+      '<span class="t-accent">compositor: CPU / OpenGL / D3D11 · from-scratch media · sandboxed tabs</span>',
       '<span class="t-ok">Rust + Go + C++20 + TypeScript · Apache-2.0</span>'
     ]
   },
