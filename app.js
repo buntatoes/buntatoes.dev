@@ -15,7 +15,7 @@ const PROJECTS = [
     license: 'Apache-2.0',
     platforms: 'Linux (x86_64 · i386 · aarch64)',
     description:
-      'Standalone Apache-2.0 Windows compatibility runtime built from scratch in Zig and inline assembly — powering Pisco and Bitters with zero legacy C or LGPL code.',
+      'Standalone Apache-2.0 Windows compatibility runtime built from scratch in Zig and inline assembly — powering Pisco, Bitters, and Tonic with zero legacy C or LGPL code.',
     highlights: [
       'Freestanding zero-libc ELF/Mach-O preloaders, 43-opcode vodkaserver RPC with /dev/ntsync, hardware CS=0x23 PE32/WoW64, and real x86_64 SEH/VEH.',
       'Native Wayland display driver (wp_fractional_scale_v1), PipeWire/ALSA WASAPI audio, and dynamic Win64->SysV Vulkan 1.4 WSI bridge with experimental NVIDIA RTX 2000+ & Intel Arc/Xe quirk profiles.',
@@ -31,38 +31,6 @@ const PROJECTS = [
     links: [
       { label: 'Source', url: 'https://github.com/buntatoes/vodka', primary: true },
       { label: 'Wiki', url: 'https://github.com/buntatoes/vodka/wiki' }
-    ]
-  },
-  {
-    id: 'anvil-browser',
-    repo: 'buntatoes/anvil-browser',
-    name: 'Anvil Browser',
-    subtitle: 'Custom-Engine Desktop Browser (Proof of Concept)',
-    category: 'browser',
-    langs: ['rust', 'go', 'c++20', 'ts'],
-    featured: true,
-    accent: '#ff6b24',
-    icon: 'assets/anvil-browser.png',
-    release: 'v.28',
-    license: 'Apache-2.0',
-    platforms: 'Windows · Linux (x86_64)',
-    description:
-      'Small experimental desktop browser built mostly from scratch in Rust, Go, C++20, and TypeScript — running its own Forge HTML/layout, Prism CSS, and Cinder JS/WebAssembly engines.',
-    highlights: [
-      '14-crate Rust workspace spanning DOM, CSS cascade, flex/grid/table layout, display-list painting, TrueType/OpenType rasterization, and CPU/OpenGL/Direct3D 11 compositing.',
-      'Custom Forge (HTML/layout), Prism (CSS), and Cinder (JavaScript/WebAssembly + x86-64 compiler) engines with built-in adblock-rust filtering and process sandboxing.',
-      'From-scratch WebM (VP8/Opus) & MP4 media pipeline streaming PCM16 audio directly to native WinMM WaveOut on Windows and ALSA PCM on Linux.'
-    ],
-    deepDetails: [
-      'Stable & testing branches track v.28 (0.28.0); unstable development tracks v.29 (0.29.0) with prebuilt 64-bit Windows and Linux releases.',
-      'Includes custom HTTP/1.1, HTTP/2, TLS, AES/SHA-256/HMAC/HKDF cipher primitives, C++20 native windowing (ui/), and TypeScript built-in pages (frontend/).',
-      'Source code is Apache-2.0; the "Anvil", "Anvil Browser", "Forge", "Cinder", and "Prism" marks and emblem remain All Rights Reserved.'
-    ],
-    cmd: 'cargo run --release -p anvil-browser --bin anvil',
-    links: [
-      { label: 'Source', url: 'https://github.com/buntatoes/anvil-browser', primary: true },
-      { label: 'Wiki', url: 'https://github.com/buntatoes/anvil-browser/wiki' },
-      { label: 'Releases', url: 'https://github.com/buntatoes/anvil-browser/releases/latest' }
     ]
   },
   {
@@ -88,7 +56,8 @@ const PROJECTS = [
     deepDetails: [
       'Standalone non-fork repository pointing its Vodka submodule directly at buntatoes/vodka (Vodka_Stable branch), with structured per-game quirk tables and user_settings.json / legacy user_settings.py parsing.',
       'Live-verified on AMD Ryzen + AMD Radeon RX 7900 XT (RADV); experimental Wayland/Vulkan defaults apply automatically for NVIDIA RTX 2000+ (explicit sync, GBM_BACKEND=nvidia-drm) and Intel Arc/Xe (ANV mailbox).',
-      'Anti-cheat notice: experimental compatibility runtime — using it with anti-cheat multiplayer titles is strictly at your own risk.'
+      'Anti-cheat notice: experimental compatibility runtime — using it with anti-cheat multiplayer titles is strictly at your own risk.',
+      'Pisco name, wordmark, and logo remain All Rights Reserved.'
     ],
     cmd: 'PISCO_ENABLE_WAYLAND=1 %command%',
     links: [
@@ -127,6 +96,37 @@ const PROJECTS = [
       { label: 'Source', url: 'https://github.com/buntatoes/bitters', primary: true },
       { label: 'Architecture', url: 'https://github.com/buntatoes/bitters/blob/unstable/docs/ARCHITECTURE.md' },
       { label: 'Roadmap', url: 'https://github.com/buntatoes/bitters/blob/unstable/docs/ROADMAP.md' }
+    ]
+  },
+  {
+    id: 'tonic',
+    repo: 'buntatoes/tonic',
+    name: 'Tonic',
+    subtitle: 'From-Scratch SAPI 5 Speech Synthesis & Voice-Command Engine',
+    category: 'runtime',
+    langs: ['zig'],
+    featured: true,
+    accent: '#10b981',
+    icon: 'assets/tonic-logo.png',
+    release: 'unstable (Early Alpha)',
+    license: 'Apache-2.0',
+    platforms: 'Windows PE (x86_64 · i386 · aarch64) · Linux',
+    description:
+      'Standalone Apache-2.0 SAPI 5 (sapi.dll) speech synthesis and finite-grammar voice-command engine built from scratch in Zig for Pisco and Vodka — with zero GPLv3 speech dependencies.',
+    highlights: [
+      'Pure-Zig Klatt formant TTS synthesizer (22050 Hz, rule-based G2P, RIFF WAV) plus an optional runtime host libspeechd bridge that falls back cleanly whenever speech-dispatcher is unavailable.',
+      'Finite-grammar MFCC/DTW voice-command ASR (Radix-2 FFT, 26-band Mel filterbank, VAD, Sakoe-Chiba banded DTW) supporting SRGS/SAPI XML command grammars.',
+      'Cross-compiles multi-arch Windows PE sapi.dll (x86_64, i386, aarch64) alongside a native Linux CLI (tonic) and libtonic.so with zero GPLv3 speech dependencies.'
+    ],
+    deepDetails: [
+      'Early Alpha on unstable: exports DllMain, DllGetClassObject, DllCanUnloadNow, DllRegisterServer, and DllUnregisterServer with comptime-verified SAPI 5 COM vtables (ISpVoice, ISpRecognizer, ISpRecoContext, ISpRecoGrammar, and voice token enumeration).',
+      'Zero GPLv3 speech dependencies and zero prebuilt binary blobs — text normalizer, G2P, Klatt formant synthesizer, MFCC/DTW recognizer, and SAPI 5 COM ABI are all written from scratch in pure Zig.',
+      'Engineered for closed-vocabulary game voice commands and accessibility/HUD speech synthesis under Pisco and Vodka.',
+      'Source code is Apache-2.0; Tonic name, wordmark, and logo remain All Rights Reserved. Windows and SAPI are trademarks of Microsoft Corporation.'
+    ],
+    cmd: 'zig build -Doptimize=ReleaseSafe && zig build test',
+    links: [
+      { label: 'Source', url: 'https://github.com/buntatoes/tonic', primary: true }
     ]
   },
   {
@@ -239,26 +239,6 @@ const TERMINAL_SNIPPETS = {
       '<span class="t-ok">PE64 · CS=0x23 WoW64 · SEH/VEH · Vulkan 1.4 WSI OK</span> <span class="t-accent">(AMD RADV NAVI31)</span>'
     ]
   },
-  bitters: {
-    title: 'buntatoes@linux ~/bitters (unstable)',
-    lines: [
-      '<span class="t-prompt">$</span> <span class="t-cmd">zig build &amp;&amp; zig build test</span>',
-      '<span class="t-dim">building dxgi, d3d11, d3d10core, d3d9, d3d8 PE DLLs (x86_64 · i386 · aarch64)...</span>',
-      '<span class="t-accent">DXBC (SM 4/5) -&gt; SSA IR -&gt; SPIR-V 1.6 (spirv-val verified) -&gt; Vulkan 1.4</span>',
-      '<span class="t-ok">live D3D11 3D cube verified under Vodka · AMD RADV (exp. NVIDIA RTX 2000+ / Intel Arc)</span>'
-    ]
-  },
-  anvil: {
-    title: 'buntatoes@linux ~/anvil-browser',
-    lines: [
-      '<span class="t-prompt">$</span> <span class="t-cmd">cargo test -- --test-threads=1</span>',
-      '<span class="t-dim">testing 14 crates: Forge · Prism · Cinder · anvil-gpu · anvil-net · anvil-sandbox...</span>',
-      '<span class="t-ok">workspace test suite passed</span>',
-      '',
-      '<span class="t-prompt">$</span> <span class="t-cmd">cargo run --release -p anvil-browser --bin anvil</span>',
-      '<span class="t-accent">Anvil Browser v.28 (0.28.0)</span> <span class="t-ok">· CPU/OpenGL/D3D11 compositor + adblock-rust ready</span>'
-    ]
-  },
   pisco: {
     title: 'buntatoes@linux ~/pisco (Pisco_Stable)',
     lines: [
@@ -268,6 +248,24 @@ const TERMINAL_SNIPPETS = {
       '',
       '<span class="t-prompt">$</span> <span class="t-cmd">PISCO_ENABLE_WAYLAND=1 %command%</span>',
       '<span class="t-accent">PCI sysfs GPU profile active · wp_fractional_scale_v1 · Vodka attached</span>'
+    ]
+  },
+  bitters: {
+    title: 'buntatoes@linux ~/bitters (unstable)',
+    lines: [
+      '<span class="t-prompt">$</span> <span class="t-cmd">zig build &amp;&amp; zig build test</span>',
+      '<span class="t-dim">building dxgi, d3d11, d3d10core, d3d9, d3d8 PE DLLs (x86_64 · i386 · aarch64)...</span>',
+      '<span class="t-accent">DXBC (SM 4/5) -&gt; SSA IR -&gt; SPIR-V 1.6 (spirv-val verified) -&gt; Vulkan 1.4</span>',
+      '<span class="t-ok">live D3D11 3D cube verified under Vodka · AMD RADV (exp. NVIDIA RTX 2000+ / Intel Arc)</span>'
+    ]
+  },
+  tonic: {
+    title: 'buntatoes@linux ~/tonic (unstable)',
+    lines: [
+      '<span class="t-prompt">$</span> <span class="t-cmd">zig build -Doptimize=ReleaseSafe &amp;&amp; zig build test</span>',
+      '<span class="t-dim">building tonic CLI, libtonic.so &amp; multi-arch sapi.dll (x86_64 · i386 · aarch64)...</span>',
+      '<span class="t-accent">Klatt formant TTS · runtime libspeechd bridge · MFCC/DTW SRGS/SAPI XML ASR</span>',
+      '<span class="t-ok">All unit tests passed · SAPI 5 COM vtables verified · 0 GPLv3 speech deps</span>'
     ]
   },
   cinderboot: {
@@ -713,9 +711,9 @@ function initInteractiveTerminal() {
           echo,
           '<span class="t-accent">ls</span>                 <span class="t-dim">list all 7 featured projects</span>',
           '<span class="t-accent">info &lt;project&gt;</span>     <span class="t-dim">show stack, release, and build command</span>',
-          '<span class="t-accent">open &lt;project&gt;</span>     <span class="t-dim">open project detail sheet (e.g. open anvil)</span>',
+          '<span class="t-accent">open &lt;project&gt;</span>     <span class="t-dim">open project detail sheet (e.g. open tonic)</span>',
           '<span class="t-accent">wiki &lt;project&gt;</span>     <span class="t-dim">launch project GitHub Wiki</span>',
-          '<span class="t-accent">filter &lt;tag&gt;</span>       <span class="t-dim">filter showcase (all|zig|rust|go|ruby|browser|rpc)</span>',
+          '<span class="t-accent">filter &lt;tag&gt;</span>       <span class="t-dim">filter showcase (all|runtime|utility|rpc|zig|go|ruby)</span>',
           '<span class="t-accent">stack | theme | motion | clear</span>'
         ],
         'buntatoes@web ~ help'
@@ -739,9 +737,8 @@ function initInteractiveTerminal() {
         activeTermKey,
         [
           echo,
-          '<span class="t-ok">Zig + asm</span>      <span class="t-dim">Vodka (731 PE modules + 116 PE64 tools), Bitters (DXGI/D3D11-&gt;Vulkan 1.4), Pisco, EU5 RPC</span>',
-          '<span class="t-accent">Rust + C++20</span>   <span class="t-dim">Anvil Browser (Forge, Prism, Cinder JS/Wasm)</span>',
-          '<span class="t-prompt">Go (stdlib)</span>    <span class="t-dim">Cinderboot static USB flasher + Anvil Forge libs</span>',
+          '<span class="t-ok">Zig + asm</span>      <span class="t-dim">Vodka (731 PE modules + 116 PE64 tools), Pisco, Bitters (DXGI/D3D11-&gt;Vulkan 1.4), Tonic (SAPI 5 TTS/ASR), EU5 RPC</span>',
+          '<span class="t-prompt">Go (stdlib)</span>    <span class="t-dim">Cinderboot (zero-dependency static USB flasher)</span>',
           '<span class="t-cmd">Ruby 3.2+</span>      <span class="t-dim">RubyLock RPC (zero-gem Deadlock Discord RPC)</span>'
         ],
         'buntatoes@web ~ stack'
@@ -782,7 +779,7 @@ function initInteractiveTerminal() {
           activeTermKey,
           [
             echo,
-            `<span class="t-accent">Unknown filter "${escapeHtml(target)}".</span> <span class="t-dim">Try: all, runtime, browser, utility, rpc, zig, rust, go, ruby</span>`
+            `<span class="t-accent">Unknown filter "${escapeHtml(target)}".</span> <span class="t-dim">Try: all, runtime, utility, rpc, zig, go, ruby</span>`
           ],
           'buntatoes@web ~ filter'
         );
@@ -854,7 +851,7 @@ function initInteractiveTerminal() {
     // Shortcut: typing a project name directly switches to its snippet
     const direct = findProjectByQuery(cmd);
     if (direct) {
-      const tabKey = direct.id === 'anvil-browser' ? 'anvil' : direct.id === 'eu5-rpc' ? 'eu5' : direct.id === 'rubylock-rpc' ? 'rubylock' : direct.id;
+      const tabKey = direct.id === 'eu5-rpc' ? 'eu5' : direct.id === 'rubylock-rpc' ? 'rubylock' : direct.id;
       setActiveAccent(direct.accent);
       renderTerminal(tabKey);
       return;
@@ -1411,14 +1408,14 @@ function initReactiveField() {
 
   const paletteDark = [
     [56, 189, 248],
-    [255, 107, 36],
+    [16, 185, 129],
     [129, 140, 248],
     [251, 146, 60],
     [244, 63, 94]
   ];
   const paletteLight = [
     [2, 132, 199],
-    [234, 88, 12],
+    [5, 150, 105],
     [79, 70, 229],
     [217, 119, 6],
     [225, 29, 72]
@@ -1921,12 +1918,12 @@ function initCommandPalette() {
 
     const filters = [
       ['all', 'Show All Projects'],
+      ['runtime', 'Filter by Runtimes & Gaming'],
+      ['utility', 'Filter by System Utilities'],
+      ['rpc', 'Filter by Discord RPC'],
       ['zig', 'Filter by Zig'],
-      ['rust', 'Filter by Rust'],
       ['go', 'Filter by Go'],
-      ['ruby', 'Filter by Ruby'],
-      ['browser', 'Filter by Browser'],
-      ['rpc', 'Filter by Discord RPC']
+      ['ruby', 'Filter by Ruby']
     ];
     for (const [key, label] of filters) {
       items.push({
@@ -1962,7 +1959,7 @@ function initCommandPalette() {
       {
         group: 'Actions',
         title: 'Focus Interactive Terminal',
-        sub: 'Type commands like help, ls, info anvil, wiki vodka',
+        sub: 'Type commands like help, ls, info tonic, wiki vodka',
         kind: 'Action',
         accent: '#4ade80',
         keywords: 'terminal cli console shell'.toLowerCase(),

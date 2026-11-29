@@ -56,9 +56,9 @@ jobs:
 
           REPOS = [
               ("vodka", "buntatoes/vodka"),
-              ("anvil-browser", "buntatoes/anvil-browser"),
               ("pisco", "buntatoes/pisco"),
               ("bitters", "buntatoes/bitters"),
+              ("tonic", "buntatoes/tonic"),
               ("cinderboot", "buntatoes/cinderboot"),
               ("eu5-rpc", "buntatoes/eu5-rpc"),
               ("rubylock-rpc", "buntatoes/rubylock-rpc"),
