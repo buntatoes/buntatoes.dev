@@ -5,20 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
   <title>404 — buntatoes.dev</title>
+  <meta name="theme-color" content="#07090e" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('buntatoes_theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#07090e');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <main class="hero" style="min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;">
-    <div class="container" style="text-align: center; max-width: 560px;">
-      <span class="section-kicker">Error 404</span>
-      <h1 style="margin-bottom: 0.75rem;">Page not found</h1>
-      <p class="hero-lead" style="margin-inline: auto;">
-        The path you requested doesn't exist on <strong>buntatoes.dev</strong>.
-      </p>
-      <a class="btn btn-primary" href="/">Back to Projects</a>
-    </div>
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-dots"></div>
+    <div class="bg-glow bg-glow-primary"></div>
+  </div>
+
+  <main class="error-page">
+    <section class="error-card">
+      <span class="error-code">HTTP 404</span>
+      <h1>Page not found</h1>
+      <p>The path you requested does not exist on <strong>buntatoes.dev</strong>.</p>
+      <div class="error-actions">
+        <a class="btn btn-primary" href="/">Return Home</a>
+        <a class="btn btn-secondary" href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </section>
   </main>
 </body>
 </html>

@@ -1,101 +1,78 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-motion="on">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <title>buntatoes.dev — Systems Runtimes, Gaming Stack &amp; Zero-Dependency Tools</title>
-  <meta name="description" content="Open-source systems projects by buntatoes: Vodka, Pisco, Bitters, Tonic, Cinderboot, EU5 RPC, and RubyLock RPC — engineered in Zig, inline assembly, Go, and Ruby." />
-  <meta name="theme-color" content="#090b10" />
+  <title>buntatoes.dev — Open-Source Systems, Pisco Stack &amp; Zero-Dependency Tools</title>
+  <meta name="description" content="Open-source systems projects by buntatoes: the Pisco compatibility stack (Pisco, Vodka, Bitters, Tonic, Coupe, Tumbler, Potato), Anvil browser, Cinderboot, EU5 RPC, EU4 RPC, and RubyLock RPC." />
+  <meta name="theme-color" content="#07090e" />
   <link rel="canonical" href="https://buntatoes.dev/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://buntatoes.dev/" />
-  <meta property="og:title" content="buntatoes.dev — Systems Runtimes, Gaming Stack &amp; Zero-Dependency Tools" />
-  <meta property="og:description" content="Standalone Windows compatibility runtimes, Direct3D-to-Vulkan 1.4 translation, a SAPI 5 speech &amp; voice-command engine, Steam Play tooling, bootable USB creators, and VAC-safe Discord Rich Presence clients." />
+  <meta property="og:title" content="buntatoes.dev — Open-Source Systems, Pisco Stack &amp; Zero-Dependency Tools" />
+  <meta property="og:description" content="From-scratch Zig &amp; Assembly Linux gaming compatibility stack, experimental web browser, pure-Go bootable USB flasher, and VAC-safe Discord Rich Presence tools." />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('buntatoes_theme');
+        var theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#07090e');
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Self-contained minimalist language & architecture vector sprite -->
-  <svg class="svg-sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="icon-lang-zig" viewBox="0 0 24 24">
-        <path fill="currentColor" d="M2 5h5l-2.2 2.5h-.4v9.1L2 19V5Zm6.6 0h10.2l-8.35 11.5h7.15L15.4 19H5.2l8.35-11.5H6.4L8.6 5ZM22 19h-5l2.2-2.5h.4V7.4L22 5v14Z" />
-      </symbol>
-      <symbol id="icon-lang-go" viewBox="0 0 24 24">
-        <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M2.5 8.8h3.4M1.5 12h4.1M3 15.2h2.7" />
-        <path fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" d="M14.3 9.2a3.8 4.2 0 1 0 .2 5.4v-2.4h-2.9" />
-        <ellipse cx="19.3" cy="12" rx="3.1" ry="4.1" fill="none" stroke="currentColor" stroke-width="1.85" />
-      </symbol>
-      <symbol id="icon-lang-ruby" viewBox="0 0 24 24">
-        <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" d="M6.6 4.4h10.8l4.1 5.2L12 20.2 2.5 9.6l4.1-5.2Z" />
-        <path fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" opacity="0.82" d="M2.5 9.6h19M8.5 4.4 7.7 9.6 12 20.2 16.3 9.6 15.5 4.4M8.5 4.4 12 9.6 15.5 4.4" />
-      </symbol>
-      <symbol id="icon-lang-asm" viewBox="0 0 24 24">
-        <rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7" />
-        <rect x="10" y="10" width="4" height="4" rx="0.8" fill="currentColor" />
-        <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" d="M9.5 3v3.5M14.5 3v3.5M9.5 17.5V21M14.5 17.5V21M3 9.5h3.5M3 14.5h3.5M17.5 9.5H21M17.5 14.5H21" />
-      </symbol>
-      <symbol id="icon-waveform" viewBox="0 0 24 24">
-        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 12v0M6.5 8.5v7M10 5v14M13.5 7.5v9M17 9.5v5M20.5 11v2" />
-      </symbol>
-      <symbol id="icon-shield-check" viewBox="0 0 24 24">
-        <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 2.8 5 5.6v5.7c0 4.5 3 8.5 7 9.9 4-1.4 7-5.4 7-9.9V5.6L12 2.8Z" />
-        <path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M9.2 12.1 11.1 14l3.9-4.1" />
-      </symbol>
-    </defs>
-  </svg>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-dots"></div>
+    <div class="bg-glow bg-glow-primary"></div>
+    <div class="bg-glow bg-glow-secondary"></div>
+  </div>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <canvas id="fluidShader" class="fluid-shader" aria-hidden="true"></canvas>
-  <canvas id="reactiveField" class="reactive-field" aria-hidden="true"></canvas>
-  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-noise" aria-hidden="true"></div>
 
+  <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="buntatoes.dev home">
         <img src="assets/favicon.svg" alt="" width="28" height="28" />
-        <span class="brand-name">buntatoes<span class="brand-tld">.dev</span></span>
+        <span class="brand-text">buntatoes<span class="brand-tld">.dev</span></span>
       </a>
 
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#pisco-stack">Pisco Stack</a>
         <a href="#projects">Projects</a>
         <a href="#wikis">Wikis</a>
-        <a href="#stack">Architecture</a>
         <a href="#notices">Notices</a>
-        <a href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </nav>
 
       <div class="header-actions">
-        <button id="paletteTrigger" class="cmd-trigger" type="button" aria-label="Open command palette" title="Command palette (Ctrl+K)">
+        <button id="paletteTrigger" class="cmd-trigger" type="button" aria-label="Open command palette" title="Quick search (Ctrl+K)">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <path d="m21 21-4.3-4.3"></path>
           </svg>
-          <span>Search</span>
+          <span class="cmd-label">Search</span>
           <kbd>Ctrl K</kbd>
         </button>
 
-        <button id="motionToggle" class="icon-btn" type="button" aria-label="Toggle reactive background motion" title="Toggle motion" aria-pressed="true">
-          <svg class="icon-motion-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 12c2.5-4.5 5.5-4.5 8 0s5.5 4.5 8 0 2.5-2 4 0"></path>
-            <circle cx="12" cy="12" r="2"></circle>
-          </svg>
-          <svg class="icon-motion-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <circle cx="12" cy="12" r="2"></circle>
-          </svg>
-        </button>
-
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light or dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -121,206 +98,340 @@
 
     <nav id="mobileNav" class="mobile-nav" aria-label="Mobile navigation" hidden>
       <div class="container mobile-nav-inner">
+        <a href="#pisco-stack">Pisco Stack</a>
         <a href="#projects">Projects</a>
         <a href="#wikis">Wikis</a>
-        <a href="#stack">Architecture</a>
         <a href="#notices">Notices</a>
         <a href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </nav>
   </header>
 
-  <main id="top">
+  <main id="main-content">
     <!-- Hero -->
-    <section class="hero">
+    <section id="top" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="eyebrow">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Systems Runtimes · Gaming Compatibility Stack · Zero-Bloat Tools</span>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>@buntatoes · Systems Engineering &amp; Linux Gaming</span>
           </div>
+
           <h1>
-            Built from <span class="gradient-text">bare metal</span><br />up to the desktop.
+            Built from <span class="headline-accent">scratch</span>,<br />
+            close to the metal.
           </h1>
+
           <p class="hero-lead">
-            Standalone Windows compatibility runtimes, a Direct3D-to-Vulkan 1.4 translator, a SAPI 5 speech &amp; voice-command engine, Steam Play tooling, and VAC-safe Discord telemetry — engineered from scratch in <strong>Zig</strong>, <strong>asm</strong>, <strong>Go</strong>, and <strong>Ruby</strong>.
+            Independent open-source systems software authored in <strong>Zig</strong>, <strong>Assembly</strong>, <strong>Rust</strong>, <strong>Go</strong>, and <strong>Ruby</strong> — spanning an Apache-2.0 Linux gaming compatibility stack, an experimental desktop browser, a pure-Go USB flasher, and read-only Discord telemetry daemons.
           </p>
 
           <div class="hero-ctas">
-            <a class="btn btn-primary" href="#projects">
-              <span>Explore Projects</span>
+            <a class="btn btn-primary" href="#pisco-stack">
+              <span>Inspect Pisco Stack</span>
               <span aria-hidden="true">↓</span>
             </a>
-            <a class="btn btn-secondary" href="#wikis">Browse 5 Wikis</a>
+            <a class="btn btn-secondary" href="#projects">All 12 Projects</a>
             <a class="btn btn-ghost" href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.96 10.96 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>github.com/buntatoes</span>
             </a>
           </div>
 
-          <div class="hero-metrics" aria-label="Portfolio highlights">
-            <div class="metric">
-              <span class="metric-value" data-count="7">7</span>
-              <span class="metric-label">Featured Repos</span>
+          <dl class="hero-metrics" aria-label="Portfolio overview metrics">
+            <div class="metric-cell">
+              <dt>Public Repos</dt>
+              <dd>12</dd>
             </div>
-            <div class="metric">
-              <span class="metric-value" data-count="315" data-suffix="k+">315k+</span>
-              <span class="metric-label">Active Zig LOC</span>
+            <div class="metric-cell">
+              <dt>Pisco Stack</dt>
+              <dd>7 + 7 inlined</dd>
             </div>
-            <div class="metric">
-              <span class="metric-value" data-count="731">731</span>
-              <span class="metric-label">3-Arch PE Modules</span>
+            <div class="metric-cell">
+              <dt>Project Wikis</dt>
+              <dd>7</dd>
             </div>
-            <div class="metric">
-              <span class="metric-value" data-count="5">5</span>
-              <span class="metric-label">Project Wikis</span>
+            <div class="metric-cell">
+              <dt>Core Stack</dt>
+              <dd>Zig · ASM</dd>
             </div>
-          </div>
+          </dl>
         </div>
 
-        <div class="hero-stage">
-          <div class="stage-orbit-badge badge-top" aria-hidden="true">
-            <span class="badge-dot" style="background: #38bdf8"></span>
-            <span>Vulkan 1.4 · Wayland · PE64/PE32</span>
-          </div>
-          <div class="stage-orbit-badge badge-bottom" aria-hidden="true">
-            <span class="badge-dot" style="background: #10b981"></span>
-            <span>DXBC→SPIR-V 1.6 · SAPI 5 · MFCC/DTW</span>
+        <!-- Interactive Systems Terminal -->
+        <aside class="terminal-shell" aria-label="Interactive portfolio console">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title" id="terminalTitle">buntatoes@dev ~/pisco-stack</span>
+            <span class="terminal-badge">interactive</span>
           </div>
 
-          <aside class="terminal-card beam-card" aria-label="Interactive command preview">
-            <div class="terminal-bar">
-              <div class="terminal-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="terminal-title" id="terminalTitle">buntatoes@linux ~ vodka</span>
-              <div class="terminal-tabs" role="tablist" aria-label="Preview project commands">
-                <button class="term-tab active" data-term="vodka" role="tab" aria-selected="true">vodka</button>
-                <button class="term-tab" data-term="pisco" role="tab" aria-selected="false">pisco</button>
-                <button class="term-tab" data-term="bitters" role="tab" aria-selected="false">bitters</button>
-                <button class="term-tab" data-term="tonic" role="tab" aria-selected="false">tonic</button>
-                <button class="term-tab" data-term="cinderboot" role="tab" aria-selected="false">cinderboot</button>
-                <button class="term-tab" data-term="eu5" role="tab" aria-selected="false">eu5-rpc</button>
-                <button class="term-tab" data-term="rubylock" role="tab" aria-selected="false">rubylock</button>
-              </div>
-            </div>
-            <pre class="terminal-body"><code id="terminalOutput"></code></pre>
-            <form id="terminalForm" class="terminal-input-row" autocomplete="off">
-              <label class="terminal-prompt-label" for="terminalInput"><span class="t-prompt">$</span></label>
-              <input id="terminalInput" class="terminal-input" type="text" placeholder="Type 'help', 'ls', 'info tonic', 'wiki vodka', 'theme'..." spellcheck="false" autocapitalize="none" autocorrect="off" enterkeyhint="send" aria-label="Interactive terminal command" />
-              <button class="terminal-submit-btn" type="submit" aria-label="Run command">
-                <span class="hint-desktop">Enter ↵</span>
-                <span class="hint-mobile">Run ↵</span>
-              </button>
-            </form>
-          </aside>
-        </div>
+          <div class="terminal-tabs" role="tablist" aria-label="Quick command previews">
+            <button class="term-tab active" data-term="pisco" role="tab" aria-selected="true" type="button">pisco</button>
+            <button class="term-tab" data-term="vodka" role="tab" aria-selected="false" type="button">vodka</button>
+            <button class="term-tab" data-term="bitters" role="tab" aria-selected="false" type="button">bitters</button>
+            <button class="term-tab" data-term="tonic" role="tab" aria-selected="false" type="button">tonic</button>
+            <button class="term-tab" data-term="coupe" role="tab" aria-selected="false" type="button">coupe</button>
+            <button class="term-tab" data-term="tumbler" role="tab" aria-selected="false" type="button">tumbler</button>
+            <button class="term-tab" data-term="potato" role="tab" aria-selected="false" type="button">potato</button>
+            <button class="term-tab" data-term="anvil-browser" role="tab" aria-selected="false" type="button">anvil</button>
+            <button class="term-tab" data-term="cinderboot" role="tab" aria-selected="false" type="button">cinderboot</button>
+          </div>
+
+          <pre class="terminal-body"><code id="terminalOutput"></code></pre>
+
+          <form id="terminalForm" class="terminal-input-row" autocomplete="off">
+            <label class="terminal-prompt-label" for="terminalInput"><span class="t-prompt">$</span></label>
+            <input
+              id="terminalInput"
+              class="terminal-input"
+              type="text"
+              placeholder="Try 'help', 'ls', 'stack', 'info potato', 'open coupe', 'theme'..."
+              spellcheck="false"
+              autocapitalize="none"
+              autocorrect="off"
+              enterkeyhint="send"
+              aria-label="Run interactive console command"
+            />
+            <button class="terminal-submit-btn" type="submit" aria-label="Run command">Run ↵</button>
+          </form>
+        </aside>
       </div>
+    </section>
 
-      <!-- Minimalist Language Logo Bar -->
+    <!-- Interactive Pisco Stack Architecture -->
+    <section id="pisco-stack" class="section section-stack">
       <div class="container">
-        <div class="hero-lang-bar" id="heroLangBar" role="group" aria-label="Programming languages used across projects">
-          <span class="hero-lang-kicker">Crafted in</span>
-          <div class="hero-lang-list">
-            <button
-              class="lang-logo-btn"
-              type="button"
-              style="--lang-accent: #f7a41d"
-              data-lang-filter="zig"
-              data-lang-accent="#f7a41d"
-              data-tooltip="Vodka · Pisco · Bitters · Tonic · EU5 RPC — Filter"
-              title="Zig — Vodka, Pisco, Bitters, Tonic, EU5 RPC (Click to filter)"
-              aria-label="Zig: Vodka, Pisco, Bitters, Tonic, EU5 RPC — filter projects"
-            >
-              <svg class="lang-svg" width="18" height="18" aria-hidden="true"><use href="#icon-lang-zig" /></svg>
-              <span>Zig</span>
-            </button>
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Architecture · Apache-2.0 Zig + Assembly</span>
+            <h2>The Pisco Compatibility Stack</h2>
+          </div>
+          <p class="section-sub">
+            Seven standalone repositories and seven inlined subsystems engineered from scratch to form a modular, clean-room Linux gaming runtime. Select any layer to inspect its ABI surface, license, and internal modules.
+          </p>
+        </div>
 
-            <button
-              class="lang-logo-btn"
-              type="button"
-              style="--lang-accent: #a78bfa"
-              data-lang-term="vodka"
-              data-lang-accent="#a78bfa"
-              data-tooltip="Vodka — Freestanding Inline ASM"
-              title="Assembly — Vodka freestanding preloaders &amp; thunks"
-              aria-label="Assembly: Vodka"
-            >
-              <svg class="lang-svg" width="18" height="18" aria-hidden="true"><use href="#icon-lang-asm" /></svg>
-              <span>Assembly</span>
-            </button>
+        <!-- Developer's Note -->
+        <blockquote class="dev-note">
+          <div class="dev-note-label">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+            <span>Developer's Note</span>
+          </div>
+          <p>
+            "I started this project simply because I enjoy building things—it was never intended for, nor expected to see, widespread adoption. I built it as a gamer as personal insurance in case Valve ever steps away from Proton or Linux gaming. Because Proton's GPL and licensing constraints are difficult to work around, this stack is meant to serve as a cleaner, faster alternative."
+          </p>
+        </blockquote>
 
-            <button
-              class="lang-logo-btn"
-              type="button"
-              style="--lang-accent: #00add8"
-              data-lang-filter="go"
-              data-lang-accent="#00add8"
-              data-tooltip="Cinderboot — Filter"
-              title="Go — Cinderboot (Click to filter)"
-              aria-label="Go: Cinderboot — filter projects"
-            >
-              <svg class="lang-svg" width="18" height="18" aria-hidden="true"><use href="#icon-lang-go" /></svg>
-              <span>Go</span>
-            </button>
+        <!-- Interactive Layer Architecture Visualizer -->
+        <div class="stack-visualizer">
+          <div class="stack-diagram" role="tablist" aria-label="Pisco Stack Architecture Layers">
+            <!-- Tier 1 -->
+            <div class="stack-tier">
+              <div class="tier-meta">
+                <span class="tier-index">01</span>
+                <span class="tier-label">Steam Play Orchestration &amp; Build Tooling</span>
+              </div>
+              <div class="tier-nodes tier-cols-1">
+                <button class="stack-node active" data-layer="pisco" role="tab" aria-selected="true" aria-controls="stackInspector" style="--node-accent: #818cf8" type="button">
+                  <img src="assets/pisco-logo.png" alt="" width="36" height="36" loading="lazy" />
+                  <div class="node-copy">
+                    <div class="node-title-row">
+                      <strong>Pisco</strong>
+                      <span class="node-lang">Zig</span>
+                    </div>
+                    <span class="node-role">Steam Play Tooling &amp; Launcher</span>
+                    <div class="node-inlined">
+                      <span>+ Campari</span>
+                      <span>+ Cask</span>
+                      <span>+ Decant</span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
 
-            <button
-              class="lang-logo-btn"
-              type="button"
-              style="--lang-accent: #f43f5e"
-              data-lang-filter="ruby"
-              data-lang-accent="#f43f5e"
-              data-tooltip="RubyLock RPC — Filter"
-              title="Ruby — RubyLock RPC (Click to filter)"
-              aria-label="Ruby: RubyLock RPC — filter projects"
-            >
-              <svg class="lang-svg" width="18" height="18" aria-hidden="true"><use href="#icon-lang-ruby" /></svg>
-              <span>Ruby</span>
-            </button>
+            <div class="tier-connector" aria-hidden="true"><span></span></div>
+
+            <!-- Tier 2 -->
+            <div class="stack-tier">
+              <div class="tier-meta">
+                <span class="tier-index">02</span>
+                <span class="tier-label">Windows Compatibility Runtime Core</span>
+              </div>
+              <div class="tier-nodes tier-cols-1">
+                <button class="stack-node" data-layer="vodka" role="tab" aria-selected="false" aria-controls="stackInspector" style="--node-accent: #38bdf8" type="button">
+                  <img src="assets/vodka.png" alt="" width="36" height="36" loading="lazy" />
+                  <div class="node-copy">
+                    <div class="node-title-row">
+                      <strong>Vodka</strong>
+                      <span class="node-lang">Zig + ASM</span>
+                    </div>
+                    <span class="node-role">PE64/WoW64 Loader · vodkaserver · Wayland · PipeWire</span>
+                    <div class="node-inlined">
+                      <span>+ Ouzo</span>
+                      <span>+ Pumpkin</span>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="tier-connector" aria-hidden="true"><span></span></div>
+
+            <!-- Tier 3 -->
+            <div class="stack-tier">
+              <div class="tier-meta">
+                <span class="tier-index">03</span>
+                <span class="tier-label">Graphics &amp; XR Translation</span>
+              </div>
+              <div class="tier-nodes tier-cols-2">
+                <button class="stack-node" data-layer="bitters" role="tab" aria-selected="false" aria-controls="stackInspector" style="--node-accent: #ef4444" type="button">
+                  <img src="assets/bitters-logo.png" alt="" width="36" height="36" loading="lazy" />
+                  <div class="node-copy">
+                    <div class="node-title-row">
+                      <strong>Bitters</strong>
+                      <span class="node-lang">Zig</span>
+                    </div>
+                    <span class="node-role">DXGI / D3D8–12 → Vulkan 1.4</span>
+                    <div class="node-inlined">
+                      <span>+ Soju</span>
+                      <span>+ Schnapps</span>
+                    </div>
+                  </div>
+                </button>
+
+                <button class="stack-node" data-layer="potato" role="tab" aria-selected="false" aria-controls="stackInspector" style="--node-accent: #eab308" type="button">
+                  <img src="assets/potato-logo.png" alt="" width="36" height="36" loading="lazy" />
+                  <div class="node-copy">
+                    <div class="node-title-row">
+                      <strong>Potato</strong>
+                      <span class="node-lang">Zig + ASM</span>
+                    </div>
+                    <span class="node-role">XR 1.1 Loader &amp; vodkaopenxr Bridge</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="tier-connector" aria-hidden="true"><span></span></div>
+
+            <!-- Tier 4 -->
+            <div class="stack-tier">
+              <div class="tier-meta">
+                <span class="tier-index">04</span>
+                <span class="tier-label">Speech, Media &amp; SIMD Foundations</span>
+              </div>
+              <div class="tier-nodes tier-cols-3">
+                <button class="stack-node" data-layer="tonic" role="tab" aria-selected="false" aria-controls="stackInspector" style="--node-accent: #10b981" type="button">
+                  <img src="assets/tonic-logo.png" alt="" width="34" height="34" loading="lazy" />
+                  <div class="node-copy">
+                    <div class="node-title-row">
+                      <strong>Tonic</strong>
+                      <span class="node-lang">Zig</span>
+                    </div>
+                    <span class="node-role">SAPI 5 TTS &amp; MFCC/DTW ASR</span>
+                  </div>
+                </button>
+
+                <button class="stack-node" data-layer="tumbler" role="tab" aria-selected="false" aria-controls="stackInspector" style="--node-accent: #f97316" type="button">
+                  <img src="assets/tumbler-logo.png" alt="" width="34" height="34" loading="lazy" />
+                  <div class="node-copy">
+                    <div class="node-title-row">
+                      <strong>Tumbler</strong>
+                      <span class="node-lang">Zig + ASM</span>
+                    </div>
+                    <span class="node-role">AV1 Decoder · libdav1d ABI</span>
+                  </div>
+                </button>
+
+                <button class="stack-node" data-layer="coupe" role="tab" aria-selected="false" aria-controls="stackInspector" style="--node-accent: #06b6d4" type="button">
+                  <img src="assets/coupe-logo.png" alt="" width="34" height="34" loading="lazy" />
+                  <div class="node-copy">
+                    <div class="node-title-row">
+                      <strong>Coupe</strong>
+                      <span class="node-lang">Zig SIMD</span>
+                    </div>
+                    <span class="node-role">2D/3D/4D Math · libgraphene ABI</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Inspector Panel -->
+          <div id="stackInspector" class="stack-inspector" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <!-- Inlined Subsystems Summary Bar -->
+        <div class="inlined-strip" aria-label="Inlined Pisco Stack subsystems">
+          <div class="inlined-strip-head">
+            <span class="section-kicker">Inlined Subsystems</span>
+            <p>Tightly coupled components maintained directly inside their parent repositories for zero-overhead builds.</p>
+          </div>
+          <div class="inlined-grid">
+            <div class="inlined-item">
+              <div class="inlined-top"><strong>Campari</strong><span class="parent-pill">Pisco</span></div>
+              <p>Zig OpenVR compatibility bridge.</p>
+            </div>
+            <div class="inlined-item">
+              <div class="inlined-top"><strong>Cask</strong><span class="parent-pill">Pisco</span></div>
+              <p>Zig-native build SDK replacing container &amp; Make tooling.</p>
+            </div>
+            <div class="inlined-item">
+              <div class="inlined-top"><strong>Decant</strong><span class="parent-pill">Pisco</span></div>
+              <p>Pure-Zig font compiler &amp; SFNT toolchain.</p>
+            </div>
+            <div class="inlined-item">
+              <div class="inlined-top"><strong>Ouzo</strong><span class="parent-pill">Vodka</span></div>
+              <p>Gamepad-first launcher UI helper.</p>
+            </div>
+            <div class="inlined-item">
+              <div class="inlined-top"><strong>Pumpkin</strong><span class="parent-pill">Vodka</span></div>
+              <p>Multi-architecture Unicode &amp; ICU runtime.</p>
+            </div>
+            <div class="inlined-item">
+              <div class="inlined-top"><strong>Soju</strong><span class="parent-pill">Bitters</span></div>
+              <p>Vulkan 1.4 &amp; SPIR-V 1.6 specification bindings.</p>
+            </div>
+            <div class="inlined-item">
+              <div class="inlined-top"><strong>Schnapps</strong><span class="parent-pill">Bitters</span></div>
+              <p>Reserved future GLSL shader frontend module.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Tech Marquee Ribbon -->
-    <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track">
-        <span>ZIG 0.17 · FREESTANDING ELF/PE</span>
-        <span>PISCO · ZERO-PYTHON ZIG STEAM PLAY TOOLING</span>
-        <span>TONIC · SAPI 5 · KLATT FORMANT TTS · MFCC/DTW ASR</span>
-        <span>VULKAN 1.4 · WAYLAND · DIRECT3D 11</span>
-        <span>BITTERS · DXGI/D3D11 → SPIR-V 1.6 → VULKAN 1.4</span>
-        <span>PURE GO STDLIB · CGO=0</span>
-        <span>PURE RUBY 3.2+ · ZERO GEMS</span>
-        <span>ZERO TELEMETRY · ZERO BLOAT</span>
-        <span>ZIG 0.17 · FREESTANDING ELF/PE</span>
-        <span>PISCO · ZERO-PYTHON ZIG STEAM PLAY TOOLING</span>
-        <span>TONIC · SAPI 5 · KLATT FORMANT TTS · MFCC/DTW ASR</span>
-        <span>VULKAN 1.4 · WAYLAND · DIRECT3D 11</span>
-        <span>BITTERS · DXGI/D3D11 → SPIR-V 1.6 → VULKAN 1.4</span>
-        <span>PURE GO STDLIB · CGO=0</span>
-        <span>PURE RUBY 3.2+ · ZERO GEMS</span>
-        <span>ZERO TELEMETRY · ZERO BLOAT</span>
-      </div>
-    </div>
-
-    <!-- Projects -->
+    <!-- Projects Directory -->
     <section id="projects" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Showcase</span>
-            <h2>Featured Projects</h2>
+            <span class="section-kicker">Open-Source Portfolio</span>
+            <h2>All Projects</h2>
           </div>
 
-          <div class="filter-bar" role="group" aria-label="Filter projects">
-            <button class="filter-btn active" data-filter="all" type="button">All <span class="count">7</span></button>
-            <button class="filter-btn" data-filter="runtime" type="button">Runtimes &amp; Gaming</button>
-            <button class="filter-btn" data-filter="utility" type="button">System Utilities</button>
-            <button class="filter-btn" data-filter="rpc" type="button">Discord RPC</button>
-            <button class="filter-btn" data-filter="zig" type="button">Zig</button>
-            <button class="filter-btn" data-filter="go" type="button">Go</button>
-            <button class="filter-btn" data-filter="ruby" type="button">Ruby</button>
+          <div class="filter-controls">
+            <div class="filter-bar" role="group" aria-label="Filter projects by category">
+              <button class="filter-btn active" data-filter="all" type="button">All <span class="count">12</span></button>
+              <button class="filter-btn" data-filter="pisco-stack" type="button">Pisco Stack <span class="count">7</span></button>
+              <button class="filter-btn" data-filter="systems" type="button">Systems &amp; Browsers <span class="count">2</span></button>
+              <button class="filter-btn" data-filter="tooling" type="button">Game Tooling <span class="count">3</span></button>
+            </div>
+
+            <div class="lang-filter-bar" role="group" aria-label="Filter projects by language">
+              <button class="lang-pill" data-lang="zig" type="button">Zig</button>
+              <button class="lang-pill" data-lang="asm" type="button">Assembly</button>
+              <button class="lang-pill" data-lang="rust" type="button">Rust</button>
+              <button class="lang-pill" data-lang="go" type="button">Go</button>
+              <button class="lang-pill" data-lang="ruby" type="button">Ruby</button>
+            </div>
           </div>
         </div>
 
@@ -328,40 +439,64 @@
       </div>
     </section>
 
-    <!-- Documentation Wikis -->
-    <section id="wikis" class="section section-wikis">
+    <!-- Project Wikis -->
+    <section id="wikis" class="section section-alt">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Documentation</span>
+            <span class="section-kicker">Technical Documentation</span>
             <h2>Project Wikis</h2>
           </div>
-          <p class="section-sub">Deep-dive architecture guides, setup instructions, build matrices, and troubleshooting directly from each codebase.</p>
+          <p class="section-sub">Architecture deep dives, ABI specifications, build matrices, and troubleshooting guides maintained directly alongside each repository.</p>
         </div>
 
         <div class="wikis-grid">
-          <a class="wiki-card wiki-wide" style="--card-accent: #38bdf8" href="https://github.com/buntatoes/vodka/wiki" target="_blank" rel="noopener noreferrer">
-            <div class="wiki-card-head">
-              <img src="assets/vodka.png" alt="" width="34" height="34" loading="lazy" />
-              <div>
-                <h3>Vodka Wiki</h3>
-                <span>Runtime, PE Loader &amp; Vulkan/Wayland</span>
-              </div>
-              <span class="wiki-arrow" aria-hidden="true">↗</span>
-            </div>
-            <p>Architecture, 43-opcode vodkaserver RPC, hardware PE32/WoW64 &amp; PE64 loader, x86_64 SEH/VEH, Vulkan 1.4 WSI &amp; GPU quirks, PipeWire audio, 731 PE modules, 116 PE64 utilities, and 21 Zig tools.</p>
-          </a>
-
-          <a class="wiki-card wiki-wide" style="--card-accent: #818cf8" href="https://github.com/buntatoes/pisco/wiki" target="_blank" rel="noopener noreferrer">
+          <a class="wiki-card" style="--card-accent: #818cf8" href="https://github.com/buntatoes/pisco/wiki" target="_blank" rel="noopener noreferrer">
             <div class="wiki-card-head">
               <img src="assets/pisco-logo.png" alt="" width="34" height="34" loading="lazy" />
               <div>
                 <h3>Pisco Wiki</h3>
-                <span>Steam Play, Wayland &amp; Native Zig Tooling</span>
+                <span>Steam Play, Wayland &amp; Zig Tooling</span>
               </div>
               <span class="wiki-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>Vodka runtime integration, zero-Python Zig launcher &amp; code generators, <code>PISCO_ENABLE_WAYLAND=1</code> fractional scaling, PCI sysfs GPU vendor profiles, and royalty-free open media codecs.</p>
+            <p>Vodka runtime integration, zero-Python Zig launcher &amp; generators, <code>PISCO_ENABLE_WAYLAND=1</code> fractional scaling, GPU vendor profiles, and open media policy.</p>
+          </a>
+
+          <a class="wiki-card" style="--card-accent: #38bdf8" href="https://github.com/buntatoes/vodka/wiki" target="_blank" rel="noopener noreferrer">
+            <div class="wiki-card-head">
+              <img src="assets/vodka.png" alt="" width="34" height="34" loading="lazy" />
+              <div>
+                <h3>Vodka Wiki</h3>
+                <span>PE64/WoW64 Runtime &amp; WSI</span>
+              </div>
+              <span class="wiki-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>Freestanding preloaders, <code>vodkaserver</code> RPC &amp; <code>/dev/ntsync</code>, hardware CS=0x23 WoW64, x86_64 SEH/VEH, Vulkan 1.4 WSI quirks, and PipeWire WASAPI audio.</p>
+          </a>
+
+          <a class="wiki-card" style="--card-accent: #10b981" href="https://github.com/buntatoes/tonic/wiki" target="_blank" rel="noopener noreferrer">
+            <div class="wiki-card-head">
+              <img src="assets/tonic-logo.png" alt="" width="34" height="34" loading="lazy" />
+              <div>
+                <h3>Tonic Wiki</h3>
+                <span>SAPI 5, Klatt TTS &amp; MFCC/DTW</span>
+              </div>
+              <span class="wiki-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>Pure-Zig SAPI 5 COM ABI, Klatt formant synthesis, SRGS/SAPI XML command grammars, CLI usage, and Pisco/Vodka prefix integration.</p>
+          </a>
+
+          <a class="wiki-card" style="--card-accent: #f97316" href="https://github.com/buntatoes/anvil-browser/wiki" target="_blank" rel="noopener noreferrer">
+            <div class="wiki-card-head">
+              <img src="assets/anvil-mark.png" alt="" width="34" height="34" loading="lazy" />
+              <div>
+                <h3>Anvil Wiki</h3>
+                <span>Forge, Prism &amp; Cinder Engines</span>
+              </div>
+              <span class="wiki-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>Custom HTML/layout, CSS cascade, JS/Wasm execution, CPU/OpenGL/D3D11 compositing, clean-room media codecs, and sandboxing architecture.</p>
           </a>
 
           <a class="wiki-card" style="--card-accent: #fb923c" href="https://github.com/buntatoes/cinderboot/wiki" target="_blank" rel="noopener noreferrer">
@@ -369,11 +504,11 @@
               <img src="assets/cinderboot.svg" alt="" width="34" height="34" loading="lazy" />
               <div>
                 <h3>Cinderboot Wiki</h3>
-                <span>Pure-Go Flashing &amp; UEFI Internals</span>
+                <span>Pure-Go Flashing &amp; UEFI</span>
               </div>
               <span class="wiki-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>Quick start, CLI &amp; desktop UI reference, GPT/FAT32/UDF/WIM-split architecture, OS-disk safety guards, and Linux/Windows builds.</p>
+            <p>CLI &amp; desktop UI guide, pure-Go GPT/FAT32/UDF 1.02/WIM-split internals, OS-disk safety guards, and SHA-256 read-back verification.</p>
           </a>
 
           <a class="wiki-card" style="--card-accent: #f59e0b" href="https://github.com/buntatoes/eu5-rpc/wiki" target="_blank" rel="noopener noreferrer">
@@ -381,11 +516,11 @@
               <img src="assets/eu5-rpc.png" alt="" width="34" height="34" loading="lazy" />
               <div>
                 <h3>EU5 RPC Wiki</h3>
-                <span>Pure-Zig Telemetry &amp; Discord IPC</span>
+                <span>Pure-Zig Telemetry &amp; IPC</span>
               </div>
               <span class="wiki-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>Installation, <code>config.toml</code> templates, read-only Steam/log state detection across 11 languages, Proton/Flatpak IPC, and troubleshooting.</p>
+            <p>Installation, <code>config.toml</code> templates, read-only state detection across 11 languages, Proton/Flatpak Discord IPC, and troubleshooting.</p>
           </a>
 
           <a class="wiki-card" style="--card-accent: #f43f5e" href="https://github.com/buntatoes/rubylock-rpc/wiki" target="_blank" rel="noopener noreferrer">
@@ -393,135 +528,114 @@
               <img src="assets/rubylock-rpc.png" alt="" width="34" height="34" loading="lazy" />
               <div>
                 <h3>RubyLock RPC Wiki</h3>
-                <span>Zero-Gem Ruby &amp; Deadlock Tracking</span>
+                <span>Zero-Gem Ruby &amp; Deadlock</span>
               </div>
               <span class="wiki-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>Setup &amp; Steam launch options, <code>-condebug</code> log tailing, hero portrait styles, native Win32/D-Bus tray, and VAC-safety guarantees.</p>
+            <p>Steam launch options, read-only <code>-condebug</code> log tailing, hero portrait styles, native Win32/D-Bus tray, and VAC-safety guarantees.</p>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Architecture & Stack -->
-    <section id="stack" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Engineering Philosophy</span>
-            <h2>Built Close to the Metal</h2>
-          </div>
-        </div>
-
-        <div class="principles-grid">
-          <article class="principle-card" style="--card-accent: #f7a41d">
-            <div class="principle-badges">
-              <div class="principle-badge badge-zig">
-                <svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="#icon-lang-zig" /></svg>
-                <svg class="badge-icon badge-icon-secondary" width="15" height="15" aria-hidden="true"><use href="#icon-lang-asm" /></svg>
-                <span>Zig + Assembly</span>
-              </div>
-            </div>
-            <h3>Deterministic Native Binaries</h3>
-            <p>Freestanding ELF &amp; Mach-O preloaders, multi-arch Windows PE cross-compilation (<code>x86_64</code>, <code>i386</code>, <code>aarch64</code>), DXBC→SPIR-V 1.6 Vulkan 1.4 graphics translation, and Steam Play launchers compiled straight to native code with <code>glibc 2.31</code> compatibility.</p>
-          </article>
-
-          <article class="principle-card" style="--card-accent: #10b981">
-            <div class="principle-badges">
-              <div class="principle-badge badge-tonic">
-                <svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="#icon-waveform" /></svg>
-                <span>Gaming Stack · SAPI 5</span>
-              </div>
-            </div>
-            <h3>Unified Gaming Compatibility Stack</h3>
-            <p>Vodka's standalone runtime pairs with Pisco's Steam Play tooling, Bitters's DXGI/D3D8–11 to Vulkan 1.4 translator, and Tonic's pure-Zig SAPI 5 (<code>sapi.dll</code>) Klatt formant TTS &amp; finite-grammar MFCC/DTW voice-command engine — zero GPLv3 speech or legacy C dependencies.</p>
-          </article>
-
-          <article class="principle-card" style="--card-accent: #00add8">
-            <div class="principle-badges">
-              <div class="principle-badge badge-go">
-                <svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="#icon-lang-go" /></svg>
-                <span>Pure Go</span>
-              </div>
-              <div class="principle-badge badge-ruby">
-                <svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="#icon-lang-ruby" /></svg>
-                <span>Ruby 3.2+</span>
-              </div>
-            </div>
-            <h3>Zero-Dependency Stdlib Tools</h3>
-            <p>Cinderboot builds GPT, FAT32, UDF 1.02, and lossless WIM splitting on pure Go (<code>CGO_ENABLED=0</code>), while RubyLock RPC drives native Win32 &amp; D-Bus trays with zero external gems.</p>
-          </article>
-
-          <article class="principle-card" style="--card-accent: #22c55e">
-            <div class="principle-badges">
-              <div class="principle-badge badge-safe">
-                <svg class="badge-icon" width="16" height="16" aria-hidden="true"><use href="#icon-shield-check" /></svg>
-                <span>From-Scratch &amp; Transparent</span>
-              </div>
-            </div>
-            <h3>Privacy &amp; Anti-Cheat Hygiene</h3>
-            <p>Zero telemetry, zero analytics, and zero memory tampering. RPC tools are strictly external and read-only; Vodka, Pisco, Bitters, and Tonic strictly avoid unauthorized injection, hooking, or anti-cheat evasion.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Notices -->
+    <!-- Engineering Principles & Operational Notices -->
     <section id="notices" class="section">
-      <div class="container notices-grid">
-        <div class="notice-card notice-caution">
-          <div class="notice-title">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
-              <path d="M12 9v4"></path>
-              <path d="M12 17h.01"></path>
-            </svg>
-            <h3>Anti-Cheat &amp; Online Multiplayer — Use at Your Own Risk</h3>
-          </div>
-          <p>
-            <strong>Vodka</strong>, <strong>Pisco</strong>, <strong>Bitters</strong>, and <strong>Tonic</strong> are experimental compatibility tools under active development. While designed strictly as non-invasive compatibility layers (zero memory tampering, code injection, or anti-cheat bypassing), running online multiplayer games protected by anti-cheat systems (VAC, Easy Anti-Cheat, BattlEye, Warframe's anti-cheat, etc.) through unofficial runtimes is strictly at your own risk.
-          </p>
-          <p class="notice-sub">
-            By contrast, <strong>EU5 RPC</strong> and <strong>RubyLock RPC</strong> are strictly external, read-only log/telemetry readers that never touch game memory, inject DLLs, or modify game files.
-          </p>
+      <div class="container">
+        <div class="principles-row">
+          <article class="principle-tile">
+            <span class="principle-num">01</span>
+            <h3>From-Scratch Systems</h3>
+            <p>Built cleanly in Zig, Assembly, Rust, Go, and Ruby with direct ABI control, deterministic cross-compilation, and royalty-free open specifications.</p>
+          </article>
+          <article class="principle-tile">
+            <span class="principle-num">02</span>
+            <h3>Zero Dependency Bloat</h3>
+            <p>No Electron shells, no Python runtime chains, no external gems, and no opaque binary blobs — single static executables and clean modular libraries.</p>
+          </article>
+          <article class="principle-tile">
+            <span class="principle-num">03</span>
+            <h3>Transparent &amp; Read-Only Hygiene</h3>
+            <p>Zero telemetry or analytics. RPC daemons are strictly external read-only listeners; compatibility layers avoid memory tampering or anti-cheat evasion.</p>
+          </article>
         </div>
 
-        <div class="notice-card notice-hw">
-          <div class="notice-title">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-              <rect x="9" y="9" width="6" height="6"></rect>
-              <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
-            </svg>
-            <h3>Hardware Testing Matrix</h3>
+        <div class="notices-grid">
+          <div class="notice-card notice-caution">
+            <div class="notice-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+                <path d="M12 9v4"></path>
+                <path d="M12 17h.01"></path>
+              </svg>
+              <h3>Anti-Cheat &amp; Online Multiplayer — Use at Your Own Risk</h3>
+            </div>
+            <p>
+              <strong>Pisco</strong>, <strong>Vodka</strong>, <strong>Bitters</strong>, <strong>Tonic</strong>, <strong>Coupe</strong>, <strong>Tumbler</strong>, and <strong>Potato</strong> are experimental compatibility components under active early-alpha development. Although engineered strictly as non-invasive layers without memory tampering, hooking, or evasion, running anti-cheat protected multiplayer games through unofficial compatibility runtimes is strictly at your own risk.
+            </p>
+            <p class="notice-sub">
+              By contrast, <strong>EU5 RPC</strong>, <strong>EU4 RPC</strong>, and <strong>RubyLock RPC</strong> are strictly external, read-only telemetry readers that never touch game memory, inject DLLs, or modify game files.
+            </p>
           </div>
-          <p>
-            <strong>Vodka</strong>, <strong>Pisco</strong>, <strong>Bitters</strong>, and <strong>Tonic</strong> are developed and verified on an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT (Mesa RADV NAVI31)</strong> on Linux (Wayland). Experimental GPU vendor profiles, WSI quirks, and PCI sysfs defaults are included for <strong>NVIDIA RTX 2000+</strong> and <strong>Intel Arc / Xe (Gen12+)</strong>, though live hardware verification on NVIDIA and Intel GPUs is still pending — hardware reports and pull requests are welcome on GitHub.
-          </p>
+
+          <div class="notice-card notice-hw">
+            <div class="notice-title">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                <rect x="9" y="9" width="6" height="6"></rect>
+                <path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"></path>
+              </svg>
+              <h3>Hardware Verification Matrix</h3>
+            </div>
+            <p>
+              The Pisco compatibility stack is developed and live-verified on an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT (Mesa RADV NAVI31)</strong> on Linux (Wayland). Experimental GPU vendor profiles, WSI quirks, and PCI sysfs defaults are included for <strong>NVIDIA RTX 2000+</strong> and <strong>Intel Arc / Xe (Gen12+)</strong>, with live community hardware verification and pull requests welcome on GitHub.
+            </p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <img src="assets/favicon.svg" alt="" width="24" height="24" />
-        <div>
-          <strong>buntatoes.dev</strong>
-          <p>Copyright &copy; 2026 buntatoes. All rights reserved. Showcased open-source projects are governed by the licenses in their respective repositories; the Vodka, Pisco, Bitters, and Tonic names, wordmarks, and logos remain All Rights Reserved.</p>
-          <p>Vulkan and the Vulkan logo are registered trademarks of the Khronos Group Inc. DirectX, Windows, and SAPI are trademarks or registered trademarks of Microsoft Corporation. Steam, AMD, NVIDIA, Intel, and other third-party trademarks belong to their respective owners; these projects are independent and not affiliated with or endorsed by them.</p>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/favicon.svg" alt="" width="26" height="26" />
+          <div>
+            <strong>buntatoes.dev</strong>
+            <p>Copyright &copy; 2026 buntatoes. All rights reserved. Open-source repositories linked here are governed by the licenses in their respective repositories. The Pisco, Vodka, Bitters, Tonic, Coupe, Tumbler, Potato, Anvil, and Cinderboot names, wordmarks, and logos remain All Rights Reserved.</p>
+          </div>
         </div>
+
+        <nav class="footer-columns" aria-label="Repository directory">
+          <div class="footer-col">
+            <h4>Pisco Stack</h4>
+            <a href="https://github.com/buntatoes/pisco" target="_blank" rel="noopener noreferrer">Pisco</a>
+            <a href="https://github.com/buntatoes/vodka" target="_blank" rel="noopener noreferrer">Vodka</a>
+            <a href="https://github.com/buntatoes/bitters" target="_blank" rel="noopener noreferrer">Bitters</a>
+            <a href="https://github.com/buntatoes/tonic" target="_blank" rel="noopener noreferrer">Tonic</a>
+            <a href="https://github.com/buntatoes/coupe" target="_blank" rel="noopener noreferrer">Coupe</a>
+            <a href="https://github.com/buntatoes/tumbler" target="_blank" rel="noopener noreferrer">Tumbler</a>
+            <a href="https://github.com/buntatoes/potato" target="_blank" rel="noopener noreferrer">Potato</a>
+          </div>
+          <div class="footer-col">
+            <h4>Systems &amp; Browsers</h4>
+            <a href="https://github.com/buntatoes/anvil-browser" target="_blank" rel="noopener noreferrer">Anvil Browser</a>
+            <a href="https://github.com/buntatoes/cinderboot" target="_blank" rel="noopener noreferrer">Cinderboot</a>
+          </div>
+          <div class="footer-col">
+            <h4>Game Tooling</h4>
+            <a href="https://github.com/buntatoes/eu5-rpc" target="_blank" rel="noopener noreferrer">EU5 RPC</a>
+            <a href="https://github.com/buntatoes/eu4-rpc" target="_blank" rel="noopener noreferrer">EU4 RPC</a>
+            <a href="https://github.com/buntatoes/rubylock-rpc" target="_blank" rel="noopener noreferrer">RubyLock RPC</a>
+          </div>
+        </nav>
       </div>
 
-      <div class="footer-links">
-        <a href="https://github.com/buntatoes/vodka" target="_blank" rel="noopener noreferrer">Vodka</a>
-        <a href="https://github.com/buntatoes/pisco" target="_blank" rel="noopener noreferrer">Pisco</a>
-        <a href="https://github.com/buntatoes/bitters" target="_blank" rel="noopener noreferrer">Bitters</a>
-        <a href="https://github.com/buntatoes/tonic" target="_blank" rel="noopener noreferrer">Tonic</a>
-        <a href="https://github.com/buntatoes/cinderboot" target="_blank" rel="noopener noreferrer">Cinderboot</a>
-        <a href="https://github.com/buntatoes/eu5-rpc" target="_blank" rel="noopener noreferrer">EU5 RPC</a>
-        <a href="https://github.com/buntatoes/rubylock-rpc" target="_blank" rel="noopener noreferrer">RubyLock RPC</a>
+      <div class="footer-legal">
+        <p>
+          <strong>Trademark &amp; Non-Affiliation Notice:</strong> All projects showcased on <code>buntatoes.dev</code> are independent, from-scratch open-source implementations and are not affiliated with, endorsed by, sponsored by, or certified by any third party. Vulkan, SPIR-V, and OpenXR are trademarks or registered trademarks of The Khronos Group Inc. Steam, Proton, OpenVR, and Deadlock are trademarks or registered trademarks of Valve Corporation. Windows, DirectX, Direct3D, DXGI, and SAPI are trademarks or registered trademarks of Microsoft Corporation. AV1 is a specification of the Alliance for Open Media; C-ABI compatibility layers referencing <code>libdav1d</code> (VideoLAN) or <code>libgraphene-1.0</code> (Graphene) are provided strictly for interoperability without affiliation or endorsement. Europa Universalis is a trademark of Paradox Interactive AB. Discord, AMD, NVIDIA, Intel, and all other third-party names and marks belong to their respective owners.
+        </p>
       </div>
     </div>
   </footer>
@@ -542,7 +656,7 @@
           <circle cx="11" cy="11" r="8"></circle>
           <path d="m21 21-4.3-4.3"></path>
         </svg>
-        <input id="paletteInput" class="palette-input" type="text" placeholder="Jump to a project, wiki, command, or action..." autocomplete="off" spellcheck="false" enterkeyhint="search" />
+        <input id="paletteInput" class="palette-input" type="text" placeholder="Search projects, Pisco stack layers, wikis, or actions..." autocomplete="off" spellcheck="false" enterkeyhint="search" />
         <button id="paletteClose" class="palette-esc" type="button" aria-label="Close command palette">Esc</button>
       </div>
       <div id="paletteList" class="palette-list" role="listbox"></div>

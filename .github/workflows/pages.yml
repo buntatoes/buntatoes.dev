@@ -55,12 +55,17 @@ jobs:
           import urllib.request
 
           REPOS = [
-              ("vodka", "buntatoes/vodka"),
               ("pisco", "buntatoes/pisco"),
+              ("vodka", "buntatoes/vodka"),
               ("bitters", "buntatoes/bitters"),
               ("tonic", "buntatoes/tonic"),
+              ("coupe", "buntatoes/coupe"),
+              ("tumbler", "buntatoes/tumbler"),
+              ("potato", "buntatoes/potato"),
+              ("anvil-browser", "buntatoes/anvil-browser"),
               ("cinderboot", "buntatoes/cinderboot"),
               ("eu5-rpc", "buntatoes/eu5-rpc"),
+              ("eu4-rpc", "buntatoes/eu4-rpc"),
               ("rubylock-rpc", "buntatoes/rubylock-rpc"),
           ]
 

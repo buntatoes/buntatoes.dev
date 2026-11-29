@@ -1,20 +1,37 @@
 # buntatoes.dev
 
-Source repository for **[https://buntatoes.dev](https://buntatoes.dev)** — showcasing open-source systems runtimes, graphics & speech engines, Linux gaming tools, and zero-dependency utilities by **buntatoes**.
+Source repository for **[https://buntatoes.dev](https://buntatoes.dev)** — the open-source systems portfolio of **buntatoes**, built with pure static HTML5, modern CSS, and vanilla JavaScript (zero build steps or frontend frameworks).
 
-## Featured Projects
+## Highlights
 
-- **[Vodka](https://github.com/buntatoes/vodka)** — Standalone Apache-2.0 Windows compatibility runtime built from scratch in Zig and inline assembly with 731 multi-arch PE modules, 116 PE64 utilities, and 21 Zig tools ([Wiki](https://github.com/buntatoes/vodka/wiki))
-- **[Pisco](https://github.com/buntatoes/pisco)** — Standalone Steam Play compatibility tool powered by Vodka, zero-Python native Zig tooling, PCI sysfs GPU profiles, and royalty-free open media codecs ([Wiki](https://github.com/buntatoes/pisco/wiki))
-- **[Bitters](https://github.com/buntatoes/bitters)** — Standalone Apache-2.0 Direct3D 8/9/10/11 & DXGI to Vulkan 1.4 translation layer built from scratch in Zig with `@Vector` SIMD and a DXBC→SPIR-V 1.6 shader compiler (live-verified D3D11 3D rendering under Vodka; inline D3D12 planned)
-- **[Tonic](https://github.com/buntatoes/tonic)** — Standalone Apache-2.0 SAPI 5 (`sapi.dll`) speech synthesis & finite-grammar voice-command engine built from scratch in Zig for Pisco and Vodka (pure-Zig Klatt formant TTS + optional runtime host `libspeechd` bridge, MFCC/DTW ASR for SRGS/SAPI XML grammars, multi-arch Windows PE `sapi.dll` + native Linux CLI/`libtonic.so`, zero GPLv3 speech dependencies)
-- **[Cinderboot](https://github.com/buntatoes/cinderboot)** — Zero-dependency bootable USB creator for Linux & Windows (pure Go stdlib) ([Wiki](https://github.com/buntatoes/cinderboot/wiki))
-- **[EU5 RPC](https://github.com/buntatoes/eu5-rpc)** — 100% pure Zig Discord Rich Presence for Europa Universalis V ([Wiki](https://github.com/buntatoes/eu5-rpc/wiki))
-- **[RubyLock RPC](https://github.com/buntatoes/rubylock-rpc)** — Zero-dependency pure Ruby Discord Rich Presence for Deadlock ([Wiki](https://github.com/buntatoes/rubylock-rpc/wiki))
+- **Interactive Pisco Stack Layer Architecture**: Inspect all 7 Pisco Stack repositories (`Pisco`, `Vodka`, `Bitters`, `Potato`, `Tonic`, `Tumbler`, `Coupe`) and their 7 inlined subsystems (`Campari`, `Cask`, `Decant`, `Ouzo`, `Pumpkin`, `Soju`, `Schnapps`).
+- **Modular Project Directory**: Category filters (`All`, `Pisco Stack`, `Systems & Browsers`, `Game Tooling`), combinable language filters, project detail modals, `Ctrl+K` / `/` command palette, and interactive portfolio console.
+- **Adaptive Light & Dark Theme**: Respects `prefers-color-scheme` automatically with manual toggle persistence.
+- **Live Public Metadata**: Hydrates release tags, star counts, push recency, and language breakdowns from a scheduled GitHub Actions `data/live.json` snapshot.
+
+## Showcased Public Projects
+
+### Pisco Compatibility Stack
+- **[Pisco](https://github.com/buntatoes/pisco)** — Steam Play compatibility tool and native Zig launcher/toolchain; houses inlined **Campari** (OpenVR bridge), **Cask** (Zig build SDK), and **Decant** (Zig font compiler) ([Wiki](https://github.com/buntatoes/pisco/wiki))
+- **[Vodka](https://github.com/buntatoes/vodka)** — Standalone Apache-2.0 Windows compatibility runtime in Zig & inline assembly; houses inlined **Ouzo** (gamepad launcher UI) and **Pumpkin** (multi-arch Unicode/ICU) ([Wiki](https://github.com/buntatoes/vodka/wiki))
+- **[Bitters](https://github.com/buntatoes/bitters)** — From-scratch Apache-2.0 DXGI & Direct3D 8–12 to Vulkan 1.4 graphics layer in Zig; houses inlined **Soju** (Vulkan/SPIR-V bindings) and **Schnapps** (reserved GLSL frontend)
+- **[Potato](https://github.com/buntatoes/potato)** — From-scratch Apache-2.0 Zig XR 1.1 runtime loader (`libopenxr_loader.so`) and Windows-to-Linux XR bridge (`vodkaopenxr`)
+- **[Tonic](https://github.com/buntatoes/tonic)** — From-scratch Apache-2.0 SAPI 5 (`sapi.dll`) Klatt formant TTS and finite-grammar MFCC/DTW voice-command engine in pure Zig ([Wiki](https://github.com/buntatoes/tonic/wiki))
+- **[Tumbler](https://github.com/buntatoes/tumbler)** — From-scratch Apache-2.0 Zig + Assembly AV1 video decoder (royalty-free AOM AV1 spec) with `libdav1d` C-ABI compatibility
+- **[Coupe](https://github.com/buntatoes/coupe)** — From-scratch Apache-2.0 Zig SIMD 2D/3D/4D vector, matrix, quaternion, and geometry library with drop-in `libgraphene-1.0` C-ABI compatibility
+
+### Systems & Browsers
+- **[Anvil Browser](https://github.com/buntatoes/anvil-browser)** — Experimental desktop web browser in Rust, Go, C++20, and TypeScript powered by custom **Forge**, **Prism**, and **Cinder** engines ([Wiki](https://github.com/buntatoes/anvil-browser/wiki))
+- **[Cinderboot](https://github.com/buntatoes/cinderboot)** — Zero-dependency pure-Go (`CGO_ENABLED=0`) bootable USB creator for Linux & Windows ([Wiki](https://github.com/buntatoes/cinderboot/wiki))
+
+### Game Tooling
+- **[EU5 RPC](https://github.com/buntatoes/eu5-rpc)** — 100% pure Zig read-only Discord Rich Presence daemon for Europa Universalis V ([Wiki](https://github.com/buntatoes/eu5-rpc/wiki))
+- **[EU4 RPC](https://github.com/buntatoes/eu4-rpc)** — 100% pure Zig read-only Discord Rich Presence daemon for Europa Universalis IV
+- **[RubyLock RPC](https://github.com/buntatoes/rubylock-rpc)** — Zero-gem pure Ruby 3.2+ read-only Discord Rich Presence client for Deadlock ([Wiki](https://github.com/buntatoes/rubylock-rpc/wiki))
 
 ## Local Preview
 
-Zero build steps or external packages required — serve directly with any static HTTP server:
+Serve directly with any static HTTP server:
 
 ```sh
 python3 -m http.server 8080
