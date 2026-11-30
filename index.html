@@ -136,9 +136,11 @@
         <!-- Summary Stat Cards -->
         <div class="summary-grid" role="region" aria-label="Compatibility summary counts">
           <button class="stat-card stat-all" type="button" data-filter-trigger="all">
-            <span class="stat-label">Tracked Titles</span>
+            <div class="stat-all-meta">
+              <span class="stat-label">Tracked Titles</span>
+              <span class="stat-sub">All entries &amp; roadmap</span>
+            </div>
             <strong class="stat-value" id="summaryTotal">0</strong>
-            <span class="stat-sub">All entries</span>
           </button>
 
           <button class="stat-card stat-playable" type="button" data-filter-trigger="playable">
@@ -166,6 +168,15 @@
             </span>
             <strong class="stat-value" id="summaryInProgress">0</strong>
             <span class="stat-sub">Active bring-up</span>
+          </button>
+
+          <button class="stat-card stat-planned" type="button" data-filter-trigger="planned">
+            <span class="stat-label">
+              <span class="status-dot dot-planned" aria-hidden="true"></span>
+              Planned
+            </span>
+            <strong class="stat-value" id="summaryPlanned">0</strong>
+            <span class="stat-sub">Coming soon</span>
           </button>
         </div>
       </div>
@@ -213,6 +224,11 @@
                 <span class="status-dot dot-in-progress" aria-hidden="true"></span>
                 <span>In Progress</span>
                 <span class="pill-count" id="countInProgress">0</span>
+              </button>
+              <button class="filter-pill pill-planned" type="button" role="tab" aria-selected="false" data-status-filter="planned">
+                <span class="status-dot dot-planned" aria-hidden="true"></span>
+                <span>Planned</span>
+                <span class="pill-count" id="countPlanned">0</span>
               </button>
             </div>
 
@@ -306,6 +322,20 @@
             <h3>Active Bring-Up</h3>
             <p>
               Compatibility engineering is actively underway — covering Win32/NT APIs, Direct3D-to-Vulkan translation, shader compilation, or runtime debugging.
+            </p>
+          </button>
+
+          <button class="legend-card legend-planned" type="button" data-filter-trigger="planned">
+            <div class="legend-head">
+              <span class="status-badge badge-planned">
+                <span class="status-dot dot-planned" aria-hidden="true"></span>
+                Planned
+              </span>
+              <span class="legend-color-tag">Indigo</span>
+            </div>
+            <h3>Coming Soon</h3>
+            <p>
+              Queued on the Pisco bring-up roadmap. Compatibility testing has not started yet, and titles move to In Progress once active bring-up begins.
             </p>
           </button>
         </div>

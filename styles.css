@@ -34,6 +34,12 @@
   --status-in-progress-border: rgba(250, 204, 21, 0.54);
   --status-in-progress-glow: rgba(250, 204, 21, 0.18);
 
+  --status-planned: #818cf8;
+  --status-planned-text: #c7d2fe;
+  --status-planned-bg: rgba(129, 140, 248, 0.16);
+  --status-planned-border: rgba(129, 140, 248, 0.54);
+  --status-planned-glow: rgba(129, 140, 248, 0.2);
+
   --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.32);
   --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.48);
   --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.64);
@@ -539,6 +545,20 @@ code {
   color: var(--text-muted);
 }
 
+.stat-all {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stat-all-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
 .stat-playable {
   border-color: rgba(34, 197, 94, 0.34);
   box-shadow: inset 0 2px 0 0 var(--status-playable);
@@ -581,6 +601,20 @@ code {
   box-shadow: inset 0 2px 0 0 var(--status-in-progress), 0 10px 26px var(--status-in-progress-glow);
 }
 
+.stat-planned {
+  border-color: rgba(129, 140, 248, 0.34);
+  box-shadow: inset 0 2px 0 0 var(--status-planned);
+}
+
+.stat-planned .stat-value {
+  color: var(--status-planned-text);
+}
+
+.stat-planned:hover {
+  border-color: var(--status-planned-border);
+  box-shadow: inset 0 2px 0 0 var(--status-planned), 0 10px 26px var(--status-planned-glow);
+}
+
 /* Status Dots & Badges */
 .status-dot {
   display: inline-block;
@@ -603,6 +637,11 @@ code {
 .dot-in-progress {
   background: var(--status-in-progress);
   box-shadow: 0 0 8px rgba(250, 204, 21, 0.7);
+}
+
+.dot-planned {
+  background: var(--status-planned);
+  box-shadow: 0 0 8px rgba(129, 140, 248, 0.72);
 }
 
 .status-badge {
@@ -645,6 +684,13 @@ code {
   border-color: var(--status-in-progress);
   color: var(--status-in-progress-text);
   box-shadow: 0 4px 16px rgba(250, 204, 21, 0.24);
+}
+
+.badge-planned {
+  background: rgba(24, 27, 56, 0.88);
+  border-color: var(--status-planned);
+  color: var(--status-planned-text);
+  box-shadow: 0 4px 16px rgba(129, 140, 248, 0.24);
 }
 
 /* Sections */
@@ -874,6 +920,18 @@ code {
   color: #fef9c3;
 }
 
+.pill-planned.is-active {
+  background: var(--status-planned-bg);
+  border-color: var(--status-planned);
+  color: var(--status-planned-text);
+  box-shadow: 0 0 18px rgba(129, 140, 248, 0.2);
+}
+
+.pill-planned.is-active .pill-count {
+  background: rgba(129, 140, 248, 0.28);
+  color: #e0e7ff;
+}
+
 .meta-controls {
   display: flex;
   align-items: center;
@@ -951,6 +1009,16 @@ code {
   box-shadow: inset 0 3px 0 0 var(--status-in-progress), 0 16px 38px rgba(250, 204, 21, 0.15);
 }
 
+.game-card[data-status="planned"] {
+  border-color: rgba(129, 140, 248, 0.36);
+  box-shadow: inset 0 3px 0 0 var(--status-planned), var(--shadow-sm);
+}
+
+.game-card[data-status="planned"]:hover {
+  border-color: var(--status-planned);
+  box-shadow: inset 0 3px 0 0 var(--status-planned), 0 16px 38px rgba(129, 140, 248, 0.16);
+}
+
 /* Game Cover Art Banner */
 .game-banner {
   position: relative;
@@ -1004,6 +1072,12 @@ code {
 .game-card[data-status="launches"] .game-banner-fallback {
   background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.16), transparent 60%),
               linear-gradient(135deg, #1b202b 0%, #0b0e14 100%);
+}
+
+.game-card[data-status="planned"] .game-banner-fallback,
+.modal-hero[data-status="planned"] .game-banner-fallback {
+  background: radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.22), transparent 60%),
+              linear-gradient(135deg, #161830 0%, #0b0e17 100%);
 }
 
 .fallback-monogram {
@@ -1165,6 +1239,12 @@ code {
   color: #fde047;
 }
 
+.verify-pill.is-planned {
+  border-color: rgba(129, 140, 248, 0.34);
+  background: rgba(129, 140, 248, 0.1);
+  color: var(--status-planned-text);
+}
+
 .game-footer {
   margin-top: auto;
   padding-top: 0.85rem;
@@ -1256,7 +1336,7 @@ code {
 /* Status Legend Grid */
 .legend-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -1333,6 +1413,16 @@ code {
 .legend-in-progress:hover {
   border-color: var(--status-in-progress);
   box-shadow: inset 0 3px 0 0 var(--status-in-progress), 0 12px 28px var(--status-in-progress-glow);
+}
+
+.legend-planned {
+  border-color: rgba(129, 140, 248, 0.36);
+  box-shadow: inset 0 3px 0 0 var(--status-planned);
+}
+
+.legend-planned:hover {
+  border-color: var(--status-planned);
+  box-shadow: inset 0 3px 0 0 var(--status-planned), 0 12px 28px var(--status-planned-glow);
 }
 
 /* Stack Grid */
@@ -1706,7 +1796,8 @@ code {
     grid-template-columns: 1fr;
   }
 
-  .stack-grid {
+  .stack-grid,
+  .legend-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

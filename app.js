@@ -4,7 +4,7 @@
 
 /**
  * Pisco Compatibility Database entries.
- * Add new games here as objects using status: 'playable' | 'launches' | 'in-progress'.
+ * Add new games here as objects using status: 'playable' | 'launches' | 'in-progress' | 'planned'.
  */
 const GAMES = [
   {
@@ -47,6 +47,142 @@ const GAMES = [
     stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/548430/header.jpg'
+  },
+  {
+    appId: '250900',
+    title: 'The Binding of Isaac',
+    status: 'planned',
+    engine: 'KAGE (Custom C++)',
+    graphicsApi: 'OpenGL',
+    summary:
+      'Coming soon — planned on the Pisco bring-up roadmap (The Binding of Isaac: Rebirth & expansions). Queued for Win32 and OpenGL runtime verification.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'Roadmap Queued', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'OpenGL Runtime'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/250900/header.jpg'
+  },
+  {
+    appId: '2124490',
+    title: 'Silent Hill 2',
+    status: 'planned',
+    engine: 'Unreal Engine 5',
+    graphicsApi: 'Direct3D 12 & 11',
+    summary:
+      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unreal Engine 5 and Direct3D 12/11 bring-up under Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'Roadmap Queued', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D12/11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2124490/header.jpg'
+  },
+  {
+    appId: '1636440',
+    title: 'Silent Hill: Townfall',
+    status: 'planned',
+    engine: 'Unreal Engine 5',
+    graphicsApi: 'Direct3D 12',
+    summary:
+      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unreal Engine 5 and Direct3D 12 bring-up under Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'Roadmap Queued', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D12 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1636440/header.jpg'
+  },
+  {
+    appId: '1326470',
+    title: 'Sons of the Forest',
+    status: 'planned',
+    engine: 'Unity',
+    graphicsApi: 'Direct3D 11',
+    summary:
+      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unity IL2CPP and Direct3D 11 bring-up under Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'Roadmap Queued', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg'
+  },
+  {
+    appId: '3450310',
+    title: 'Europa Universalis V (EU5)',
+    status: 'planned',
+    engine: 'Clausewitz / Jomini',
+    graphicsApi: 'Direct3D 12 & Vulkan',
+    summary:
+      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Clausewitz/Jomini Direct3D 12 and Vulkan bring-up under Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'Roadmap Queued', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D12 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3450310/header.jpg'
+  },
+  {
+    appId: '529340',
+    title: 'Victoria 3',
+    status: 'planned',
+    engine: 'Clausewitz / Jomini',
+    graphicsApi: 'Direct3D 11 & Vulkan',
+    summary:
+      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Clausewitz/Jomini Direct3D 11 and Vulkan bring-up under Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'Roadmap Queued', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/529340/header.jpg'
+  },
+  {
+    appId: '1304930',
+    title: 'The Outlast Trials',
+    status: 'planned',
+    engine: 'Unreal Engine 4',
+    graphicsApi: 'Direct3D 11 & 12',
+    summary:
+      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unreal Engine 4 and Direct3D 11/12 bring-up under Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'Roadmap Queued', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1304930/header.jpg'
+  },
+  {
+    appId: '739630',
+    title: 'Phasmophobia',
+    status: 'planned',
+    engine: 'Unity',
+    graphicsApi: 'Direct3D 11',
+    summary:
+      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unity, Direct3D 11, and SAPI 5 voice recognition bring-up under Vodka, Bitters, and Tonic.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'Roadmap Queued', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)', 'Tonic (SAPI 5 Speech)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg'
   }
 ];
 
@@ -68,6 +204,12 @@ const STATUS_META = {
     order: 3,
     badgeClass: 'badge-in-progress',
     dotClass: 'dot-in-progress'
+  },
+  planned: {
+    label: 'Planned',
+    order: 4,
+    badgeClass: 'badge-planned',
+    dotClass: 'dot-planned'
   }
 };
 
@@ -109,7 +251,8 @@ function updateCounts() {
     all: GAMES.length,
     playable: 0,
     launches: 0,
-    'in-progress': 0
+    'in-progress': 0,
+    planned: 0
   };
 
   for (const game of GAMES) {
@@ -123,10 +266,12 @@ function updateCounts() {
     ['summaryPlayable', counts.playable],
     ['summaryLaunches', counts.launches],
     ['summaryInProgress', counts['in-progress']],
+    ['summaryPlanned', counts.planned],
     ['countAll', counts.all],
     ['countPlayable', counts.playable],
     ['countLaunches', counts.launches],
-    ['countInProgress', counts['in-progress']]
+    ['countInProgress', counts['in-progress']],
+    ['countPlanned', counts.planned]
   ];
 
   for (const [id, count] of mappings) {
@@ -144,6 +289,7 @@ function matchesSearch(game, query) {
     game.graphicsApi,
     game.summary,
     STATUS_META[game.status]?.label || game.status,
+    ...(game.checks || []).map((check) => check.label),
     ...(game.knownIssues || []),
     ...(game.stack || [])
   ]
@@ -187,14 +333,25 @@ function renderStatusBadge(status) {
   `;
 }
 
-function renderGameCard(game) {
-  const checksHtml = (game.checks || [])
+function renderCheckPills(checks) {
+  return (checks || [])
     .map((check) => {
-      const cls = check.state === 'ok' ? 'is-ok' : 'is-wip';
-      const prefix = check.state === 'ok' ? '✓' : '•';
+      let cls = 'is-wip';
+      let prefix = '•';
+      if (check.state === 'ok') {
+        cls = 'is-ok';
+        prefix = '✓';
+      } else if (check.state === 'planned') {
+        cls = 'is-planned';
+        prefix = '○';
+      }
       return `<span class="verify-pill ${cls}">${prefix} ${escapeHtml(check.label)}</span>`;
     })
     .join('');
+}
+
+function renderGameCard(game) {
+  const checksHtml = renderCheckPills(game.checks);
 
   const knownIssueHtml =
     game.knownIssues && game.knownIssues.length > 0
@@ -340,13 +497,7 @@ function openGameModal(appId) {
   const modalBody = document.getElementById('modalBody');
   if (!game || !modal || !modalBody) return;
 
-  const checksHtml = (game.checks || [])
-    .map((check) => {
-      const cls = check.state === 'ok' ? 'is-ok' : 'is-wip';
-      const prefix = check.state === 'ok' ? '✓' : '•';
-      return `<span class="verify-pill ${cls}">${prefix} ${escapeHtml(check.label)}</span>`;
-    })
-    .join('');
+  const checksHtml = renderCheckPills(game.checks);
 
   const stackHtml = (game.stack || [])
     .map((layer) => `<span class="tech-tag">${escapeHtml(layer)}</span>`)

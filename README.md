@@ -10,6 +10,7 @@ Built with pure static HTML5, CSS, and vanilla JavaScript (zero build steps or f
   - **Playable (Green)** — Verified end-to-end gameplay, rendering, audio, and input.
   - **Launches (White)** — Boots to title screen or menus; gameplay verification or fixes still pending.
   - **In Progress (Yellow)** — Active compatibility bring-up and debugging underway.
+  - **Planned (Indigo)** — Queued on the Pisco bring-up roadmap (coming soon).
 - **Instant Filtering & Search**: Live search by game title, Steam AppID, engine, or Direct3D API, status filter pills with live counts, sorting, and detail report modals.
 - **Data-Driven Entries**: Add or update titles directly in the `GAMES` array at the top of `app.js`.
 - **Canonical Repo Links**: Direct links to [Pisco](https://github.com/buntatoes/pisco), [`SUPPORTED_GAMES.md`](https://github.com/buntatoes/pisco/blob/main/SUPPORTED_GAMES.md), and pre-filled GitHub Issue compatibility report templates.
