@@ -35,35 +35,58 @@ const GAMES = [
     engine: 'Unreal Engine 4',
     graphicsApi: 'Direct3D 11 & 12',
     summary:
-      'Active bring-up in progress under Pisco — launches, connects to Steamworks, and renders frames, with pre-menu stability under investigation.',
+      'Active bring-up in progress under Pisco — launches, connects to Steamworks, and renders frames into the menu while gameplay stability, audio, and relative mouse input are being verified.',
     knownIssues: [
-      'Currently crashes before reaching the main menu.'
+      'Continue/gameplay stability, XAudio2 audio, and relative mouse look are under active verification.'
     ],
     checks: [
-      { label: 'Active Bring-Up', state: 'wip' },
-      { label: 'Unreal Engine 4', state: 'wip' },
-      { label: 'D3D11 & D3D12', state: 'wip' }
+      { label: 'Launches & Renders', state: 'ok' },
+      { label: 'Input & Audio WIP', state: 'wip' },
+      { label: 'Unreal Engine 4', state: 'wip' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/548430/header.jpg'
   },
   {
-    appId: '250900',
-    title: 'The Binding of Isaac',
-    status: 'planned',
-    engine: 'KAGE (Custom C++)',
+    appId: '739630',
+    title: 'Phasmophobia',
+    status: 'in-progress',
+    engine: 'Unity 6',
+    graphicsApi: 'Direct3D 11',
+    summary:
+      'Active bring-up in progress under Pisco — launches past startup and renders GPU frames via Bitters IDXGISwapChain2/3 → Vulkan, with resolution, gameplay, and SAPI 5 voice bring-up underway.',
+    knownIssues: [
+      'Initial default resolution, full gameplay flow, and SAPI 5 voice recognition are still under active testing.'
+    ],
+    checks: [
+      { label: 'Launches & Renders', state: 'ok' },
+      { label: 'Resolution & Gameplay WIP', state: 'wip' },
+      { label: 'Unity 6 (D3D11)', state: 'wip' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)', 'Tonic (SAPI 5 Speech)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg'
+  },
+  {
+    appId: '2379780',
+    title: 'Balatro',
+    status: 'in-progress',
+    engine: 'LÖVE (Love2D)',
     graphicsApi: 'OpenGL',
     summary:
-      'Coming soon — planned on the Pisco bring-up roadmap (The Binding of Isaac: Rebirth & expansions). Queued for Win32 and OpenGL runtime verification.',
-    knownIssues: [],
-    checks: [
-      { label: 'Coming Soon', state: 'planned' },
-      { label: 'Roadmap Queued', state: 'planned' }
+      'Active bring-up in progress under Pisco — launches into a 1920×1080 OpenGL window via Vodka WGL→GLX and OpenAL WASAPI audio, with full gameplay, input, and audio verification underway.',
+    knownIssues: [
+      'End-to-end gameplay, input, and audio verification in progress.'
     ],
-    stack: ['Pisco', 'Vodka', 'OpenGL Runtime'],
+    checks: [
+      { label: 'Launches & Opens GL Window', state: 'ok' },
+      { label: 'Gameplay & Audio WIP', state: 'wip' },
+      { label: 'LÖVE2D (OpenGL)', state: 'wip' }
+    ],
+    stack: ['Pisco', 'Vodka (WGL → GLX)'],
     headerImage:
-      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/250900/header.jpg'
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/header.jpg'
   },
   {
     appId: '2124490',
@@ -168,21 +191,38 @@ const GAMES = [
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1304930/header.jpg'
   },
   {
-    appId: '739630',
-    title: 'Phasmophobia',
+    appId: '413150',
+    title: 'Stardew Valley',
     status: 'planned',
-    engine: 'Unity',
-    graphicsApi: 'Direct3D 11',
+    engine: 'MonoGame (.NET)',
+    graphicsApi: 'OpenGL',
     summary:
-      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unity, Direct3D 11, and SAPI 5 voice recognition bring-up under Vodka, Bitters, and Tonic.',
+      'Coming soon — planned on the Pisco bring-up roadmap. Queued for .NET / MonoGame and OpenGL runtime bring-up under Vodka.',
     knownIssues: [],
     checks: [
       { label: 'Coming Soon', state: 'planned' },
       { label: 'Roadmap Queued', state: 'planned' }
     ],
-    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)', 'Tonic (SAPI 5 Speech)'],
+    stack: ['Pisco', 'Vodka', 'OpenGL Runtime'],
     headerImage:
-      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg'
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg'
+  },
+  {
+    appId: '4001890',
+    title: 'How to Fish',
+    status: 'planned',
+    engine: 'Unity',
+    graphicsApi: 'Direct3D 11 & 12',
+    summary:
+      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unity and Direct3D 11/12 bring-up under Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'Roadmap Queued', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4001890/header.jpg'
   }
 ];
 
@@ -215,7 +255,7 @@ const STATUS_META = {
 
 const REPO_URLS = {
   pisco: 'https://github.com/buntatoes/pisco',
-  supportedGames: 'https://github.com/buntatoes/pisco/blob/main/SUPPORTED_GAMES.md',
+  supportedGames: 'https://github.com/buntatoes/pisco/blob/pisco-unstable/docs/SUPPORTED_GAMES.md',
   newIssue: 'https://github.com/buntatoes/pisco/issues/new'
 };
 
