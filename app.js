@@ -14,16 +14,15 @@ const GAMES = [
     engine: 'Unity',
     graphicsApi: 'Direct3D 11',
     summary:
-      'Verified playable end-to-end gameplay, rendering, audio, input, and late-game performance under Pisco.',
-    knownIssues: [
-      'Game still hangs on exit from the in-game menu (closes cleanly from Steam).'
-    ],
+      'Verified playable end-to-end gameplay, rendering, audio, input, late-game performance, and clean exit under Pisco.',
+    knownIssues: [],
     checks: [
       { label: 'Gameplay', state: 'ok' },
       { label: 'Rendering', state: 'ok' },
       { label: 'Audio', state: 'ok' },
       { label: 'Input', state: 'ok' },
-      { label: 'Late-Game Perf', state: 'ok' }
+      { label: 'Late-Game Perf', state: 'ok' },
+      { label: 'Clean Exit', state: 'ok' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
     headerImage:
@@ -35,8 +34,11 @@ const GAMES = [
     status: 'in-progress',
     engine: 'Unreal Engine 4',
     graphicsApi: 'Direct3D 11 & 12',
-    summary: 'Active bring-up in progress under Pisco.',
-    knownIssues: [],
+    summary:
+      'Active bring-up in progress under Pisco — launches, connects to Steamworks, and renders frames, with pre-menu stability under investigation.',
+    knownIssues: [
+      'Currently crashes before reaching the main menu.'
+    ],
     checks: [
       { label: 'Active Bring-Up', state: 'wip' },
       { label: 'Unreal Engine 4', state: 'wip' },
