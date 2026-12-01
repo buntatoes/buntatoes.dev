@@ -4,7 +4,7 @@
 
 /**
  * Pisco Compatibility Database entries.
- * Add new games here as objects using status: 'playable' | 'launches' | 'in-progress' | 'planned'.
+ * Add new games here as objects using status: 'playable' | 'conditions' | 'in-progress' | 'planned' | 'broken'.
  */
 const GAMES = [
   {
@@ -14,7 +14,7 @@ const GAMES = [
     engine: 'Unity',
     graphicsApi: 'Direct3D 11',
     summary:
-      'Verified playable end-to-end gameplay, rendering, audio, input, late-game performance, and clean exit under Pisco.',
+      'Plays smoothly from start to finish — graphics, audio, controls, late-game performance, and clean exit are all tested and working.',
     knownIssues: [],
     checks: [
       { label: 'Gameplay', state: 'ok' },
@@ -35,13 +35,13 @@ const GAMES = [
     engine: 'Unreal Engine 4',
     graphicsApi: 'Direct3D 11 & 12',
     summary:
-      'Active bring-up in progress under Pisco — launches, connects to Steamworks, and renders frames into the menu while gameplay stability, audio, and relative mouse input are being verified.',
+      'Currently in development — the game launches, connects to Steam, and renders the main menu. In-game stability, audio, and first-person mouse look are being tested next.',
     knownIssues: [
-      'Continue/gameplay stability, XAudio2 audio, and relative mouse look are under active verification.'
+      'Loading into missions, in-game audio, and first-person mouse look are still under active testing.'
     ],
     checks: [
-      { label: 'Launches & Renders', state: 'ok' },
-      { label: 'Input & Audio WIP', state: 'wip' },
+      { label: 'Launches to Menu', state: 'ok' },
+      { label: 'Controls & Audio WIP', state: 'wip' },
       { label: 'Unreal Engine 4', state: 'wip' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
@@ -55,36 +55,39 @@ const GAMES = [
     engine: 'Unity 6',
     graphicsApi: 'Direct3D 11',
     summary:
-      'Active bring-up in progress under Pisco — launches past startup and renders GPU frames via Bitters IDXGISwapChain2/3 → Vulkan, with resolution, gameplay, and SAPI 5 voice bring-up underway.',
+      'Currently in development — the game launches past startup and renders on screen through Bitters. Default screen resolution, full gameplay testing, and in-game voice recognition (via Tonic) are underway.',
     knownIssues: [
-      'Initial default resolution, full gameplay flow, and SAPI 5 voice recognition are still under active testing.'
+      'Default startup resolution, full gameplay flow, and in-game voice recognition are still under active testing.'
     ],
     checks: [
       { label: 'Launches & Renders', state: 'ok' },
       { label: 'Resolution & Gameplay WIP', state: 'wip' },
       { label: 'Unity 6 (D3D11)', state: 'wip' }
     ],
-    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)', 'Tonic (SAPI 5 Speech)'],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)', 'Tonic (Voice & Speech)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg'
   },
   {
     appId: '2379780',
     title: 'Balatro',
-    status: 'in-progress',
+    status: 'playable',
     engine: 'LÖVE (Love2D)',
     graphicsApi: 'OpenGL',
     summary:
-      'Active bring-up in progress under Pisco — launches into a 1920×1080 OpenGL window via Vodka WGL→GLX and OpenAL WASAPI audio, with full gameplay, input, and audio verification underway.',
+      'Plays smoothly from start to finish — runs with OpenGL graphics, full audio, multi-monitor 1080p/4K display support, Steam Cloud saves, and clean exit.',
     knownIssues: [
-      'End-to-end gameplay, input, and audio verification in progress.'
+      'On multi-monitor Wayland desktops with mixed display scaling (such as a 1080p screen next to a scaled 4K screen), the Steam Overlay renders at the scaled desktop resolution.'
     ],
     checks: [
-      { label: 'Launches & Opens GL Window', state: 'ok' },
-      { label: 'Gameplay & Audio WIP', state: 'wip' },
-      { label: 'LÖVE2D (OpenGL)', state: 'wip' }
+      { label: 'Gameplay', state: 'ok' },
+      { label: 'Rendering', state: 'ok' },
+      { label: 'Audio', state: 'ok' },
+      { label: 'Input', state: 'ok' },
+      { label: 'Cloud Saves', state: 'ok' },
+      { label: 'Clean Exit', state: 'ok' }
     ],
-    stack: ['Pisco', 'Vodka (WGL → GLX)'],
+    stack: ['Pisco', 'Vodka (OpenGL)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/header.jpg'
   },
@@ -95,11 +98,11 @@ const GAMES = [
     engine: 'Unreal Engine 5',
     graphicsApi: 'Direct3D 12 & 11',
     summary:
-      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unreal Engine 5 and Direct3D 12/11 bring-up under Vodka and Bitters.',
+      'On the roadmap — testing has not started yet. Planned for Unreal Engine 5 and Direct3D 12/11 support through Vodka and Bitters.',
     knownIssues: [],
     checks: [
       { label: 'Coming Soon', state: 'planned' },
-      { label: 'Roadmap Queued', state: 'planned' }
+      { label: 'On Roadmap', state: 'planned' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D12/11 → Vulkan)'],
     headerImage:
@@ -112,11 +115,11 @@ const GAMES = [
     engine: 'Unreal Engine 5',
     graphicsApi: 'Direct3D 12',
     summary:
-      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unreal Engine 5 and Direct3D 12 bring-up under Vodka and Bitters.',
+      'On the roadmap — testing has not started yet. Planned for Unreal Engine 5 and Direct3D 12 support through Vodka and Bitters.',
     knownIssues: [],
     checks: [
       { label: 'Coming Soon', state: 'planned' },
-      { label: 'Roadmap Queued', state: 'planned' }
+      { label: 'On Roadmap', state: 'planned' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D12 → Vulkan)'],
     headerImage:
@@ -129,11 +132,11 @@ const GAMES = [
     engine: 'Unity',
     graphicsApi: 'Direct3D 11',
     summary:
-      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unity IL2CPP and Direct3D 11 bring-up under Vodka and Bitters.',
+      'On the roadmap — testing has not started yet. Planned for Unity and Direct3D 11 support through Vodka and Bitters.',
     knownIssues: [],
     checks: [
       { label: 'Coming Soon', state: 'planned' },
-      { label: 'Roadmap Queued', state: 'planned' }
+      { label: 'On Roadmap', state: 'planned' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
     headerImage:
@@ -146,11 +149,11 @@ const GAMES = [
     engine: 'Clausewitz / Jomini',
     graphicsApi: 'Direct3D 12 & Vulkan',
     summary:
-      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Clausewitz/Jomini Direct3D 12 and Vulkan bring-up under Vodka and Bitters.',
+      'On the roadmap — testing has not started yet. Planned for Clausewitz / Jomini engine support (Direct3D 12 & Vulkan) through Vodka and Bitters.',
     knownIssues: [],
     checks: [
       { label: 'Coming Soon', state: 'planned' },
-      { label: 'Roadmap Queued', state: 'planned' }
+      { label: 'On Roadmap', state: 'planned' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D12 → Vulkan)'],
     headerImage:
@@ -163,11 +166,11 @@ const GAMES = [
     engine: 'Clausewitz / Jomini',
     graphicsApi: 'Direct3D 11 & Vulkan',
     summary:
-      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Clausewitz/Jomini Direct3D 11 and Vulkan bring-up under Vodka and Bitters.',
+      'On the roadmap — testing has not started yet. Planned for Clausewitz / Jomini engine support (Direct3D 11 & Vulkan) through Vodka and Bitters.',
     knownIssues: [],
     checks: [
       { label: 'Coming Soon', state: 'planned' },
-      { label: 'Roadmap Queued', state: 'planned' }
+      { label: 'On Roadmap', state: 'planned' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
     headerImage:
@@ -180,11 +183,11 @@ const GAMES = [
     engine: 'Unreal Engine 4',
     graphicsApi: 'Direct3D 11 & 12',
     summary:
-      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unreal Engine 4 and Direct3D 11/12 bring-up under Vodka and Bitters.',
+      'On the roadmap — testing has not started yet. Planned for Unreal Engine 4 and Direct3D 11/12 support through Vodka and Bitters.',
     knownIssues: [],
     checks: [
       { label: 'Coming Soon', state: 'planned' },
-      { label: 'Roadmap Queued', state: 'planned' }
+      { label: 'On Roadmap', state: 'planned' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
     headerImage:
@@ -197,13 +200,13 @@ const GAMES = [
     engine: 'MonoGame (.NET)',
     graphicsApi: 'OpenGL',
     summary:
-      'Coming soon — planned on the Pisco bring-up roadmap. Queued for .NET / MonoGame and OpenGL runtime bring-up under Vodka.',
+      'On the roadmap — testing has not started yet. Planned for .NET / MonoGame and OpenGL support through Vodka.',
     knownIssues: [],
     checks: [
       { label: 'Coming Soon', state: 'planned' },
-      { label: 'Roadmap Queued', state: 'planned' }
+      { label: 'On Roadmap', state: 'planned' }
     ],
-    stack: ['Pisco', 'Vodka', 'OpenGL Runtime'],
+    stack: ['Pisco', 'Vodka (OpenGL)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg'
   },
@@ -214,11 +217,11 @@ const GAMES = [
     engine: 'Unity',
     graphicsApi: 'Direct3D 11 & 12',
     summary:
-      'Coming soon — planned on the Pisco bring-up roadmap. Queued for Unity and Direct3D 11/12 bring-up under Vodka and Bitters.',
+      'On the roadmap — testing has not started yet. Planned for Unity and Direct3D 11/12 support through Vodka and Bitters.',
     knownIssues: [],
     checks: [
       { label: 'Coming Soon', state: 'planned' },
-      { label: 'Roadmap Queued', state: 'planned' }
+      { label: 'On Roadmap', state: 'planned' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
     headerImage:
@@ -233,11 +236,11 @@ const STATUS_META = {
     badgeClass: 'badge-playable',
     dotClass: 'dot-playable'
   },
-  launches: {
-    label: 'Launches',
+  conditions: {
+    label: 'Works with Conditions',
     order: 2,
-    badgeClass: 'badge-launches',
-    dotClass: 'dot-launches'
+    badgeClass: 'badge-conditions',
+    dotClass: 'dot-conditions'
   },
   'in-progress': {
     label: 'In Progress',
@@ -250,6 +253,12 @@ const STATUS_META = {
     order: 4,
     badgeClass: 'badge-planned',
     dotClass: 'dot-planned'
+  },
+  broken: {
+    label: 'Broken',
+    order: 5,
+    badgeClass: 'badge-broken',
+    dotClass: 'dot-broken'
   }
 };
 
@@ -281,7 +290,7 @@ function steamStoreUrl(appId) {
 function reportIssueUrl(game) {
   const title = encodeURIComponent(`[Compatibility] ${game.title} (${game.appId})`);
   const body = encodeURIComponent(
-    `### Game\n- **Title:** ${game.title}\n- **Steam AppID:** ${game.appId}\n- **Engine / API:** ${game.engine} / ${game.graphicsApi}\n\n### Environment\n- **Pisco Version:** \n- **GPU & Driver:** \n- **Distro / Session:** \n\n### Observed Behavior\n`
+    `### Game\n- **Title:** ${game.title}\n- **Steam AppID:** ${game.appId}\n- **Engine / Graphics API:** ${game.engine} / ${game.graphicsApi}\n\n### System\n- **Pisco Version:** \n- **GPU & Driver:** \n- **Linux Distro / Desktop (Wayland or X11):** \n\n### What Happened\n`
   );
   return `${REPO_URLS.newIssue}?title=${title}&body=${body}`;
 }
@@ -290,9 +299,10 @@ function updateCounts() {
   const counts = {
     all: GAMES.length,
     playable: 0,
-    launches: 0,
+    conditions: 0,
     'in-progress': 0,
-    planned: 0
+    planned: 0,
+    broken: 0
   };
 
   for (const game of GAMES) {
@@ -304,14 +314,16 @@ function updateCounts() {
   const mappings = [
     ['summaryTotal', counts.all],
     ['summaryPlayable', counts.playable],
-    ['summaryLaunches', counts.launches],
+    ['summaryConditions', counts.conditions],
     ['summaryInProgress', counts['in-progress']],
     ['summaryPlanned', counts.planned],
+    ['summaryBroken', counts.broken],
     ['countAll', counts.all],
     ['countPlayable', counts.playable],
-    ['countLaunches', counts.launches],
+    ['countConditions', counts.conditions],
     ['countInProgress', counts['in-progress']],
-    ['countPlanned', counts.planned]
+    ['countPlanned', counts.planned],
+    ['countBroken', counts.broken]
   ];
 
   for (const [id, count] of mappings) {
@@ -381,9 +393,15 @@ function renderCheckPills(checks) {
       if (check.state === 'ok') {
         cls = 'is-ok';
         prefix = '✓';
+      } else if (check.state === 'conditions') {
+        cls = 'is-conditions';
+        prefix = '!';
       } else if (check.state === 'planned') {
         cls = 'is-planned';
         prefix = '○';
+      } else if (check.state === 'broken') {
+        cls = 'is-broken';
+        prefix = '✕';
       }
       return `<span class="verify-pill ${cls}">${prefix} ${escapeHtml(check.label)}</span>`;
     })
@@ -501,7 +519,7 @@ function renderGames() {
     } else {
       emptyTitle.textContent = 'No matching titles found';
       emptyDesc.textContent =
-        'Try searching by another title, Steam AppID, engine, or Direct3D version — or submit a compatibility report for this game.';
+        'Try searching by another title, Steam AppID, engine, or graphics API — or submit a compatibility report for this game.';
     }
     return;
   }
@@ -612,7 +630,7 @@ function openGameModal(appId) {
         checksHtml
           ? `
             <div class="modal-section">
-              <h4>Verification Status</h4>
+              <h4>Tested Features</h4>
               <div class="verify-pills">${checksHtml}</div>
             </div>
           `
@@ -623,7 +641,7 @@ function openGameModal(appId) {
         stackHtml
           ? `
             <div class="modal-section">
-              <h4>Pisco Stack Layers</h4>
+              <h4>Pisco Components</h4>
               <div class="tech-tags">${stackHtml}</div>
             </div>
           `

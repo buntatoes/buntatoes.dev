@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <title>Pisco Compatibility Database — buntatoes.dev</title>
-  <meta name="description" content="Temporary ProtonDB-style game compatibility tracker for Pisco — the from-scratch Zig &amp; Assembly Linux gaming compatibility stack (Vodka, Bitters, and Tonic)." />
+  <meta name="description" content="Game compatibility tracker for Pisco — an independent tool built from scratch in Zig and Assembly for running Windows games on Linux." />
   <meta name="theme-color" content="#080a0f" />
   <link rel="canonical" href="https://buntatoes.dev/" />
   <link rel="icon" href="favicon.ico" sizes="any" />
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://buntatoes.dev/" />
   <meta property="og:title" content="Pisco Compatibility Database — buntatoes.dev" />
-  <meta property="og:description" content="Track Windows game compatibility running on Linux under Pisco (Vodka + Bitters + Tonic)." />
+  <meta property="og:description" content="See which Windows games run on Linux with Pisco — built from scratch in Zig and Assembly." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,8 +38,8 @@
     <div class="container alpha-bar-inner">
       <span class="alpha-pill">Alpha Preview</span>
       <p>
-        Temporary Pisco compatibility database while Pisco is in active alpha development.
-        Canonical game list lives in
+        Temporary compatibility tracker while Pisco is in early alpha.
+        The full game list lives in
         <a href="https://github.com/buntatoes/pisco/blob/pisco-unstable/docs/SUPPORTED_GAMES.md" target="_blank" rel="noopener noreferrer">SUPPORTED_GAMES.md ↗</a>
       </p>
     </div>
@@ -113,7 +113,7 @@
           </h1>
 
           <p class="hero-lead">
-            Live compatibility index for Windows titles running on Linux through <strong>Pisco</strong> — a from-scratch Zig &amp; Assembly compatibility stack powered by <strong>Vodka</strong>, <strong>Bitters</strong>, and <strong>Tonic</strong>.
+            See how Windows games run on Linux with <strong>Pisco</strong> — an independent compatibility tool built from scratch in Zig and Assembly, powered by <strong>Vodka</strong>, <strong>Bitters</strong>, and <strong>Tonic</strong>.
           </p>
 
           <div class="hero-actions">
@@ -139,11 +139,9 @@
         <!-- Summary Stat Cards -->
         <div class="summary-grid" role="region" aria-label="Compatibility summary counts">
           <button class="stat-card stat-all" type="button" data-filter-trigger="all">
-            <div class="stat-all-meta">
-              <span class="stat-label">Tracked Titles</span>
-              <span class="stat-sub">All entries &amp; roadmap</span>
-            </div>
+            <span class="stat-label">Tracked Titles</span>
             <strong class="stat-value" id="summaryTotal">0</strong>
+            <span class="stat-sub">All games &amp; roadmap</span>
           </button>
 
           <button class="stat-card stat-playable" type="button" data-filter-trigger="playable">
@@ -152,16 +150,16 @@
               Playable
             </span>
             <strong class="stat-value" id="summaryPlayable">0</strong>
-            <span class="stat-sub">Verified end-to-end</span>
+            <span class="stat-sub">Tested &amp; ready to play</span>
           </button>
 
-          <button class="stat-card stat-launches" type="button" data-filter-trigger="launches">
+          <button class="stat-card stat-conditions" type="button" data-filter-trigger="conditions">
             <span class="stat-label">
-              <span class="status-dot dot-launches" aria-hidden="true"></span>
-              Launches
+              <span class="status-dot dot-conditions" aria-hidden="true"></span>
+              Conditions
             </span>
-            <strong class="stat-value" id="summaryLaunches">0</strong>
-            <span class="stat-sub">Boots to menus</span>
+            <strong class="stat-value" id="summaryConditions">0</strong>
+            <span class="stat-sub">Playable with caveats</span>
           </button>
 
           <button class="stat-card stat-in-progress" type="button" data-filter-trigger="in-progress">
@@ -170,7 +168,7 @@
               In Progress
             </span>
             <strong class="stat-value" id="summaryInProgress">0</strong>
-            <span class="stat-sub">Active bring-up</span>
+            <span class="stat-sub">Actively being worked on</span>
           </button>
 
           <button class="stat-card stat-planned" type="button" data-filter-trigger="planned">
@@ -180,6 +178,15 @@
             </span>
             <strong class="stat-value" id="summaryPlanned">0</strong>
             <span class="stat-sub">Coming soon</span>
+          </button>
+
+          <button class="stat-card stat-broken" type="button" data-filter-trigger="broken">
+            <span class="stat-label">
+              <span class="status-dot dot-broken" aria-hidden="true"></span>
+              Broken
+            </span>
+            <strong class="stat-value" id="summaryBroken">0</strong>
+            <span class="stat-sub">Blocked or unsupported</span>
           </button>
         </div>
       </div>
@@ -198,7 +205,7 @@
               id="gameSearch"
               class="search-input"
               type="search"
-              placeholder="Search by game title, Steam AppID (e.g. 2784470), engine, or Direct3D API..."
+              placeholder="Search by game title, Steam AppID (e.g. 2784470), engine, or graphics API..."
               autocomplete="off"
               spellcheck="false"
               aria-label="Search games by title, Steam AppID, engine, or graphics API"
@@ -218,10 +225,10 @@
                 <span>Playable</span>
                 <span class="pill-count" id="countPlayable">0</span>
               </button>
-              <button class="filter-pill pill-launches" type="button" role="tab" aria-selected="false" data-status-filter="launches">
-                <span class="status-dot dot-launches" aria-hidden="true"></span>
-                <span>Launches</span>
-                <span class="pill-count" id="countLaunches">0</span>
+              <button class="filter-pill pill-conditions" type="button" role="tab" aria-selected="false" data-status-filter="conditions">
+                <span class="status-dot dot-conditions" aria-hidden="true"></span>
+                <span>Works with Conditions</span>
+                <span class="pill-count" id="countConditions">0</span>
               </button>
               <button class="filter-pill pill-in-progress" type="button" role="tab" aria-selected="false" data-status-filter="in-progress">
                 <span class="status-dot dot-in-progress" aria-hidden="true"></span>
@@ -232,6 +239,11 @@
                 <span class="status-dot dot-planned" aria-hidden="true"></span>
                 <span>Planned</span>
                 <span class="pill-count" id="countPlanned">0</span>
+              </button>
+              <button class="filter-pill pill-broken" type="button" role="tab" aria-selected="false" data-status-filter="broken">
+                <span class="status-dot dot-broken" aria-hidden="true"></span>
+                <span>Broken</span>
+                <span class="pill-count" id="countBroken">0</span>
               </button>
             </div>
 
@@ -281,7 +293,7 @@
             <h2>Status Legend</h2>
           </div>
           <p class="section-desc">
-            Every title is rated strictly by verified runtime behavior on Pisco. Click any tier to filter the list above.
+            Every game is rated based on real hands-on testing with Pisco. Click any tier to filter the list above.
           </p>
         </div>
 
@@ -294,23 +306,23 @@
               </span>
               <span class="legend-color-tag">Green</span>
             </div>
-            <h3>Verified End-to-End</h3>
+            <h3>Ready to Play</h3>
             <p>
-              Gameplay, rendering, audio, and input are verified working under Pisco. Minor non-blocking issues (such as menu exit quirks) are documented on the title card.
+              Tested from launch through real gameplay with working visuals, audio, and controls. Any minor quirks are noted right on the game card.
             </p>
           </button>
 
-          <button class="legend-card legend-launches" type="button" data-filter-trigger="launches">
+          <button class="legend-card legend-conditions" type="button" data-filter-trigger="conditions">
             <div class="legend-head">
-              <span class="status-badge badge-launches">
-                <span class="status-dot dot-launches" aria-hidden="true"></span>
-                Launches
+              <span class="status-badge badge-conditions">
+                <span class="status-dot dot-conditions" aria-hidden="true"></span>
+                Works with Conditions
               </span>
-              <span class="legend-color-tag">White</span>
+              <span class="legend-color-tag">Orange</span>
             </div>
-            <h3>Boots to Menus</h3>
+            <h3>Playable with Caveats</h3>
             <p>
-              The executable starts and renders intro screens or menus under Pisco, while full gameplay stability, performance, or input verification is still pending.
+              Plays well once set up, but comes with a catch — such as offline or single-player only due to anti-cheat, extra launch options, or a missing feature noted on the game card.
             </p>
           </button>
 
@@ -322,9 +334,9 @@
               </span>
               <span class="legend-color-tag">Yellow</span>
             </div>
-            <h3>Active Bring-Up</h3>
+            <h3>In Active Development</h3>
             <p>
-              Compatibility engineering is actively underway — covering Win32/NT APIs, Direct3D-to-Vulkan translation, shader compilation, or runtime debugging.
+              We're actively working on getting this game playable — fixing crashes, translating graphics and audio, and testing controls and stability.
             </p>
           </button>
 
@@ -338,7 +350,21 @@
             </div>
             <h3>Coming Soon</h3>
             <p>
-              Queued on the Pisco bring-up roadmap. Compatibility testing has not started yet, and titles move to In Progress once active bring-up begins.
+              On our upcoming roadmap. Testing hasn't started yet — games move to In Progress as soon as hands-on work begins.
+            </p>
+          </button>
+
+          <button class="legend-card legend-broken" type="button" data-filter-trigger="broken">
+            <div class="legend-head">
+              <span class="status-badge badge-broken">
+                <span class="status-dot dot-broken" aria-hidden="true"></span>
+                Broken
+              </span>
+              <span class="legend-color-tag">Red</span>
+            </div>
+            <h3>Blocked or Unsupported</h3>
+            <p>
+              Currently blocked (usually by incompatible anti-cheat) or not planned for support in Pisco.
             </p>
           </button>
         </div>
@@ -354,7 +380,7 @@
             <h2>Powered by the Pisco Stack</h2>
           </div>
           <p class="section-desc">
-            Zero legacy runtime bloat — every core layer is built from scratch in Zig and Assembly under Apache-2.0, using a 3-tier Core + Engine + isolated Per-Game direct-hook architecture so bring-up fixes never regress verified Playable titles.
+            Built from scratch in Zig and Assembly under Apache-2.0 with no legacy compatibility code. Game-specific fixes stay isolated from core systems, so getting a new game working won't accidentally break games that are already Playable.
           </p>
         </div>
 
@@ -368,7 +394,7 @@
               </div>
               <span class="ext-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>Top-level Steam Play compatibility tool, prefix orchestration, 3-tier engine &amp; per-game launch hooks, and native Zig toolchain.</p>
+            <p>Plugs directly into Steam Play so you can choose Pisco as a compatibility tool, manage game environments, and apply isolated per-game settings.</p>
           </a>
 
           <a class="stack-card" href="https://github.com/buntatoes/vodka" target="_blank" rel="noopener noreferrer">
@@ -380,7 +406,7 @@
               </div>
               <span class="ext-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>Standalone NT/Win32 kernel, PE loader, syscall translation, audio, input, and isolated per-game/engine runtime hooks in Zig &amp; Assembly.</p>
+            <p>Runs Windows game executables directly on Linux by handling Windows system calls, windows, audio, and controller or mouse input in Zig &amp; Assembly.</p>
           </a>
 
           <a class="stack-card" href="https://github.com/buntatoes/bitters" target="_blank" rel="noopener noreferrer">
@@ -388,11 +414,11 @@
               <img src="assets/bitters-logo.png" alt="Bitters logo" width="38" height="38" loading="lazy" />
               <div>
                 <h3>Bitters</h3>
-                <span>DXGI &amp; Direct3D → Vulkan</span>
+                <span>DirectX → Vulkan Graphics</span>
               </div>
               <span class="ext-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>From-scratch DXGI, Direct3D 8–12, and DXBC/DXIL shader translation layer targeting Vulkan 1.4 with isolated engine &amp; per-game graphics hooks.</p>
+            <p>Translates Direct3D 8–12 graphics and shaders into modern Vulkan 1.4 from scratch, with isolated per-game tuning so fixes never bleed across titles.</p>
           </a>
 
           <a class="stack-card" href="https://github.com/buntatoes/tonic" target="_blank" rel="noopener noreferrer">
@@ -400,25 +426,25 @@
               <img src="assets/tonic-logo.png" alt="Tonic logo" width="38" height="38" loading="lazy" />
               <div>
                 <h3>Tonic</h3>
-                <span>Pure-Zig SAPI 5 Speech Engine</span>
+                <span>Voice &amp; Speech Engine (SAPI 5)</span>
               </div>
               <span class="ext-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>Clean-room <code>sapi.dll</code> implementation with Klatt formant text-to-speech and finite-grammar voice commands.</p>
+            <p>Pure-Zig implementation of Windows speech (<code>sapi.dll</code>), providing built-in text-to-speech and voice recognition for games that use voice commands.</p>
           </a>
         </div>
 
         <div class="notices-row">
           <div class="notice-box">
-            <h3>Primary Verification Environment</h3>
+            <h3>Test System &amp; GPU Support</h3>
             <p>
-              Compatibility entries are primarily live-verified on Linux x86_64 (X11/XWayland and Wayland) with an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT (Mesa RADV)</strong>. Experimental GPU profiles are included for NVIDIA RTX 2000+ and Intel Arc/Xe — community hardware reports on GitHub Issues are welcome.
+              Games are primarily tested on 64-bit Linux (Wayland and X11) with an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT (Mesa RADV)</strong>. Experimental support is also included for NVIDIA RTX 2000+ and Intel Arc/Xe GPUs — hardware reports on GitHub Issues are always welcome.
             </p>
           </div>
           <div class="notice-box notice-warn">
             <h3>Alpha Software &amp; Anti-Cheat Notice</h3>
             <p>
-              Pisco is in active early-alpha development. Although built strictly as a non-invasive compatibility layer with zero memory tampering or evasion, running anti-cheat protected multiplayer games through unofficial compatibility tools is strictly at your own risk.
+              Pisco is in early alpha. While it is built strictly as a standard compatibility layer without memory tampering or anti-cheat bypasses, playing anti-cheat multiplayer games through unofficial compatibility tools is always at your own risk.
             </p>
           </div>
         </div>
@@ -458,8 +484,8 @@
           <div class="footer-col">
             <h4>More</h4>
             <a href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">github.com/buntatoes</a>
-            <a href="https://github.com/buntatoes/potato" target="_blank" rel="noopener noreferrer">Potato (OpenXR)</a>
-            <a href="https://github.com/buntatoes/tumbler" target="_blank" rel="noopener noreferrer">Tumbler (AV1)</a>
+            <a href="https://github.com/buntatoes/potato" target="_blank" rel="noopener noreferrer">Potato (VR / OpenXR)</a>
+            <a href="https://github.com/buntatoes/tumbler" target="_blank" rel="noopener noreferrer">Tumbler (AV1 Video)</a>
             <a href="https://github.com/buntatoes/coupe" target="_blank" rel="noopener noreferrer">Coupe (Math)</a>
           </div>
         </nav>
