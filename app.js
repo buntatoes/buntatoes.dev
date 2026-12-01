@@ -226,6 +226,57 @@ const GAMES = [
     stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4001890/header.jpg'
+  },
+  {
+    appId: '814380',
+    title: 'Sekiro: Shadows Die Twice',
+    status: 'planned',
+    engine: 'FromSoftware Engine',
+    graphicsApi: 'Direct3D 11',
+    summary:
+      'On the roadmap — testing has not started yet. Planned for FromSoftware Engine and Direct3D 11 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg'
+  },
+  {
+    appId: '374320',
+    title: 'Dark Souls III',
+    status: 'planned',
+    engine: 'FromSoftware Engine',
+    graphicsApi: 'Direct3D 11',
+    summary:
+      'On the roadmap — testing has not started yet. Planned for FromSoftware Engine and Direct3D 11 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg'
+  },
+  {
+    appId: '1245620',
+    title: 'Elden Ring',
+    status: 'planned',
+    engine: 'FromSoftware Engine',
+    graphicsApi: 'Direct3D 12',
+    summary:
+      'On the roadmap — testing has not started yet. Planned for FromSoftware Engine and Direct3D 12 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D12 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg'
   }
 ];
 

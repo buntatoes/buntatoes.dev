@@ -61,6 +61,7 @@
         <a href="#compatibility">Games</a>
         <a href="#legend">Status Legend</a>
         <a href="#stack">Pisco Stack</a>
+        <a href="#hardware">Hardware</a>
         <a href="https://github.com/buntatoes/pisco/blob/pisco-unstable/docs/SUPPORTED_GAMES.md" target="_blank" rel="noopener noreferrer">SUPPORTED_GAMES.md ↗</a>
       </nav>
 
@@ -92,6 +93,7 @@
         <a href="#compatibility">Games</a>
         <a href="#legend">Status Legend</a>
         <a href="#stack">Pisco Stack</a>
+        <a href="#hardware">Hardware</a>
         <a href="https://github.com/buntatoes/pisco/blob/pisco-unstable/docs/SUPPORTED_GAMES.md" target="_blank" rel="noopener noreferrer">SUPPORTED_GAMES.md ↗</a>
         <a href="https://github.com/buntatoes/pisco" target="_blank" rel="noopener noreferrer">Pisco Repository ↗</a>
       </div>
@@ -434,11 +436,65 @@
           </a>
         </div>
 
+        <div id="hardware" class="hardware-block">
+          <div class="section-head hardware-head">
+            <div>
+              <span class="section-kicker">64-Bit Linux</span>
+              <h2>Hardware &amp; Distro Support</h2>
+            </div>
+            <p class="section-desc">
+              Built to run smoothly across modern AMD, NVIDIA, and Intel PCs, high-refresh monitors, gamepads, and major Linux distributions.
+            </p>
+          </div>
+
+          <div class="hardware-grid">
+            <div class="hardware-card">
+              <div class="hardware-card-head">
+                <h3>GPUs</h3>
+                <span class="hardware-tier tier-verified">AMD Verified · NV/Intel Exp.</span>
+              </div>
+              <p>
+                <strong>AMD Radeon</strong> (verified), <strong>NVIDIA GTX 1000 series &amp; RTX</strong> (experimental), and <strong>Intel Arc &amp; modern Intel integrated graphics</strong> (experimental), with full Resizable BAR (ReBAR) support.
+              </p>
+            </div>
+
+            <div class="hardware-card">
+              <div class="hardware-card-head">
+                <h3>CPUs</h3>
+                <span class="hardware-tier tier-verified">Intel &amp; AMD</span>
+              </div>
+              <p>
+                <strong>Intel 7th Gen (7000 series) &amp; newer</strong> (including hybrid P/E-core chips) and <strong>AMD Ryzen</strong> (including X3D).
+              </p>
+            </div>
+
+            <div class="hardware-card">
+              <div class="hardware-card-head">
+                <h3>Displays &amp; Input</h3>
+                <span class="hardware-tier tier-verified">240Hz+ · HDR · Rumble</span>
+              </div>
+              <p>
+                High-refresh monitors (<strong>240Hz+</strong>, up to a 500 FPS safety cap or uncapped), <strong>HDR &amp; VRR</strong>, plus <strong>Xbox, DualSense/DS4, Switch Pro, and handheld controllers</strong> with rumble.
+              </p>
+            </div>
+
+            <div class="hardware-card">
+              <div class="hardware-card-head">
+                <h3>Linux Distros</h3>
+                <span class="hardware-tier tier-verified">Distro-Agnostic</span>
+              </div>
+              <p>
+                Works across major Linux distros including <strong>Manjaro/Arch</strong>, <strong>Pop!_OS/Ubuntu</strong>, <strong>Fedora</strong>, <strong>Debian</strong>, <strong>openSUSE</strong>, and standalone <strong>Solus Linux</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div class="notices-row">
           <div class="notice-box">
-            <h3>Test System &amp; GPU Support</h3>
+            <h3>Test System &amp; Hardware Reports</h3>
             <p>
-              Games are primarily tested on 64-bit Linux (Wayland and X11) with an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT (Mesa RADV)</strong>. Experimental support is also included for NVIDIA RTX 2000+ and Intel Arc/Xe GPUs — hardware reports on GitHub Issues are always welcome.
+              Games are primarily tested on 64-bit Linux (Wayland and X11) with an <strong>AMD Ryzen CPU</strong> and <strong>AMD Radeon RX 7900 XT</strong>. Experimental support is included for NVIDIA GTX 1000+/RTX and Intel Arc &amp; integrated GPUs — hardware and distro reports on GitHub Issues are always welcome.
             </p>
           </div>
           <div class="notice-box notice-warn">
