@@ -15,9 +15,22 @@
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="buntatoes.dev" />
   <meta property="og:url" content="https://buntatoes.dev/" />
   <meta property="og:title" content="Pisco Compatibility Database — buntatoes.dev" />
   <meta property="og:description" content="See which Windows games run on Linux with Pisco — built from scratch in Zig and Assembly." />
+  <meta property="og:image" content="https://buntatoes.dev/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pisco Compatibility Database on buntatoes.dev showing Windows game compatibility counts for Linux" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pisco Compatibility Database — buntatoes.dev" />
+  <meta name="twitter:description" content="See which Windows games run on Linux with Pisco — built from scratch in Zig and Assembly." />
+  <meta name="twitter:image" content="https://buntatoes.dev/og-image.png" />
+  <meta name="twitter:image:alt" content="Pisco Compatibility Database on buntatoes.dev showing Windows game compatibility counts for Linux" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -207,10 +220,10 @@
               id="gameSearch"
               class="search-input"
               type="search"
-              placeholder="Search by game title, Steam AppID (e.g. 2784470), engine, or graphics API..."
+              placeholder="Search by game title, Steam AppID (e.g. 2784470), engine, platform, or Native..."
               autocomplete="off"
               spellcheck="false"
-              aria-label="Search games by title, Steam AppID, engine, or graphics API"
+              aria-label="Search games by title, Steam AppID, engine, graphics API, or platform"
             />
             <button id="clearSearchBtn" class="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
             <kbd class="search-kbd" aria-hidden="true">/</kbd>
@@ -548,8 +561,18 @@
       </div>
 
       <div class="footer-legal">
-        <p>
-          <strong>Trademark &amp; Non-Affiliation Notice:</strong> Pisco, Vodka, Bitters, Tonic, and <code>buntatoes.dev</code> are independent open-source works and are not affiliated with, endorsed by, or sponsored by Valve Corporation, ProtonDB, Microsoft Corporation, The Khronos Group Inc., Unity Technologies, Epic Games, or any game publisher or developer. Steam, Steam Play, and Proton are trademarks of Valve Corporation. Windows, DirectX, Direct3D, DXGI, and SAPI are trademarks of Microsoft Corporation. Vulkan is a registered trademark of The Khronos Group Inc. All game titles, AppIDs, and cover art belong to their respective owners.
+        <div class="footer-ownership-notice" role="note">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          <p>
+            <strong>Ownership Notice:</strong> All games, images, and logos displayed on this site are the property of their respective owners.
+          </p>
+        </div>
+        <p class="footer-trademarks">
+          <strong>Trademark &amp; Non-Affiliation Notice:</strong> Pisco, Vodka, Bitters, Tonic, and <code>buntatoes.dev</code> are independent open-source works and are not affiliated with, endorsed by, or sponsored by Valve Corporation, ProtonDB, Microsoft Corporation, Apple Inc., The Khronos Group Inc., Unity Technologies, Epic Games, or any game publisher or developer. Steam, Steam Play, and Proton are trademarks of Valve Corporation. Windows, DirectX, Direct3D, DXGI, and SAPI are trademarks of Microsoft Corporation. macOS and the Apple logo are trademarks of Apple Inc. Linux is the registered trademark of Linus Torvalds. Vulkan is a registered trademark of The Khronos Group Inc.
         </p>
       </div>
     </div>

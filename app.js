@@ -13,6 +13,8 @@ const GAMES = [
     status: 'playable',
     engine: 'Unity',
     graphicsApi: 'Direct3D 11',
+    platforms: ['windows', 'macos'],
+    nativeLinux: false,
     summary:
       'Plays smoothly from start to finish — graphics, audio, controls, late-game performance, and clean exit are all tested and working.',
     knownIssues: [],
@@ -34,6 +36,8 @@ const GAMES = [
     status: 'in-progress',
     engine: 'Unreal Engine 4',
     graphicsApi: 'Direct3D 11 & 12',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'Currently in development — the game launches, connects to Steam, and renders the main menu. In-game stability, audio, and first-person mouse look are being tested next.',
     knownIssues: [
@@ -54,6 +58,8 @@ const GAMES = [
     status: 'in-progress',
     engine: 'Unity 6',
     graphicsApi: 'Direct3D 11',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'Currently in development — the game launches past startup and renders on screen through Bitters. Default screen resolution, full gameplay testing, and in-game voice recognition (via Tonic) are underway.',
     knownIssues: [
@@ -74,6 +80,8 @@ const GAMES = [
     status: 'playable',
     engine: 'LÖVE (Love2D)',
     graphicsApi: 'OpenGL',
+    platforms: ['windows', 'macos'],
+    nativeLinux: false,
     summary:
       'Plays smoothly from start to finish — runs with OpenGL graphics, full audio, multi-monitor 1080p/4K display support, Steam Cloud saves, and clean exit.',
     knownIssues: [
@@ -97,6 +105,8 @@ const GAMES = [
     status: 'planned',
     engine: 'Unreal Engine 5',
     graphicsApi: 'Direct3D 12 & 11',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'On the roadmap — testing has not started yet. Planned for Unreal Engine 5 and Direct3D 12/11 support through Vodka and Bitters.',
     knownIssues: [],
@@ -114,6 +124,8 @@ const GAMES = [
     status: 'planned',
     engine: 'Unreal Engine 5',
     graphicsApi: 'Direct3D 12',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'On the roadmap — testing has not started yet. Planned for Unreal Engine 5 and Direct3D 12 support through Vodka and Bitters.',
     knownIssues: [],
@@ -131,6 +143,8 @@ const GAMES = [
     status: 'planned',
     engine: 'Unity',
     graphicsApi: 'Direct3D 11',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'On the roadmap — testing has not started yet. Planned for Unity and Direct3D 11 support through Vodka and Bitters.',
     knownIssues: [],
@@ -148,6 +162,8 @@ const GAMES = [
     status: 'planned',
     engine: 'Clausewitz / Jomini',
     graphicsApi: 'Direct3D 12 & Vulkan',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'On the roadmap — testing has not started yet. Planned for Clausewitz / Jomini engine support (Direct3D 12 & Vulkan) through Vodka and Bitters.',
     knownIssues: [],
@@ -165,6 +181,8 @@ const GAMES = [
     status: 'planned',
     engine: 'Clausewitz / Jomini',
     graphicsApi: 'Direct3D 11 & Vulkan',
+    platforms: ['windows', 'macos', 'linux'],
+    nativeLinux: true,
     summary:
       'On the roadmap — testing has not started yet. Planned for Clausewitz / Jomini engine support (Direct3D 11 & Vulkan) through Vodka and Bitters.',
     knownIssues: [],
@@ -182,6 +200,8 @@ const GAMES = [
     status: 'planned',
     engine: 'Unreal Engine 4',
     graphicsApi: 'Direct3D 11 & 12',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'On the roadmap — testing has not started yet. Planned for Unreal Engine 4 and Direct3D 11/12 support through Vodka and Bitters.',
     knownIssues: [],
@@ -199,6 +219,8 @@ const GAMES = [
     status: 'planned',
     engine: 'MonoGame (.NET)',
     graphicsApi: 'OpenGL',
+    platforms: ['windows', 'macos', 'linux'],
+    nativeLinux: true,
     summary:
       'On the roadmap — testing has not started yet. Planned for .NET / MonoGame and OpenGL support through Vodka.',
     knownIssues: [],
@@ -216,6 +238,8 @@ const GAMES = [
     status: 'planned',
     engine: 'Unity',
     graphicsApi: 'Direct3D 11 & 12',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'On the roadmap — testing has not started yet. Planned for Unity and Direct3D 11/12 support through Vodka and Bitters.',
     knownIssues: [],
@@ -233,6 +257,8 @@ const GAMES = [
     status: 'planned',
     engine: 'FromSoftware Engine',
     graphicsApi: 'Direct3D 11',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'On the roadmap — testing has not started yet. Planned for FromSoftware Engine and Direct3D 11 support through Vodka and Bitters.',
     knownIssues: [],
@@ -250,6 +276,8 @@ const GAMES = [
     status: 'planned',
     engine: 'FromSoftware Engine',
     graphicsApi: 'Direct3D 11',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'On the roadmap — testing has not started yet. Planned for FromSoftware Engine and Direct3D 11 support through Vodka and Bitters.',
     knownIssues: [],
@@ -267,6 +295,8 @@ const GAMES = [
     status: 'planned',
     engine: 'FromSoftware Engine',
     graphicsApi: 'Direct3D 12',
+    platforms: ['windows'],
+    nativeLinux: false,
     summary:
       'On the roadmap — testing has not started yet. Planned for FromSoftware Engine and Direct3D 12 support through Vodka and Bitters.',
     knownIssues: [],
@@ -277,6 +307,27 @@ const GAMES = [
     stack: ['Pisco', 'Vodka', 'Bitters (D3D12 → Vulkan)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg'
+  },
+  {
+    appId: '1203220',
+    title: 'NARAKA: BLADEPOINT',
+    status: 'broken',
+    engine: 'Unity',
+    graphicsApi: 'Direct3D 11 & 12',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'Blocked and not planned for support — requires strict kernel-level anti-cheat that is incompatible with Pisco.',
+    knownIssues: [
+      'Blocked by strict kernel-level anti-cheat; support is not planned.'
+    ],
+    checks: [
+      { label: 'Strict Anti-Cheat', state: 'broken' },
+      { label: 'Not Planned', state: 'broken' }
+    ],
+    stack: ['Blocked (Strict Anti-Cheat)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1203220/header.jpg'
   }
 ];
 
@@ -317,6 +368,25 @@ const REPO_URLS = {
   pisco: 'https://github.com/buntatoes/pisco',
   supportedGames: 'https://github.com/buntatoes/pisco/blob/pisco-unstable/docs/SUPPORTED_GAMES.md',
   newIssue: 'https://github.com/buntatoes/pisco/issues/new'
+};
+
+const PLATFORM_META = {
+  windows: {
+    label: 'Windows',
+    svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 3h8.3v8.3H3V3zm9.7 0H21v8.3h-8.3V3zM3 12.7h8.3V21H3v-8.3zm9.7 0H21V21h-8.3v-8.3z"/></svg>`
+  },
+  macos: {
+    label: 'macOS',
+    svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.09-.52 2.72-1.3Z"/></svg>`
+  },
+  linux: {
+    label: 'Linux (Native)',
+    svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 1.8c-2.5 0-4.1 1.8-4.1 4.4 0 .9.1 1.6-.2 2.3-1.4 1.5-3.2 4.1-3.5 6.4-.2 1.1.5 1.8 1.4 1.5.5-.2 1-.6 1.4-1.1.1 1 .5 1.9 1.1 2.6-.9.5-1.6 1.2-1.5 2 .1 1 1.3 1.7 2.8 1.7 1.1 0 2-.4 2.6-1 .6.6 1.5 1 2.6 1 1.5 0 2.7-.7 2.8-1.7.1-.8-.6-1.5-1.5-2 .6-.7 1-1.6 1.1-2.6.4.5.9.9 1.4 1.1.9.3 1.6-.4 1.4-1.5-.3-2.3-2.1-4.9-3.5-6.4-.3-.7-.2-1.4-.2-2.3 0-2.6-1.6-4.4-4.1-4.4Zm-1.4 3.1a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4Zm2.8 0a.7.7 0 1 1 0 1.4.7.7 0 0 1 0-1.4ZM12 6.8c1 0 1.8.4 1.8.9s-.8.9-1.8.9-1.8-.4-1.8-.9.8-.9 1.8-.9Zm0 3.2c2 0 3.3 1.9 3.3 4.3 0 2.1-1.3 3.6-3.3 3.6s-3.3-1.5-3.3-3.6c0-2.4 1.3-4.3 3.3-4.3Z"/></svg>`
+  },
+  pisco: {
+    label: 'Pisco',
+    svg: `<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path fill-opacity="0.58" d="M12 2 17.89 10.35A7.2 7.2 0 0 1 18.75 12L4.8 14.55A7.2 7.2 0 0 1 6.11 10.35Z"/><path d="M19.19 14.1A7.2 7.2 0 0 1 5.13 16.65Z"/></svg>`
+  }
 };
 
 const state = {
@@ -383,8 +453,92 @@ function updateCounts() {
   }
 }
 
+function getGamePlatformEntries(game) {
+  const entries = [];
+  const raw = Array.isArray(game.platforms) ? game.platforms : ['windows'];
+  const order = ['windows', 'macos', 'linux'];
+
+  for (const key of order) {
+    if (raw.includes(key)) {
+      const meta = PLATFORM_META[key];
+      entries.push({
+        id: key,
+        label: meta.label,
+        title:
+          key === 'linux'
+            ? 'Native Linux support on Steam'
+            : `Available on ${meta.label}`,
+        state: 'supported'
+      });
+    }
+  }
+
+  if (game.status === 'playable') {
+    entries.push({
+      id: 'pisco',
+      label: 'Pisco',
+      title: 'Playable on Linux via Pisco',
+      state: 'supported'
+    });
+  } else if (game.status === 'conditions') {
+    entries.push({
+      id: 'pisco',
+      label: 'Pisco',
+      title: 'Playable on Linux via Pisco (with conditions)',
+      state: 'supported'
+    });
+  } else if (game.status === 'in-progress') {
+    entries.push({
+      id: 'pisco',
+      label: 'Pisco (In Progress)',
+      title: 'Pisco compatibility in progress',
+      state: 'wip'
+    });
+  }
+
+  return entries;
+}
+
+function isNativeLinux(game) {
+  return Boolean(game.nativeLinux || (Array.isArray(game.platforms) && game.platforms.includes('linux')));
+}
+
+function renderNativeBadge(game) {
+  if (!isNativeLinux(game)) return '';
+  return `
+    <span class="native-badge" title="Official native Linux build available on Steam">
+      ${PLATFORM_META.linux.svg}
+      <span>Native</span>
+    </span>
+  `;
+}
+
+function renderPlatformEmblems(game) {
+  const entries = getGamePlatformEntries(game);
+  if (!entries.length) return '';
+
+  const itemsHtml = entries
+    .map((entry) => {
+      const meta = PLATFORM_META[entry.id];
+      const stateCls = entry.state === 'wip' ? ' is-wip' : '';
+      return `
+        <span
+          class="platform-emblem platform-${escapeHtml(entry.id)}${stateCls}"
+          title="${escapeHtml(entry.title)}"
+          aria-label="${escapeHtml(entry.title)}"
+        >
+          ${meta.svg}
+        </span>
+      `;
+    })
+    .join('');
+
+  return `<div class="platform-emblems" role="group" aria-label="Supported platforms">${itemsHtml}</div>`;
+}
+
 function matchesSearch(game, query) {
   if (!query) return true;
+  const platformTerms = getGamePlatformEntries(game).flatMap((entry) => [entry.id, entry.label]);
   const haystack = [
     game.title,
     game.appId,
@@ -392,6 +546,8 @@ function matchesSearch(game, query) {
     game.graphicsApi,
     game.summary,
     STATUS_META[game.status]?.label || game.status,
+    isNativeLinux(game) ? 'native native linux' : '',
+    ...platformTerms,
     ...(game.checks || []).map((check) => check.label),
     ...(game.knownIssues || []),
     ...(game.stack || [])
@@ -489,7 +645,10 @@ function renderGameCard(game) {
             : ''
         }
         <div class="banner-overlay">
-          ${renderStatusBadge(game.status)}
+          <div class="banner-badges">
+            ${renderStatusBadge(game.status)}
+            ${renderNativeBadge(game)}
+          </div>
           <span class="appid-chip">AppID ${escapeHtml(game.appId)}</span>
         </div>
       </div>
@@ -501,6 +660,7 @@ function renderGameCard(game) {
               ${escapeHtml(game.title)}
             </button>
           </h3>
+          ${renderPlatformEmblems(game)}
         </div>
 
         <div class="tech-tags">
@@ -650,7 +810,10 @@ function openGameModal(appId) {
         <div>
           <h2 id="modalGameTitle">${escapeHtml(game.title)}</h2>
         </div>
-        ${renderStatusBadge(game.status)}
+        <div class="modal-badges">
+          ${renderStatusBadge(game.status)}
+          ${renderNativeBadge(game)}
+        </div>
       </div>
     </div>
 
@@ -667,6 +830,22 @@ function openGameModal(appId) {
         <div class="modal-meta-box">
           <span>Graphics API</span>
           <strong>${escapeHtml(game.graphicsApi)}</strong>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4>Platforms</h4>
+        <div class="modal-platforms">
+          ${getGamePlatformEntries(game)
+            .map(
+              (entry) => `
+                <span class="modal-platform-chip platform-${escapeHtml(entry.id)}${entry.state === 'wip' ? ' is-wip' : ''}" title="${escapeHtml(entry.title)}">
+                  ${PLATFORM_META[entry.id].svg}
+                  <span>${escapeHtml(entry.label)}</span>
+                </span>
+              `
+            )
+            .join('')}
         </div>
       </div>
 
