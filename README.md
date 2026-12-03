@@ -14,7 +14,7 @@ Built with pure static HTML5, CSS, and vanilla JavaScript (zero build steps or f
   - **Broken (Red)** — Currently blocked (such as by anti-cheat) or not planned for support.
 - **Instant Filtering & Search**: Live search by game title, Steam AppID, engine, or graphics API, status filter pills with live counts, sorting, and detail report modals.
 - **Data-Driven Entries**: Add or update titles directly in the `GAMES` array at the top of `app.js`.
-- **Direct Repo Links**: Links to [Pisco](https://github.com/buntatoes/pisco), [`docs/SUPPORTED_GAMES.md`](https://github.com/buntatoes/pisco/blob/pisco-unstable/docs/SUPPORTED_GAMES.md), and pre-filled GitHub Issue compatibility report templates.
+- **Direct Repo Links**: Links to [Pisco](https://github.com/buntatoes/pisco) ([`Pisco_Stable`](https://github.com/buntatoes/pisco/tree/Pisco_Stable) default · [`Pisco_unstable`](https://github.com/buntatoes/pisco/tree/Pisco_unstable)), [Pisco Wiki](https://github.com/buntatoes/pisco/wiki), [`docs/SUPPORTED_GAMES.md`](https://github.com/buntatoes/pisco/blob/Pisco_Stable/docs/SUPPORTED_GAMES.md), [`docs/COMPATIBILITY_ARCHITECTURE.md`](https://github.com/buntatoes/pisco/blob/Pisco_Stable/docs/COMPATIBILITY_ARCHITECTURE.md), and pre-filled GitHub Issue compatibility report templates.
 
 ## Local Preview
 

@@ -35,20 +35,20 @@ const GAMES = [
     title: 'Deep Rock Galactic',
     status: 'in-progress',
     engine: 'Unreal Engine 4',
-    graphicsApi: 'Direct3D 11 & 12',
+    graphicsApi: 'Direct3D 11',
     platforms: ['windows'],
     nativeLinux: false,
     summary:
-      'Currently in development — the game launches, connects to Steam, and renders the main menu. In-game stability, audio, and first-person mouse look are being tested next.',
+      'Currently in development — full 3D Space Rig and UI rendering plus Welcome Screen and ESC menu mouse input are working through Bitters and Vodka. Full gameplay and audio verification remain in progress.',
     knownIssues: [
-      'Loading into missions, in-game audio, and first-person mouse look are still under active testing.'
+      'Full mission gameplay and audio verification are still under active testing.'
     ],
     checks: [
-      { label: 'Launches to Menu', state: 'ok' },
-      { label: 'Controls & Audio WIP', state: 'wip' },
-      { label: 'Unreal Engine 4', state: 'wip' }
+      { label: '3D Space Rig & UI', state: 'ok' },
+      { label: 'Menu Input', state: 'ok' },
+      { label: 'Gameplay & Audio WIP', state: 'wip' }
     ],
-    stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/548430/header.jpg'
   },
@@ -366,7 +366,9 @@ const STATUS_META = {
 
 const REPO_URLS = {
   pisco: 'https://github.com/buntatoes/pisco',
-  supportedGames: 'https://github.com/buntatoes/pisco/blob/pisco-unstable/docs/SUPPORTED_GAMES.md',
+  wiki: 'https://github.com/buntatoes/pisco/wiki',
+  supportedGames: 'https://github.com/buntatoes/pisco/blob/Pisco_Stable/docs/SUPPORTED_GAMES.md',
+  compatArch: 'https://github.com/buntatoes/pisco/blob/Pisco_Stable/docs/COMPATIBILITY_ARCHITECTURE.md',
   newIssue: 'https://github.com/buntatoes/pisco/issues/new'
 };
 
