@@ -142,6 +142,27 @@ const GAMES = [
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg'
   },
   {
+    appId: '374320',
+    title: 'Dark Souls III',
+    status: 'in-progress',
+    engine: 'FromSoftware Engine',
+    graphicsApi: 'Direct3D 11',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'Under active bring-up and testing on Pisco, Vodka, and Bitters (FromSoftware Engine / Direct3D 11).',
+    knownIssues: [
+      'Initial bring-up, rendering, input, audio, and gameplay verification are currently in progress.'
+    ],
+    checks: [
+      { label: 'Active Bring-Up', state: 'wip' },
+      { label: 'FromSoftware Engine (D3D11) WIP', state: 'wip' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg'
+  },
+  {
     appId: '2379780',
     title: 'Balatro',
     status: 'playable',
@@ -338,25 +359,6 @@ const GAMES = [
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg'
   },
   {
-    appId: '374320',
-    title: 'Dark Souls III',
-    status: 'planned',
-    engine: 'FromSoftware Engine',
-    graphicsApi: 'Direct3D 11',
-    platforms: ['windows'],
-    nativeLinux: false,
-    summary:
-      'On the roadmap — testing has not started yet. Planned for FromSoftware Engine and Direct3D 11 support through Vodka and Bitters.',
-    knownIssues: [],
-    checks: [
-      { label: 'Coming Soon', state: 'planned' },
-      { label: 'On Roadmap', state: 'planned' }
-    ],
-    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
-    headerImage:
-      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg'
-  },
-  {
     appId: '1245620',
     title: 'Elden Ring',
     status: 'planned',
@@ -374,6 +376,199 @@ const GAMES = [
     stack: ['Pisco', 'Vodka', 'Bitters (D3D12 → Vulkan)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg'
+  },
+  {
+    appId: '204360',
+    title: 'Castle Crashers',
+    status: 'planned',
+    engine: 'Custom Engine (The Behemoth)',
+    graphicsApi: 'Direct3D 9',
+    platforms: ['windows', 'macos'],
+    nativeLinux: false,
+    summary:
+      'On the roadmap — testing has not started yet. Planned for Direct3D 9 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D9 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/204360/header.jpg'
+  },
+  {
+    appId: '268910',
+    title: 'Cuphead',
+    status: 'planned',
+    engine: 'Unity',
+    graphicsApi: 'Direct3D 11',
+    platforms: ['windows', 'macos'],
+    nativeLinux: false,
+    summary:
+      'On the roadmap — testing has not started yet. Planned for Unity and Direct3D 11 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/268910/header.jpg'
+  },
+  {
+    appId: '524220',
+    title: 'NieR:Automata',
+    status: 'planned',
+    engine: 'PlatinumEngine',
+    graphicsApi: 'Direct3D 11',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'On the roadmap — testing has not started yet. Planned for PlatinumEngine and Direct3D 11 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/524220/header.jpg'
+  },
+  {
+    appId: '1113560',
+    title: 'NieR Replicant ver.1.22474487139...',
+    status: 'planned',
+    engine: 'Proprietary Engine (Toylogic)',
+    graphicsApi: 'Direct3D 11',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'On the roadmap — testing has not started yet. Planned for Direct3D 11 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1113560/header.jpg'
+  },
+  {
+    appId: '2357570',
+    title: 'Overwatch',
+    status: 'planned',
+    engine: 'Blizzard Proprietary Engine',
+    graphicsApi: 'Direct3D 11 & 12',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'On the roadmap — testing has not started yet. Planned for Direct3D 11/12 bring-up through Vodka and Bitters (formerly Overwatch 2). Online multiplayer uses anti-cheat and is subject to online compatibility caveats.',
+    knownIssues: [
+      'Online multiplayer uses anti-cheat; online play on unofficial compatibility tools carries inherent risks and caveats.'
+    ],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' },
+      { label: 'Anti-Cheat Online Caveat', state: 'conditions' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2357570/header.jpg'
+  },
+  {
+    appId: '774861',
+    title: 'Project Winter',
+    status: 'planned',
+    engine: 'Unity',
+    graphicsApi: 'Direct3D 11',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'On the roadmap — testing has not started yet. Planned for Unity and Direct3D 11 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/774861/header.jpg'
+  },
+  {
+    appId: '230410',
+    title: 'Warframe',
+    status: 'planned',
+    engine: 'Evolution Engine',
+    graphicsApi: 'Direct3D 11 & 12',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'On the roadmap — testing has not started yet. Planned for Evolution Engine and Direct3D 11/12 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/230410/header.jpg'
+  },
+  {
+    appId: '2093410',
+    title: 'Supreme Ruler 2030',
+    status: 'planned',
+    engine: 'Supreme Ruler Engine',
+    graphicsApi: 'Direct3D 11',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'On the roadmap — testing has not started yet. Planned for Supreme Ruler Engine and Direct3D 11 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2093410/header.jpg'
+  },
+  {
+    appId: '264710',
+    title: 'Subnautica',
+    status: 'planned',
+    engine: 'Unity',
+    graphicsApi: 'Direct3D 11',
+    platforms: ['windows', 'macos'],
+    nativeLinux: false,
+    summary:
+      'On the roadmap — testing has not started yet. Planned for Unity and Direct3D 11 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg'
+  },
+  {
+    appId: '1962700',
+    title: 'Subnautica 2',
+    status: 'planned',
+    engine: 'Unreal Engine 5',
+    graphicsApi: 'Direct3D 12 & 11',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'On the roadmap — testing has not started yet. Planned for Unreal Engine 5 and Direct3D 12/11 support through Vodka and Bitters.',
+    knownIssues: [],
+    checks: [
+      { label: 'Coming Soon', state: 'planned' },
+      { label: 'On Roadmap', state: 'planned' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D12/11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1962700/header.jpg'
   },
   {
     appId: '1203220',
