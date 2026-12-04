@@ -28,8 +28,8 @@ python3 -m http.server 8080
 
 Copyright (c) 2026 buntatoes. All rights reserved.
 
-This repository is public solely to host `buntatoes.dev`; no license is granted to copy, redistribute, or reuse the site design, source code, or branding assets. Individual open-source projects linked on the site are governed by the licenses in their respective repositories (including Apache-2.0 for the Pisco Stack repositories, with each project's name, wordmark, and logo All Rights Reserved).
+This repository is public solely to host `buntatoes.dev`; no license is granted to copy, modify, redistribute, or reuse the site design, source code, or branding assets (see `LICENSE` and `NOTICE`). Individual open-source projects linked on the site are governed solely by the licenses and notices in their respective repositories (including Apache-2.0 for original Pisco Stack code, upstream component licenses where noted in each repository, and All Rights Reserved for each project's name, wordmark, and logo).
 
 ## Trademarks & Non-Affiliation
 
-All third-party trademarks, product names, and logos referenced on the site — including Steam, Steam Play, Proton, ProtonDB, Windows, DirectX, Direct3D, DXGI, SAPI, Vulkan, Unity, and Unreal Engine — are the property of their respective owners. `buntatoes.dev` and the Pisco Stack are independent open-source works and are not affiliated with, endorsed by, or sponsored by Valve Corporation, Microsoft Corporation, The Khronos Group Inc., Unity Technologies, Epic Games, or any game developer or publisher.
+All third-party trademarks, product names, and logos referenced on the site — including Steam, Steam Play, Proton, ProtonDB, Windows, DirectX, Direct3D, DXGI, SAPI, Vulkan, Unity, Unreal Engine, and CRYENGINE — are the property of their respective owners. Pisco, Vodka, Bitters, and Tonic are independent open-source projects, and `buntatoes.dev` is an independent site; none are affiliated with, endorsed by, or sponsored by Valve Corporation, Microsoft Corporation, The Khronos Group Inc., Unity Technologies, Epic Games, Crytek, or any game developer or publisher.

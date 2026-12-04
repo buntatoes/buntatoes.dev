@@ -16,7 +16,7 @@ const GAMES = [
     platforms: ['windows', 'macos'],
     nativeLinux: false,
     summary:
-      'Plays smoothly from start to finish — graphics, audio, controls, late-game performance, and clean exit are all tested and working.',
+      'Verified end-to-end gameplay, rendering, input, audio, late-game performance, and clean exit.',
     knownIssues: [],
     checks: [
       { label: 'Gameplay', state: 'ok' },
@@ -39,13 +39,14 @@ const GAMES = [
     platforms: ['windows'],
     nativeLinux: false,
     summary:
-      'Currently in development — full 3D Space Rig and UI rendering plus Welcome Screen and ESC menu mouse input are working through Bitters and Vodka. Full gameplay and audio verification remain in progress.',
+      'Full 3D Space Rig and UI rendering live-verified on Bitters D3D11 → Vulkan. Recent SPIR-V Invariant SV_Position, PS interpolation qualifiers, Vulkan Sync2 RAW CB/VB/IB barriers, in-flight buffer staging, and multi-mip/DSV tracking fixes were deployed to resolve texture flickering; full gameplay and audio verification remain in progress.',
     knownIssues: [
-      'Full mission gameplay and audio verification are still under active testing.'
+      'Full mission gameplay and audio verification remain in progress following recent texture-flickering fixes.'
     ],
     checks: [
       { label: '3D Space Rig & UI', state: 'ok' },
       { label: 'Menu Input', state: 'ok' },
+      { label: 'Flicker Fixes Deployed', state: 'ok' },
       { label: 'Gameplay & Audio WIP', state: 'wip' }
     ],
     stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
@@ -61,18 +62,84 @@ const GAMES = [
     platforms: ['windows'],
     nativeLinux: false,
     summary:
-      'Currently in development — the game launches past startup and renders on screen through Bitters. Default screen resolution, full gameplay testing, and in-game voice recognition (via Tonic) are underway.',
+      'Boots to Main Menu and renders GPU frames via Bitters D3D11 → Vulkan. Recent Vodka fixes (concurrent WASAPI IAudioClient isolation, IAudioCaptureClient, WinMM waveOut caps + CALLBACK_FUNCTION, atomic Winsock2 WSASendTo/WSARecvFrom, WM_CREATE CREATESTRUCT, and USER32!SetClassLongPtrW/A) were deployed for Vivox and singleplayer bring-up; entering singleplayer, gameplay, and SAPI 5 voice remain under active testing.',
     knownIssues: [
-      'Default startup resolution, full gameplay flow, and in-game voice recognition are still under active testing.'
+      'Entering singleplayer, full gameplay flow, and SAPI 5 voice recognition (via Tonic) remain under active testing.'
     ],
     checks: [
-      { label: 'Launches & Renders', state: 'ok' },
-      { label: 'Resolution & Gameplay WIP', state: 'wip' },
-      { label: 'Unity 6 (D3D11)', state: 'wip' }
+      { label: 'Main Menu & GPU Frames', state: 'ok' },
+      { label: 'Vivox / Audio Fixes Deployed', state: 'ok' },
+      { label: 'Singleplayer & Gameplay WIP', state: 'wip' },
+      { label: 'SAPI 5 Voice WIP', state: 'wip' }
     ],
-    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)', 'Tonic (Voice & Speech)'],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)', 'Tonic (SAPI 5 Voice)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg'
+  },
+  {
+    appId: '1699480',
+    title: 'Kletka',
+    status: 'in-progress',
+    engine: 'Unreal Engine 5',
+    graphicsApi: 'Direct3D 11 & 12',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'Under active bring-up and testing on Pisco, Vodka, and Bitters (Unreal Engine 5 / Direct3D 11 & 12).',
+    knownIssues: [
+      'Initial bring-up, rendering, input, audio, and gameplay verification are currently in progress.'
+    ],
+    checks: [
+      { label: 'Active Bring-Up', state: 'wip' },
+      { label: 'UE5 (D3D11 / D3D12) WIP', state: 'wip' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11/12 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1699480/header.jpg'
+  },
+  {
+    appId: '594650',
+    title: 'Hunt: Showdown',
+    status: 'in-progress',
+    engine: 'CryEngine',
+    graphicsApi: 'Direct3D 12',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'Under active bring-up and testing on Pisco, Vodka, and Bitters (CryEngine / Direct3D 12). Online multiplayer uses anti-cheat and is not supported on experimental Pisco builds.',
+    knownIssues: [
+      'Online multiplayer is protected by anti-cheat and is not supported on experimental Pisco builds; testing focuses on core CryEngine Direct3D 12 bring-up.',
+      'Rendering, input, audio, and stability verification remain under active testing.'
+    ],
+    checks: [
+      { label: 'Active Bring-Up', state: 'wip' },
+      { label: 'CryEngine (D3D12) WIP', state: 'wip' },
+      { label: 'Anti-Cheat Online Caveat', state: 'conditions' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D12 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/594650/header.jpg'
+  },
+  {
+    appId: '1966720',
+    title: 'Lethal Company',
+    status: 'in-progress',
+    engine: 'Unity',
+    graphicsApi: 'Direct3D 11',
+    platforms: ['windows'],
+    nativeLinux: false,
+    summary:
+      'Under active bring-up and testing on Pisco, Vodka, and Bitters (Unity / Direct3D 11).',
+    knownIssues: [
+      'Initial bring-up, rendering, input, audio, and gameplay verification are currently in progress.'
+    ],
+    checks: [
+      { label: 'Active Bring-Up', state: 'wip' },
+      { label: 'Unity (D3D11) WIP', state: 'wip' }
+    ],
+    stack: ['Pisco', 'Vodka', 'Bitters (D3D11 → Vulkan)'],
+    headerImage:
+      'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg'
   },
   {
     appId: '2379780',
@@ -83,7 +150,7 @@ const GAMES = [
     platforms: ['windows', 'macos'],
     nativeLinux: false,
     summary:
-      'Plays smoothly from start to finish — runs with OpenGL graphics, full audio, multi-monitor 1080p/4K display support, Steam Cloud saves, and clean exit.',
+      'Verified end-to-end gameplay, multi-monitor 1080p/4K OpenGL rendering via Vodka’s WGL → GLX bridge, OpenAL WASAPI audio, Steam Auto-Cloud save sync, and clean exit.',
     knownIssues: [
       'On multi-monitor Wayland desktops with mixed display scaling (such as a 1080p screen next to a scaled 4K screen), the Steam Overlay renders at the scaled desktop resolution.'
     ],
@@ -95,7 +162,7 @@ const GAMES = [
       { label: 'Cloud Saves', state: 'ok' },
       { label: 'Clean Exit', state: 'ok' }
     ],
-    stack: ['Pisco', 'Vodka (OpenGL)'],
+    stack: ['Pisco', 'Vodka (OpenGL WGL → GLX)'],
     headerImage:
       'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/header.jpg'
   },
