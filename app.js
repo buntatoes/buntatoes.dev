@@ -31,6 +31,41 @@
     return document.getElementById(id);
   }
 
+  function hexToRgb(hex) {
+    var clean = String(hex || "").replace("#", "");
+    if (clean.length !== 6) return [56, 189, 248];
+    return [
+      parseInt(clean.slice(0, 2), 16),
+      parseInt(clean.slice(2, 4), 16),
+      parseInt(clean.slice(4, 6), 16)
+    ];
+  }
+
+  function getAccent(key) {
+    var map = DATA.accents || {};
+    var pair = map[key] || map._default || ["#38bdf8", "#0284c7"];
+    return {
+      dark: pair[0],
+      light: pair[1],
+      darkRgb: hexToRgb(pair[0]),
+      lightRgb: hexToRgb(pair[1])
+    };
+  }
+
+  function applyAccentProps(node, key) {
+    if (!node) return;
+    var acc = getAccent(key);
+    node.setAttribute("data-accent-key", key);
+    node.style.setProperty("--hover-accent", state.polarity === "light" ? acc.light : acc.dark);
+  }
+
+  function refreshAccents() {
+    document.querySelectorAll("[data-accent-key]").forEach(function (node) {
+      var acc = getAccent(node.getAttribute("data-accent-key"));
+      node.style.setProperty("--hover-accent", state.polarity === "light" ? acc.light : acc.dark);
+    });
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -124,6 +159,9 @@
     var pulses = [];
     var traceGlyphs = [];
     var pointer = { x: -9999, y: -9999, prevX: -9999, prevY: -9999, active: false };
+    var hoverAccentKey = null;
+    var colorMix = 0;
+    var activeRgb = [56, 189, 248];
     var readoutEl = el("cursor-readout");
     var lastTime = performance.now();
 
@@ -184,14 +222,24 @@
       return 1;
     }
 
-    function spawnPulse(x, y) {
+    function spawnPulse(x, y, accentKey) {
+      var acc = accentKey ? getAccent(accentKey) : null;
       pulses.push({
         x: x,
         y: y,
         radius: 6,
         maxRadius: Math.max(width, height) * 0.36,
-        alpha: 0.9
+        alpha: 0.9,
+        rgb: acc ? (state.polarity === "light" ? acc.lightRgb : acc.darkRgb) : null
       });
+    }
+
+    function setHoverAccent(key) {
+      hoverAccentKey = key || null;
+      if (hoverAccentKey) {
+        var acc = getAccent(hoverAccentKey);
+        activeRgb = state.polarity === "light" ? acc.lightRgb : acc.darkRgb;
+      }
     }
 
     window.addEventListener("resize", resize);
@@ -238,7 +286,7 @@
       if (e.target.closest("a, button, input, select, .project-card, .node-pill, .inspector")) {
         return;
       }
-      spawnPulse(e.clientX, e.clientY);
+      spawnPulse(e.clientX, e.clientY, state.streamFocus || "_ui");
     });
 
     function frame(now) {
@@ -247,7 +295,24 @@
 
       var isLight = state.polarity === "light";
       var bgColor = isLight ? "#ffffff" : "#000000";
-      var inkRgb = isLight ? "0, 0, 0" : "255, 255, 255";
+      var baseArr = isLight ? [0, 0, 0] : [255, 255, 255];
+
+      var targetMix = hoverAccentKey ? 1 : 0;
+      colorMix += (targetMix - colorMix) * Math.min(1, dt * 10);
+      if (colorMix < 0.004 && !hoverAccentKey) colorMix = 0;
+
+      if (hoverAccentKey) {
+        var curAcc = getAccent(hoverAccentKey);
+        activeRgb = isLight ? curAcc.lightRgb : curAcc.darkRgb;
+      }
+
+      var inkRgb = baseArr[0] + ", " + baseArr[1] + ", " + baseArr[2];
+      var mixedRgb = [
+        Math.round(baseArr[0] + (activeRgb[0] - baseArr[0]) * colorMix),
+        Math.round(baseArr[1] + (activeRgb[1] - baseArr[1]) * colorMix),
+        Math.round(baseArr[2] + (activeRgb[2] - baseArr[2]) * colorMix)
+      ];
+      var mixedRgbStr = mixedRgb[0] + ", " + mixedRgb[1] + ", " + mixedRgb[2];
 
       ctx.fillStyle = bgColor;
       ctx.fillRect(0, 0, width, height);
@@ -326,13 +391,13 @@
             }
           }
 
-          ctx.fillStyle = "rgba(" + inkRgb + ", " + alpha.toFixed(3) + ")";
+          ctx.fillStyle = "rgba(" + (colorMix > 0.01 ? mixedRgbStr : inkRgb) + ", " + alpha.toFixed(3) + ")";
           ctx.fillText(ch, drawX, glyphY);
         }
       }
 
       if (pointer.active && state.field === "illuminate") {
-        ctx.strokeStyle = "rgba(" + inkRgb + ", 0.16)";
+        ctx.strokeStyle = "rgba(" + (colorMix > 0.01 ? mixedRgbStr : inkRgb) + ", " + (colorMix > 0.01 ? (0.16 + 0.16 * colorMix).toFixed(3) : "0.16") + ")";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(pointer.x, pointer.y, 88, 0, Math.PI * 2);
@@ -348,7 +413,7 @@
           traceGlyphs.splice(t, 1);
           continue;
         }
-        ctx.fillStyle = "rgba(" + inkRgb + ", " + (tg.life * 0.85).toFixed(3) + ")";
+        ctx.fillStyle = "rgba(" + (colorMix > 0.01 ? mixedRgbStr : inkRgb) + ", " + (tg.life * 0.85).toFixed(3) + ")";
         ctx.fillText(tg.text, tg.x, tg.y);
       }
 
@@ -360,7 +425,8 @@
           pulses.splice(k, 1);
           continue;
         }
-        ctx.strokeStyle = "rgba(" + inkRgb + ", " + (pl.alpha * 0.45).toFixed(3) + ")";
+        var plRgb = pl.rgb ? pl.rgb.join(", ") : inkRgb;
+        ctx.strokeStyle = "rgba(" + plRgb + ", " + (pl.alpha * 0.45).toFixed(3) + ")";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.arc(pl.x, pl.y, pl.radius, 0, Math.PI * 2);
@@ -374,7 +440,8 @@
     requestAnimationFrame(frame);
 
     return {
-      spawnPulse: spawnPulse
+      spawnPulse: spawnPulse,
+      setHoverAccent: setHoverAccent
     };
   }
 
@@ -509,11 +576,14 @@
       list.forEach(function (p) {
         var tr = document.createElement("tr");
         tr.className = "is-clickable";
+        applyAccentProps(tr, p.name);
         tr.addEventListener("mouseenter", function () {
           setCascadeFocus(p.name);
+          if (cascadeApi) cascadeApi.setHoverAccent(p.name);
         });
         tr.addEventListener("mouseleave", function () {
           setCascadeFocus(null);
+          if (cascadeApi) cascadeApi.setHoverAccent(null);
         });
         tr.addEventListener("click", function (e) {
           if (e.target.closest("a")) return;
@@ -562,12 +632,23 @@
       var card = document.createElement("article");
       card.className = "project-card";
       card.tabIndex = 0;
+      applyAccentProps(card, p.name);
 
       card.addEventListener("mouseenter", function () {
         setCascadeFocus(p.name);
+        if (cascadeApi) cascadeApi.setHoverAccent(p.name);
       });
       card.addEventListener("mouseleave", function () {
         setCascadeFocus(null);
+        if (cascadeApi) cascadeApi.setHoverAccent(null);
+      });
+      card.addEventListener("focus", function () {
+        setCascadeFocus(p.name);
+        if (cascadeApi) cascadeApi.setHoverAccent(p.name);
+      });
+      card.addEventListener("blur", function () {
+        setCascadeFocus(null);
+        if (cascadeApi) cascadeApi.setHoverAccent(null);
       });
       card.addEventListener("click", function (e) {
         if (e.target.closest("a")) return;
@@ -623,7 +704,7 @@
       var preview = document.createElement("pre");
       preview.className = "card-preview";
       var snippetLines = (p.snippet || "").split("\n").slice(0, 4).join("\n");
-      preview.textContent = snippetLines;
+      preview.innerHTML = highlightMonoCode(snippetLines);
 
       var foot = document.createElement("div");
       foot.className = "card-foot";
@@ -668,6 +749,7 @@
     el("inspector-eyebrow").textContent = (proj.category || "repo").toUpperCase() + " // " + (proj.role || "REPOSITORY");
     el("inspector-title").textContent = proj.name;
     el("inspector-summary").textContent = proj.summary;
+    applyAccentProps(el("inspector"), proj.name);
 
     var metaWrap = el("inspector-meta");
     metaWrap.innerHTML = "";
@@ -739,6 +821,7 @@
     el("inspector").hidden = true;
     state.activeRepo = null;
     setCascadeFocus(null, false);
+    if (cascadeApi) cascadeApi.setHoverAccent(null);
     if (window.location.hash.startsWith("#repo=")) {
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
@@ -775,6 +858,14 @@
     } else {
       filtered.forEach(function (g) {
         var tr = document.createElement("tr");
+        var statusKey = g.status === "Playable" ? "_playable" : "_progress";
+        applyAccentProps(tr, statusKey);
+        tr.addEventListener("mouseenter", function () {
+          if (cascadeApi) cascadeApi.setHoverAccent(statusKey);
+        });
+        tr.addEventListener("mouseleave", function () {
+          if (cascadeApi) cascadeApi.setHoverAccent(null);
+        });
 
         var tdTitle = document.createElement("td");
         var strong = document.createElement("strong");
@@ -932,6 +1023,7 @@
     state.polarity = next;
     document.documentElement.setAttribute("data-polarity", next);
     el("polarity-label").textContent = next === "light" ? "W/B" : "B/W";
+    refreshAccents();
     try {
       localStorage.setItem("buntatoes_polarity", next);
     } catch (_) {}
@@ -1205,8 +1297,10 @@
 
   document.querySelectorAll(".node-pill[data-repo]").forEach(function (pill) {
     var repoName = pill.getAttribute("data-repo");
+    applyAccentProps(pill, repoName);
     pill.addEventListener("mouseenter", function () {
       setCascadeFocus(repoName);
+      if (cascadeApi) cascadeApi.setHoverAccent(repoName);
       var proj = state.projects.find(function (p) { return p.name === repoName; });
       var relSet = new Set([repoName].concat(proj && proj.related ? proj.related : []));
       document.querySelectorAll(".node-pill[data-repo]").forEach(function (other) {
@@ -1215,6 +1309,7 @@
     });
     pill.addEventListener("mouseleave", function () {
       setCascadeFocus(null);
+      if (cascadeApi) cascadeApi.setHoverAccent(null);
       document.querySelectorAll(".node-pill[data-repo]").forEach(function (other) {
         other.classList.remove("is-highlighted");
       });
@@ -1222,6 +1317,35 @@
     pill.addEventListener("click", function () {
       openInspector(repoName);
     });
+  });
+
+  function resolveUiAccentKey(target) {
+    if (!target || typeof target.closest !== "function") return null;
+    if (target.closest(".project-card, .mono-table tbody tr[data-accent-key], .node-pill[data-repo]")) {
+      return null;
+    }
+    var insp = target.closest("#inspector");
+    if (insp && state.activeRepo && target.closest(".code-block, .action-btn, .link-btn, .hint-chip, .inspector-head")) {
+      return state.activeRepo;
+    }
+    if (target.closest(".hero h1")) return "h-lang";
+    if (target.closest(".roadmap-chip")) return "_progress";
+    if (target.closest(".brand-link, .seg-btn, .action-btn, .link-btn, .tab-btn, .lang-chip, .hint-chip, .stat-cell, .cluster-filter-btn")) {
+      return "_ui";
+    }
+    return null;
+  }
+
+  document.addEventListener("mouseover", function (e) {
+    var key = resolveUiAccentKey(e.target);
+    if (key && cascadeApi) cascadeApi.setHoverAccent(key);
+  });
+
+  document.addEventListener("mouseout", function (e) {
+    var fromKey = resolveUiAccentKey(e.target);
+    if (!fromKey) return;
+    var toKey = resolveUiAccentKey(e.relatedTarget);
+    if (!toKey && cascadeApi) cascadeApi.setHoverAccent(null);
   });
 
   el("cli-form").addEventListener("submit", function (e) {
@@ -1243,7 +1367,7 @@
   el("cascade-file-btn").addEventListener("click", function () {
     if (state.activeRepo) {
       setCascadeFocus(state.activeRepo, true);
-      if (cascadeApi) cascadeApi.spawnPulse(window.innerWidth * 0.4, window.innerHeight * 0.5);
+      if (cascadeApi) cascadeApi.spawnPulse(window.innerWidth * 0.4, window.innerHeight * 0.5, state.activeRepo);
     }
   });
 

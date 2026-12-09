@@ -17,6 +17,39 @@ window.BUNTATOES_DATA = {
     { id: "forks", label: "FORKS" }
   ],
 
+  accents: {
+    "h-lang": ["#ff2e54", "#c81038"],
+    "vodka": ["#38bdf8", "#0284c7"],
+    "pisco": ["#f59e0b", "#b45309"],
+    "bitters": ["#fb7185", "#be123c"],
+    "tonic": ["#2dd4bf", "#0f766e"],
+    "coupe": ["#34d399", "#047857"],
+    "tumbler": ["#818cf8", "#4338ca"],
+    "potato": ["#facc15", "#a16207"],
+    "hltensor": ["#c084fc", "#7e22ce"],
+    "hlev": ["#fb923c", "#c2410c"],
+    "hl-zip": ["#22d3ee", "#0e7490"],
+    "hl-zbench": ["#60a5fa", "#1d4ed8"],
+    "hlwin": ["#38bdf8", "#0369a1"],
+    "hlgraphics": ["#a78bfa", "#6d28d9"],
+    "hlgui": ["#f472b6", "#be185d"],
+    "hlshaders": ["#4ade80", "#15803d"],
+    "YTHC": ["#ff3b5c", "#c81e3d"],
+    "cinderboot": ["#ff6b35", "#c2410c"],
+    "hbench": ["#eab308", "#a16207"],
+    "eu5-rpc": ["#f43f5e", "#be123c"],
+    "eu4-rpc": ["#60a5fa", "#1d4ed8"],
+    "homebrew-tap": ["#fbbf24", "#b45309"],
+    "libuv": ["#22c55e", "#15803d"],
+    "jq": ["#38bdf8", "#0369a1"],
+    "winget-pkgs": ["#60a5fa", "#1d4ed8"],
+    "goalert": ["#a78bfa", "#6d28d9"],
+    "_playable": ["#10b981", "#047857"],
+    "_progress": ["#f59e0b", "#b45309"],
+    "_ui": ["#38bdf8", "#0284c7"],
+    "_default": ["#ff2e54", "#c81038"]
+  },
+
   projects: [
     {
       name: "h-lang",

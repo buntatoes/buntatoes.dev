@@ -12,6 +12,13 @@
   --line-full: #ffffff;
   --invert-bg: #ffffff;
   --invert-ink: #000000;
+  --ui-accent: #38bdf8;
+  --ui-accent-ink: #000000;
+  --hover-accent: var(--ui-accent);
+  --hover-ink: #000000;
+  --tok-str-hover: #34d399;
+  --tok-num-hover: #fbbf24;
+  --tok-cm-hover: #94a3b8;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --radius: 2px;
@@ -31,6 +38,12 @@
   --line-full: #000000;
   --invert-bg: #000000;
   --invert-ink: #ffffff;
+  --ui-accent: #0284c7;
+  --ui-accent-ink: #ffffff;
+  --hover-ink: #ffffff;
+  --tok-str-hover: #047857;
+  --tok-num-hover: #b45309;
+  --tok-cm-hover: #475569;
 }
 
 *,
@@ -146,6 +159,7 @@ kbd {
   font-weight: 700;
   font-size: 0.92rem;
   letter-spacing: 0.06em;
+  transition: color 0.2s ease;
 }
 
 .brand-box {
@@ -157,6 +171,16 @@ kbd {
   background: var(--invert-bg);
   color: var(--invert-ink);
   font-size: 0.8rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.brand-link:hover {
+  color: var(--ui-accent);
+}
+
+.brand-link:hover .brand-box {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
 }
 
 .sync-pill,
@@ -231,14 +255,19 @@ kbd {
 }
 
 .seg-btn:hover {
-  color: var(--ink);
-  background: rgba(128, 128, 128, 0.14);
+  color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);
 }
 
 .seg-btn.is-active {
   background: var(--invert-bg);
   color: var(--invert-ink);
   font-weight: 600;
+}
+
+.seg-btn.is-active:hover {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
 }
 
 .action-btn {
@@ -249,13 +278,14 @@ kbd {
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.05em;
-  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .action-btn:hover {
-  background: var(--invert-bg);
-  color: var(--invert-ink);
-  border-color: var(--line-full);
+  background: var(--hover-accent);
+  color: var(--hover-ink);
+  border-color: var(--hover-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--hover-accent) 30%, transparent);
 }
 
 .action-btn.small {
@@ -314,6 +344,16 @@ h3 {
   font-weight: 700;
   line-height: 1.05;
   margin-bottom: 12px;
+  display: inline-block;
+  transition: color 0.22s ease;
+}
+
+.hero h1:hover {
+  color: #ff2e54;
+}
+
+.hero h1:hover .cursor-block {
+  color: var(--ui-accent);
 }
 
 .cursor-block {
@@ -350,6 +390,15 @@ h3 {
   border-bottom: 1px solid var(--line);
   padding: 10px 12px;
   background: var(--surface-code);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-cell:hover {
+  background: color-mix(in srgb, var(--ui-accent) 10%, var(--surface-code));
+}
+
+.stat-cell:hover .stat-val {
+  color: var(--ui-accent);
 }
 
 .stat-val {
@@ -387,13 +436,14 @@ h3 {
   font-family: var(--mono);
   font-size: 0.74rem;
   letter-spacing: 0.05em;
-  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .link-btn:hover {
-  background: var(--invert-bg);
-  color: var(--invert-ink);
-  border-color: var(--line-full);
+  background: var(--hover-accent);
+  color: var(--hover-ink);
+  border-color: var(--hover-accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--hover-accent) 32%, transparent);
 }
 
 .cli-box {
@@ -440,6 +490,13 @@ h3 {
   font-family: var(--mono);
   font-size: 0.72rem;
   font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.cli-run:hover {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
+  border-color: var(--ui-accent);
 }
 
 .cli-hints {
@@ -466,13 +523,13 @@ h3 {
   font-family: var(--mono);
   font-size: 0.7rem;
   color: var(--ink-dim);
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .hint-chip:hover {
-  border-color: var(--line-full);
-  color: var(--ink);
-  background: rgba(128, 128, 128, 0.12);
+  border-color: var(--hover-accent);
+  color: var(--hover-accent);
+  background: color-mix(in srgb, var(--hover-accent) 12%, transparent);
 }
 
 .cli-output {
@@ -565,7 +622,7 @@ h3 {
 }
 
 .cluster-filter-btn:hover {
-  color: var(--ink);
+  color: var(--ui-accent);
   text-decoration: underline;
 }
 
@@ -585,7 +642,7 @@ h3 {
   background: var(--surface);
   padding: 8px 10px;
   text-align: left;
-  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .node-pill.root-node {
@@ -597,17 +654,34 @@ h3 {
   background: var(--surface-elevated);
 }
 
-.node-pill:hover,
 .node-pill.is-highlighted {
-  border-color: var(--line-full);
-  background: var(--invert-bg);
-  color: var(--invert-ink);
+  border-color: var(--hover-accent);
+  background: color-mix(in srgb, var(--hover-accent) 16%, var(--surface));
+  color: var(--ink);
+}
+
+.node-pill.is-highlighted .node-name {
+  color: var(--hover-accent);
+}
+
+.node-pill:hover,
+.node-pill:focus-visible {
+  border-color: var(--hover-accent);
+  background: var(--hover-accent);
+  color: var(--hover-ink);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--hover-accent) 28%, transparent);
+  outline: none;
+}
+
+.node-pill:hover .node-name,
+.node-pill:focus-visible .node-name {
+  color: var(--hover-ink);
 }
 
 .node-pill:hover .node-role,
-.node-pill.is-highlighted .node-role {
-  color: var(--invert-ink);
-  opacity: 0.82;
+.node-pill:focus-visible .node-role {
+  color: var(--hover-ink);
+  opacity: 0.85;
 }
 
 .node-name {
@@ -655,13 +729,14 @@ h3 {
   font-family: var(--mono);
   font-size: 0.72rem;
   color: var(--ink-dim);
-  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
 .tab-btn:hover,
 .lang-chip:hover {
-  border-color: var(--line-strong);
-  color: var(--ink);
+  border-color: var(--ui-accent);
+  color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 10%, var(--surface-code));
 }
 
 .tab-btn.is-active,
@@ -670,6 +745,13 @@ h3 {
   color: var(--invert-ink);
   border-color: var(--line-full);
   font-weight: 700;
+}
+
+.tab-btn.is-active:hover,
+.lang-chip.is-active:hover {
+  background: var(--ui-accent);
+  color: var(--ui-accent-ink);
+  border-color: var(--ui-accent);
 }
 
 .filter-controls {
@@ -729,14 +811,77 @@ h3 {
   border-radius: var(--radius);
   background: var(--surface-code);
   padding: 15px;
-  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  transition: border-color 0.22s ease, transform 0.2s ease, background 0.22s ease, box-shadow 0.22s ease;
   cursor: pointer;
 }
 
-.project-card:hover {
-  border-color: var(--line-full);
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: var(--hover-accent);
   transform: translateY(-2px);
-  background: var(--surface-elevated);
+  background: color-mix(in srgb, var(--hover-accent) 8%, var(--surface-elevated));
+  box-shadow: 0 0 0 1px var(--hover-accent), 0 12px 28px color-mix(in srgb, var(--hover-accent) 18%, transparent);
+  outline: none;
+}
+
+.project-card .card-title,
+.project-card .badge,
+.project-card .card-preview,
+.project-card .card-link,
+.project-card .card-actions span {
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover .card-title,
+.project-card:focus-visible .card-title {
+  color: var(--hover-accent);
+}
+
+.project-card:hover .badge.solid,
+.project-card:focus-visible .badge.solid {
+  background: var(--hover-accent);
+  color: var(--hover-ink);
+  border-color: var(--hover-accent);
+}
+
+.project-card:hover .badge:not(.solid),
+.project-card:focus-visible .badge:not(.solid) {
+  border-color: color-mix(in srgb, var(--hover-accent) 65%, var(--line));
+  color: var(--hover-accent);
+}
+
+.project-card:hover .card-preview,
+.project-card:focus-visible .card-preview {
+  border-color: color-mix(in srgb, var(--hover-accent) 48%, var(--line));
+  color: var(--ink);
+}
+
+.project-card:hover .card-actions span,
+.project-card:hover .card-link,
+.project-card:focus-visible .card-actions span,
+.project-card:focus-visible .card-link {
+  color: var(--hover-accent);
+  border-bottom-color: var(--hover-accent);
+}
+
+.project-card:hover .tok-kw,
+.project-card:focus-visible .tok-kw {
+  color: var(--hover-accent);
+}
+
+.project-card:hover .tok-str,
+.project-card:focus-visible .tok-str {
+  color: var(--tok-str-hover);
+}
+
+.project-card:hover .tok-num,
+.project-card:focus-visible .tok-num {
+  color: var(--tok-num-hover);
+}
+
+.project-card:hover .tok-cm,
+.project-card:focus-visible .tok-cm {
+  color: var(--tok-cm-hover);
 }
 
 .card-head {
@@ -877,11 +1022,29 @@ h3 {
 }
 
 .mono-table tbody tr {
-  transition: background 0.12s ease;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 
 .mono-table tbody tr:hover {
-  background: rgba(128, 128, 128, 0.1);
+  background: color-mix(in srgb, var(--hover-accent) 12%, transparent);
+}
+
+.mono-table tbody tr:hover strong,
+.mono-table tbody tr:hover .card-link {
+  color: var(--hover-accent);
+  border-bottom-color: var(--hover-accent);
+}
+
+.mono-table tbody tr:hover .status-pill.is-playable {
+  background: var(--hover-accent);
+  border-color: var(--hover-accent);
+  color: var(--hover-ink);
+}
+
+.mono-table tbody tr:hover .status-pill.is-progress {
+  border-color: var(--hover-accent);
+  color: var(--hover-accent);
+  background: color-mix(in srgb, var(--hover-accent) 14%, transparent);
 }
 
 .mono-table tbody tr.is-clickable {
@@ -946,6 +1109,18 @@ h3 {
   font-family: var(--mono);
   font-size: 0.7rem;
   color: var(--ink-dim);
+  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+}
+
+.roadmap-chip:hover {
+  border-color: #f59e0b;
+  color: #f59e0b;
+  background: color-mix(in srgb, #f59e0b 12%, transparent);
+}
+
+[data-polarity="light"] .roadmap-chip:hover {
+  border-color: #b45309;
+  color: #b45309;
 }
 
 .empty-state {
@@ -1086,6 +1261,14 @@ h3 {
   font-size: 0.78rem;
   line-height: 1.5;
   overflow-x: auto;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tok-kw,
+.tok-cm,
+.tok-str,
+.tok-num {
+  transition: color 0.2s ease;
 }
 
 .tok-kw {
@@ -1101,6 +1284,46 @@ h3 {
 .tok-str,
 .tok-num {
   color: var(--ink-dim);
+}
+
+.code-block:hover {
+  border-color: var(--hover-accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--hover-accent) 16%, transparent);
+}
+
+.code-block:hover .tok-kw {
+  color: var(--hover-accent);
+}
+
+.code-block:hover .tok-str {
+  color: var(--tok-str-hover);
+}
+
+.code-block:hover .tok-num {
+  color: var(--tok-num-hover);
+}
+
+.code-block:hover .tok-cm {
+  color: var(--tok-cm-hover);
+}
+
+.inspector-head,
+.inspector-meta .badge,
+.inspector-title {
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.inspector-head:hover {
+  border-bottom-color: var(--hover-accent);
+}
+
+.inspector-head:hover h2 {
+  color: var(--hover-accent);
+}
+
+.inspector-meta .badge:hover {
+  border-color: var(--hover-accent);
+  color: var(--hover-accent);
 }
 
 .related-row {
