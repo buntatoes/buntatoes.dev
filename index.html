@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-polarity="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>buntatoes.dev — Projects &amp; Systems Index</title>
+  <meta name="description" content="Interactive black-and-white cascading code portfolio for Buntos's GitHub repositories: H programming language, graphics libraries, desktop tools, and the Pisco compatibility stack.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://buntatoes.dev/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="buntatoes.dev">
+  <meta property="og:url" content="https://buntatoes.dev/">
+  <meta property="og:title" content="buntatoes.dev — Projects &amp; Systems Index">
+  <meta property="og:description" content="Interactive monochrome catalog of all public GitHub repositories by Buntos, including H and the Pisco compatibility stack.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var pol = localStorage.getItem("buntatoes_polarity");
+        if (pol === "light" || pol === "dark") {
+          document.documentElement.setAttribute("data-polarity", pol);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="code-cascade" aria-hidden="true"></canvas>
+  <div class="scan-vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="#top" class="brand-link" aria-label="buntatoes.dev home">
+          <span class="brand-box">B_</span>
+          <span class="brand-text">BUNTATOES.DEV</span>
+        </a>
+        <span class="sync-pill" id="sync-status" title="GitHub API sync state">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="sync-label">SNAPSHOT // 26 REPOS</span>
+        </span>
+        <span class="cascade-readout" id="cursor-readout" aria-live="off">X:000 Y:000 // IDLE</span>
+      </div>
+
+      <div class="controls-group" role="toolbar" aria-label="Cascading code controls">
+        <div class="seg-control" aria-label="Rain density">
+          <span class="seg-label">CASCADE</span>
+          <button type="button" class="seg-btn" data-rain="calm">CALM</button>
+          <button type="button" class="seg-btn is-active" data-rain="stream">STREAM</button>
+          <button type="button" class="seg-btn" data-rain="storm">STORM</button>
+          <button type="button" class="seg-btn" data-rain="pause">PAUSE</button>
+        </div>
+
+        <div class="seg-control" aria-label="Pointer field mode">
+          <span class="seg-label">FIELD</span>
+          <button type="button" class="seg-btn is-active" data-field="illuminate">ILLUMINATE</button>
+          <button type="button" class="seg-btn" data-field="repel">REPEL</button>
+          <button type="button" class="seg-btn" data-field="trace">TRACE</button>
+        </div>
+
+        <button type="button" class="action-btn" id="polarity-toggle" title="Invert black and white polarity">
+          <span id="polarity-label">B/W</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero surface-panel">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <p class="eyebrow">GITHUB.COM/BUNTATOES // SYSTEMS INDEX</p>
+          <h1>Buntos<span class="cursor-block" aria-hidden="true">_</span></h1>
+          <p class="hero-desc">
+            Systems tools, the <strong>H</strong> programming language, native Linux graphics libraries, and the clean-room <strong>Pisco</strong> Windows compatibility stack. Move across the canvas to illuminate or bend the live code stream, click anywhere to pulse, or inspect any repository below.
+          </p>
+        </div>
+
+        <div class="hero-meta">
+          <div class="stat-grid">
+            <div class="stat-cell">
+              <span class="stat-val" id="stat-original">22</span>
+              <span class="stat-key">ORIGINAL REPOS</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-val" id="stat-forks">4</span>
+              <span class="stat-key">UPSTREAM FORKS</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-val" id="stat-games">8</span>
+              <span class="stat-key">TRACKED TITLES</span>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-val" id="stat-stream">ALL</span>
+              <span class="stat-key">CASCADE SOURCE</span>
+            </div>
+          </div>
+          <div class="hero-links">
+            <a class="link-btn" href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">GITHUB PROFILE ↗</a>
+            <a class="link-btn" href="https://h-lang.dev" target="_blank" rel="noopener noreferrer">H-LANG.DEV ↗</a>
+            <a class="link-btn" href="#pisco-games">PISCO TRACKER ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cli-box" id="cli-box">
+        <form id="cli-form" class="cli-form" autocomplete="off">
+          <label for="cli-input" class="cli-prompt">buntatoes.dev:~$</label>
+          <input
+            id="cli-input"
+            type="text"
+            spellcheck="false"
+            placeholder="help, ls, filter pisco, open h-lang, games, rain storm, invert (press /)"
+            aria-label="Interactive command prompt"
+          >
+          <button type="submit" class="cli-run">RUN</button>
+        </form>
+        <div class="cli-hints">
+          <span class="hints-label">QUICK:</span>
+          <button type="button" class="hint-chip" data-cmd="open h-lang">open h-lang</button>
+          <button type="button" class="hint-chip" data-cmd="open pisco">open pisco</button>
+          <button type="button" class="hint-chip" data-cmd="filter h-core">filter h-core</button>
+          <button type="button" class="hint-chip" data-cmd="filter pisco-stack">filter pisco</button>
+          <button type="button" class="hint-chip" data-cmd="games">games</button>
+          <button type="button" class="hint-chip" data-cmd="tree">tree</button>
+          <button type="button" class="hint-chip" data-cmd="sync">sync</button>
+          <button type="button" class="hint-chip" data-cmd="help">help</button>
+        </div>
+        <pre id="cli-output" class="cli-output" hidden></pre>
+      </div>
+    </section>
+
+    <section class="topology surface-panel" id="stack-graph">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">ARCHITECTURE MAP</p>
+          <h2>Ecosystem Topology</h2>
+        </div>
+        <div class="section-actions">
+          <span class="muted-note" id="stream-focus-label">STREAM: ALL REPOSITORIES</span>
+          <button type="button" class="action-btn small" id="reset-stream-btn" hidden>RESET CASCADE</button>
+          <button type="button" class="action-btn small" id="toggle-topology-btn" aria-expanded="true">COLLAPSE</button>
+        </div>
+      </div>
+
+      <div class="topology-body" id="topology-body">
+        <div class="cluster-box">
+          <div class="cluster-head">
+            <span class="cluster-tag">01 // H LANGUAGE &amp; TOOLING</span>
+            <button type="button" class="cluster-filter-btn" data-cat="h-core">FILTER H STACK →</button>
+          </div>
+          <div class="cluster-tree">
+            <button type="button" class="node-pill root-node" data-repo="h-lang">
+              <span class="node-name">h-lang</span>
+              <span class="node-role">hlc + stdlib + gc</span>
+            </button>
+            <div class="branch-grid" aria-label="Projects built with H">
+              <button type="button" class="node-pill" data-repo="hlev"><span class="node-name">hlev</span><span class="node-role">epoll / IOCP</span></button>
+              <button type="button" class="node-pill" data-repo="hl-zip"><span class="node-name">hl-zip</span><span class="node-role">LZ77 + tANS</span></button>
+              <button type="button" class="node-pill" data-repo="hltensor"><span class="node-name">hltensor</span><span class="node-role">Q4_K / GEMM</span></button>
+              <button type="button" class="node-pill" data-repo="hl-zbench"><span class="node-name">hl-zbench</span><span class="node-role">zip &amp; tensor bench</span></button>
+              <button type="button" class="node-pill" data-repo="hlwin"><span class="node-name">hlwin</span><span class="node-role">Wayland / X11</span></button>
+              <button type="button" class="node-pill" data-repo="hlgraphics"><span class="node-name">hlgraphics</span><span class="node-role">2D SDF + Vk probe</span></button>
+              <button type="button" class="node-pill" data-repo="hlgui"><span class="node-name">hlgui</span><span class="node-role">immediate GUI</span></button>
+              <button type="button" class="node-pill" data-repo="hlshaders"><span class="node-name">hlshaders</span><span class="node-role">SPIR-V + cloth</span></button>
+              <button type="button" class="node-pill" data-repo="YTHC"><span class="node-name">YTHC</span><span class="node-role">music client</span></button>
+              <button type="button" class="node-pill" data-repo="cinderboot"><span class="node-name">cinderboot</span><span class="node-role">bootable USB</span></button>
+              <button type="button" class="node-pill" data-repo="hbench"><span class="node-name">hbench</span><span class="node-role">8-lang suite</span></button>
+              <button type="button" class="node-pill" data-repo="homebrew-tap"><span class="node-name">homebrew-tap</span><span class="node-role">Linux brew tap</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cluster-box">
+          <div class="cluster-head">
+            <span class="cluster-tag">02 // PISCO COMPATIBILITY STACK</span>
+            <button type="button" class="cluster-filter-btn" data-cat="pisco-stack">FILTER PISCO STACK →</button>
+          </div>
+          <div class="cluster-tree">
+            <button type="button" class="node-pill root-node" data-repo="pisco">
+              <span class="node-name">pisco</span>
+              <span class="node-role">Steam Play tool + pisco-regress</span>
+            </button>
+            <div class="branch-grid" aria-label="Pisco subsystems">
+              <button type="button" class="node-pill" data-repo="vodka"><span class="node-name">vodka</span><span class="node-role">Win64 / WoW64 NT</span></button>
+              <button type="button" class="node-pill" data-repo="bitters"><span class="node-name">bitters</span><span class="node-role">D3D8-12 -> Vk 1.4</span></button>
+              <button type="button" class="node-pill" data-repo="tonic"><span class="node-name">tonic</span><span class="node-role">TTS / ASR / SAPI 5</span></button>
+              <button type="button" class="node-pill" data-repo="coupe"><span class="node-name">coupe</span><span class="node-role">libgraphene-1.0</span></button>
+              <button type="button" class="node-pill" data-repo="tumbler"><span class="node-name">tumbler</span><span class="node-role">libdav1d AV1</span></button>
+              <button type="button" class="node-pill" data-repo="potato"><span class="node-name">potato</span><span class="node-role">OpenXR 1.1 bridge</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog surface-panel" id="projects">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">REPOSITORIES</p>
+          <h2>GitHub Projects <span class="count-tag" id="visible-count">(22)</span></h2>
+        </div>
+        <div class="section-actions">
+          <div class="seg-control" aria-label="Catalog view">
+            <button type="button" class="seg-btn is-active" data-view="grid">GRID</button>
+            <button type="button" class="seg-btn" data-view="index">INDEX</button>
+          </div>
+          <button type="button" class="action-btn small" id="sync-btn">SYNC GITHUB</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-row" id="category-filters" role="tablist" aria-label="Project categories"></div>
+
+        <div class="filter-controls">
+          <div class="lang-row" id="lang-filters" aria-label="Language filters">
+            <button type="button" class="lang-chip is-active" data-lang="all">ALL LANGS</button>
+            <button type="button" class="lang-chip" data-lang="H">H</button>
+            <button type="button" class="lang-chip" data-lang="Zig">ZIG</button>
+            <button type="button" class="lang-chip" data-lang="C">C / MULTI</button>
+            <button type="button" class="lang-chip" data-lang="Ruby">RUBY</button>
+          </div>
+
+          <div class="search-sort">
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Search repositories, APIs, tags..."
+              aria-label="Search repositories"
+            >
+            <select id="project-sort" aria-label="Sort repositories">
+              <option value="featured">SORT: ECOSYSTEM</option>
+              <option value="recent">SORT: RECENTLY PUSHED</option>
+              <option value="alpha">SORT: A - Z</option>
+              <option value="stars">SORT: STARS</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="projects-container" class="projects-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="tracker surface-panel" id="pisco-games">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">COMPATIBILITY MATRIX // PISCO</p>
+          <h2>Pisco Game Tracker</h2>
+        </div>
+        <div class="section-actions">
+          <a class="action-btn small" href="https://github.com/buntatoes/pisco/blob/Pisco_Stable/docs/SUPPORTED_GAMES.md" target="_blank" rel="noopener noreferrer">SUPPORTED_GAMES.MD ↗</a>
+          <a class="action-btn small" href="https://github.com/buntatoes/pisco/issues" target="_blank" rel="noopener noreferrer">REPORT TITLE ↗</a>
+        </div>
+      </div>
+
+      <p class="tracker-note">
+        Status for titles tested under <strong>Pisco</strong> (Vodka + Bitters + Tonic) on Linux <code>x86_64</code> (AMD RADV primary verification; NVIDIA and Intel paths experimental; online anti-cheat unsupported).
+      </p>
+
+      <div class="toolbar tracker-toolbar">
+        <div class="filter-row" id="game-status-filters">
+          <button type="button" class="tab-btn is-active" data-gstatus="all">ALL (8)</button>
+          <button type="button" class="tab-btn" data-gstatus="Playable">PLAYABLE (2)</button>
+          <button type="button" class="tab-btn" data-gstatus="In Progress">IN PROGRESS (6)</button>
+        </div>
+        <div class="search-sort">
+          <select id="game-api-filter" aria-label="Filter games by API">
+            <option value="all">API: ALL</option>
+            <option value="D3D11">API: D3D11</option>
+            <option value="D3D12">API: D3D12</option>
+            <option value="OpenGL">API: OpenGL</option>
+          </select>
+          <input id="game-search" type="search" placeholder="Filter by title or AppID..." aria-label="Filter tracked games">
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="mono-table" id="games-table">
+          <thead>
+            <tr>
+              <th>TITLE</th>
+              <th>APPID</th>
+              <th>ENGINE / API</th>
+              <th>STATUS</th>
+              <th>NOTES</th>
+            </tr>
+          </thead>
+          <tbody id="games-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="roadmap-box">
+        <span class="roadmap-label">QUEUED ROADMAP:</span>
+        <div id="roadmap-list" class="roadmap-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>BUNTATOES.DEV // MONOCHROME CODE INDEX</span>
+      <span>PRESS <kbd>/</kbd> FOR CLI · <kbd>SPACE</kbd> TO PAUSE CASCADE · CLICK CANVAS TO PULSE</span>
+      <span><a href="https://github.com/buntatoes" target="_blank" rel="noopener noreferrer">GITHUB.COM/BUNTATOES</a></span>
+    </div>
+  </footer>
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="inspector" class="inspector" role="dialog" aria-modal="true" aria-labelledby="inspector-title" hidden>
+    <div class="inspector-head">
+      <div>
+        <p class="eyebrow" id="inspector-eyebrow">REPOSITORY INSPECTOR</p>
+        <h2 id="inspector-title">project</h2>
+      </div>
+      <button type="button" class="action-btn small" id="inspector-close" aria-label="Close inspector">ESC // CLOSE</button>
+    </div>
+
+    <div class="inspector-body">
+      <div class="inspector-meta" id="inspector-meta"></div>
+      <p class="inspector-summary" id="inspector-summary"></p>
+
+      <div class="inspector-block">
+        <h3>ARCHITECTURE &amp; NOTES</h3>
+        <ul id="inspector-arch" class="arch-list"></ul>
+      </div>
+
+      <div class="inspector-block">
+        <div class="code-head">
+          <h3 id="inspector-code-path">SOURCE EXCERPT</h3>
+          <div class="code-actions">
+            <button type="button" class="action-btn small" id="cascade-file-btn">CASCADE THIS FILE</button>
+            <button type="button" class="action-btn small" id="copy-code-btn">COPY</button>
+          </div>
+        </div>
+        <pre class="code-block"><code id="inspector-code"></code></pre>
+      </div>
+
+      <div class="inspector-block" id="inspector-related-wrap">
+        <h3>CONNECTED REPOSITORIES</h3>
+        <div id="inspector-related" class="related-row"></div>
+      </div>
+    </div>
+
+    <div class="inspector-foot">
+      <a id="inspector-gh-link" class="link-btn" href="#" target="_blank" rel="noopener noreferrer">OPEN ON GITHUB ↗</a>
+      <a id="inspector-home-link" class="link-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>HOMEPAGE ↗</a>
+    </div>
+  </aside>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
