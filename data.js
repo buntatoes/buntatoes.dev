@@ -62,7 +62,7 @@ window.BUNTATOES_DATA = {
       architecture: [
         "Self-hosted compiler (hlc), 42-module stdlib, formatter (hlfmt), package manager (hlpkg), and LSP (hl-lsp) written in H and bootstrapped via C11 snapshots.",
         "Compiles ahead of time through LLVM-C (-O0..-O3) plus an optional C11 bootstrap subset backend (--backend c).",
-        "Supports per-function @[nogc] checking, collector-free --no-gc builds, --freestanding output, C/C++/V interop, and Linux/Windows cross-compilation."
+        "Supports per-function @[nogc] checking, collector-free --no-gc builds, --freestanding output, Simd[T, N] vectors, C/C++ bitfields, runtime Interface dispatch, C/C++/V interop, and Linux/Windows cross-compilation."
       ],
       related: ["hllibs", "hbench", "homebrew-tap", "cinderboot", "YTHC"],
       snippetPath: "compiler/lexer.hln",
@@ -413,10 +413,10 @@ import "src/elevate/elevate" as elevate`
       stars: 0,
       forksCount: 0,
       role: "Cross-Language Benchmark Suite",
-      summary: "15 single-threaded microbenchmarks comparing H against C, C3, Rust, D, V, Go, and C# on identical algorithms and outputs.",
+      summary: "20 cross-language microbenchmarks (15 single-threaded + 5 multi-threaded) and compile-time scaling comparing H against C, C3, Rust, D, V, Go, and C# on identical algorithms and outputs.",
       architecture: [
-        "Covers bit-packed sieve, N-body, dense matmul, Mandelbrot, quicksort, SHA-256, hashmap, binary trees, JSON parse, Dijkstra, FFT, raytrace, LZ77, BLAKE3, and Thompson NFA.",
-        "Validates exact RESULT= checksum parity across all eight languages before recording timings."
+        "Covers single-threaded sieve, N-body, matmul, Mandelbrot, quicksort, SHA-256, hashmap, binary trees, JSON parse, Dijkstra, FFT, raytrace, LZ77, BLAKE3, and Thompson NFA alongside 16-thread parallel Mandelbrot, matmul, raytrace, BLAKE3, and binary trees.",
+        "Includes a compile-time scaling harness (200 to 20,000 LOC) and validates exact RESULT= checksum parity across all tested compilers before recording timings."
       ],
       related: ["h-lang", "hllibs"],
       snippetPath: "benchmarks/01_sieve/bench.hln",
