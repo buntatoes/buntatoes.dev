@@ -26,14 +26,7 @@ window.BUNTATOES_DATA = {
     "coupe": ["#34d399", "#047857"],
     "tumbler": ["#818cf8", "#4338ca"],
     "potato": ["#facc15", "#a16207"],
-    "hltensor": ["#c084fc", "#7e22ce"],
-    "hlev": ["#fb923c", "#c2410c"],
-    "hl-zip": ["#22d3ee", "#0e7490"],
-    "hl-zbench": ["#60a5fa", "#1d4ed8"],
-    "hlwin": ["#38bdf8", "#0369a1"],
-    "hlgraphics": ["#a78bfa", "#6d28d9"],
-    "hlgui": ["#f472b6", "#be185d"],
-    "hlshaders": ["#4ade80", "#15803d"],
+    "hllibs": ["#22d3ee", "#0e7490"],
     "YTHC": ["#ff3b5c", "#c81e3d"],
     "cinderboot": ["#ff6b35", "#c2410c"],
     "hbench": ["#eab308", "#a16207"],
@@ -57,21 +50,21 @@ window.BUNTATOES_DATA = {
       language: "H",
       stack: ["H", "LLVM-C", "C11"],
       license: "Apache-2.0",
-      release: "v0.3.3",
+      release: "v0.3.4",
       homepage: "https://h-lang.dev",
       url: "https://github.com/buntatoes/h-lang",
-      pushedAt: "2026-12-09T02:05:24Z",
+      pushedAt: "2026-12-09T22:01:00Z",
       fork: false,
       stars: 0,
       forksCount: 0,
       role: "Compiler & Language",
       summary: "Hybrid compiled language with Ruby-inspired syntax, compile-time nil safety, an H-written mark-and-sweep GC, and zero-GC modes.",
       architecture: [
-        "Self-hosted compiler (hlc), stdlib, formatter (hlfmt), package manager (hlpkg), and LSP (hl-lsp) written in H and bootstrapped via C11 snapshots.",
+        "Self-hosted compiler (hlc), 42-module stdlib, formatter (hlfmt), package manager (hlpkg), and LSP (hl-lsp) written in H and bootstrapped via C11 snapshots.",
         "Compiles ahead of time through LLVM-C (-O0..-O3) plus an optional C11 bootstrap subset backend (--backend c).",
         "Supports per-function @[nogc] checking, collector-free --no-gc builds, --freestanding output, C/C++/V interop, and Linux/Windows cross-compilation."
       ],
-      related: ["hlev", "hl-zip", "hltensor", "hbench", "homebrew-tap"],
+      related: ["hllibs", "hbench", "homebrew-tap", "cinderboot", "YTHC"],
       snippetPath: "compiler/lexer.hln",
       snippet: `@[nogc]
 def is_upper(c: U8) -> Bool
@@ -173,7 +166,7 @@ pub fn usageLine(prog: []const u8) void {
         "Translates DXIL (SM 6.x), DXBC (SM 4.0-5.1), and DXSO (SM 1.1-3.0) directly to SPIR-V 1.6 without external LLVM or shader-compiler runtime dependencies.",
         "Uses dynamic rendering, synchronization2 barriers, timeline semaphores, persistent VkPipelineCache, ReBAR sub-allocation, and GameHooks overrides."
       ],
-      related: ["pisco", "vodka", "hlshaders"],
+      related: ["pisco", "vodka", "hllibs"],
       snippetPath: "src/d3d10/d3d10_core.hln",
       snippet: `@[repr(C)]
 struct D3d10BlendScalarDesc
@@ -236,7 +229,7 @@ end`
         "Exports graphene_* C ABI symbols and pkg-config metadata for gst-plugins-base across x86_64, i386, and aarch64.",
         "Compiled with hidden ELF visibility, linking only libc and libm with zero GC runtime dependency."
       ],
-      related: ["pisco", "tumbler", "hlgraphics"],
+      related: ["pisco", "tumbler", "hllibs"],
       snippetPath: "src/vec.hln",
       snippet: `@[repr(C)]
 @[align(16)]
@@ -315,247 +308,38 @@ end`
 };`
     },
     {
-      name: "hltensor",
+      name: "hllibs",
       category: "h-core",
       language: "H",
-      stack: ["H", "SIMD", "Quant"],
-      license: "MIT",
+      stack: ["H", "Apache-2.0", "16 Pkgs"],
+      license: "Apache-2.0",
       release: "",
-      homepage: "",
-      url: "https://github.com/buntatoes/hltensor",
-      pushedAt: "2026-12-09T02:23:47Z",
+      homepage: "https://h-lang.dev/hllib/",
+      url: "https://github.com/buntatoes/hllibs",
+      pushedAt: "2026-12-09T21:47:00Z",
       fork: false,
       stars: 0,
       forksCount: 0,
-      role: "Tensor Compression & Quant",
-      summary: "Tensor byte-plane compression, block quantization (Q8_0/Q4_0/Q8_K/Q4_K), packed GEMV/GEMM kernels, and streaming .safetensors I/O in H.",
+      role: "16-Package H Ecosystem",
+      summary: "Unified Apache-2.0 monorepo of 16 H libraries covering async I/O, compression, tensors, windowing, 2D/3D graphics, crypto, SQLite3, WebSockets, YAML, and linear algebra.",
       architecture: [
-        "Implements BF16/FP16/FP32 byte-plane splitting and HLT1 lossless BF16 packing with sparse zero-block bitmaps.",
-        "Provides QuantPool multi-threaded quantization, 4-row tiled GEMV, 4-token tiled GEMM, and RMSE/cosine error tracking.",
-        "Supports streaming inspection, CRC32-verified HLTS archiving, and bounded-memory safetensors evaluation."
+        "Graphics, windowing & math: hlwin (Wayland/X11), hlgraphics (2D SDF, FreeType, Vulkan), hlgui (immediate-mode GUI), hlshaders (SPIR-V PBR/ocean/cloth), hl_image (PNG/QOI/PPM), and hl_linalg (@[nogc] Vec/Mat4/Quat/Aabb).",
+        "Systems, networking & data: hlev (epoll/IOCP event loop + C11 ABI), hl_crypto (SHA-512, HMAC, HKDF, BLAKE3, ChaCha20-Poly1305), hl_ws (RFC 6455), hl_sqlite (dynamic libsqlite3), hl_yaml, hl_cli, and hl_datetime.",
+        "Compute & compression: hl_zip (parallel HLZ1 + tANS), hltensor (BF16/FP16 planes, Q8/Q4 GEMV/GEMM, safetensors, BPE), and hl_zbench (compression & tensor benchmarks). Pin full repo via hlpkg pin hllibs or any package via hlpkg pin <pkg>."
       ],
-      related: ["h-lang", "hl-zip", "hl-zbench"],
-      snippetPath: "src/quant.hln",
-      snippet: `const quant_block_size: Usize = 32
-const q8_block_bytes: Usize = 36
-const q4_block_bytes: Usize = 20
-const super_block_size: Usize = 256
-const q8k_block_bytes: Usize = 292
-const q4k_block_bytes: Usize = 144`
-    },
-    {
-      name: "hlev",
-      category: "h-core",
-      language: "H",
-      stack: ["H", "epoll", "IOCP"],
-      license: "BSD-3-Clause-Open-MPI",
-      release: "",
-      homepage: "",
-      url: "https://github.com/buntatoes/hlev",
-      pushedAt: "2026-12-09T01:56:46Z",
-      fork: false,
-      stars: 0,
-      forksCount: 0,
-      role: "Async Event Loop",
-      summary: "Cross-platform @[nogc] event loop and async I/O library for H with standalone C11 ABI exports.",
-      architecture: [
-        "Uses epoll + eventfd + CLOCK_MONOTONIC on Linux and IOCP + WSAPoll + QueryPerformanceCounter on Windows.",
-        "Exposes idiomatic H wrappers (EventLoop, Timer, AsyncHandle, PollHandle, TcpListener, TcpStream, UdpSocket) alongside @[export(\"hlev_*\")] C ABI entry points."
-      ],
-      related: ["h-lang", "libuv"],
-      snippetPath: "src/core.hln",
+      related: ["h-lang", "YTHC", "bitters", "hbench", "libuv"],
+      snippetPath: "hl_crypto/src/lib.hln",
       snippet: `@[nogc]
-def hdr_init(hdr: Ptr[HlevHandleHdr], lp: Ptr[HlevLoop], kind: I32, owned: Bool) -> Void
-  hdr.kind = kind
-  flags: U32 = 0
-  if owned
-    flags = types.hlev_flag_owned
-  end
-  hdr.flags = flags
-  hdr.loop_ptr = lp
-end`
-    },
-    {
-      name: "hl-zip",
-      category: "h-core",
-      language: "H",
-      stack: ["H", "LZ77", "tANS"],
-      license: "MIT",
-      release: "",
-      homepage: "",
-      url: "https://github.com/buntatoes/hl-zip",
-      pushedAt: "2026-12-08T09:35:04Z",
-      fork: false,
-      stars: 0,
-      forksCount: 0,
-      role: "Parallel Compression",
-      summary: "Lossless parallel compression library and hlz CLI in H using reversible filters, multi-level LZ77, and 4-way interleaved tANS.",
-      architecture: [
-        "Splits inputs into independent worker blocks (1 MiB at -1..-6, 2 MiB at -7..-9) with per-block CRC-32 checks inside an HLZ1 container.",
-        "Applies automatic or manual x86 E8/E9 BCJ, byte-wise delta1, and 4-byte stride delta4 pre-filters before LZ77 + 11-bit tANS coding."
-      ],
-      related: ["h-lang", "hl-zbench", "hltensor"],
-      snippetPath: "src/codec.hln",
-      snippet: `# Parallel block-framed .hlz container (HLZ1)
-#   [0..3]   : "HLZ1"
-#   [4]      : version = 1
-#   [5]      : flags (bit 0 = per-block CRC32)
-#   [8..11]  : block_size (U32 LE)
-#   [12..15] : num_blocks (U32 LE)
-#   [16..23] : orig_total_size (U64 LE)`
-    },
-    {
-      name: "hl-zbench",
-      category: "h-core",
-      language: "H",
-      stack: ["H", "Benchmarks"],
-      license: "CMU",
-      release: "",
-      homepage: "",
-      url: "https://github.com/buntatoes/hl-zbench",
-      pushedAt: "2026-12-08T18:32:30Z",
-      fork: false,
-      stars: 0,
-      forksCount: 0,
-      role: "Compression & Tensor Bench",
-      summary: "Benchmark library and CLI in H for hl-zip and hltensor with round-trip verification and external CLI comparisons.",
-      architecture: [
-        "Generates deterministic text, ELF, telemetry, and BF16/FP16/FP32 tensor corpora with memcmp round-trip checks.",
-        "Measures L3-cached and cold-DRAM quantization/matmul sweeps, thread scaling, .safetensors checks, and --vs runs against zstd, lz4, gzip, bzip2, and xz."
-      ],
-      related: ["hl-zip", "hltensor", "h-lang"],
-      snippetPath: "src/tensor_bench.hln",
-      snippet: `struct TensorCompStats
-  raw_len: Usize
-  comp_len: Usize
-  comp_ns: I64
-  dec_ns: I64
-  comp_iters: I32
-  dec_iters: I32
-end`
-    },
-    {
-      name: "hlwin",
-      category: "graphics-apps",
-      language: "H",
-      stack: ["H", "Wayland", "X11"],
-      license: "MIT",
-      release: "",
-      homepage: "",
-      url: "https://github.com/buntatoes/hlwin",
-      pushedAt: "2026-12-08T06:05:24Z",
-      fork: false,
-      stars: 0,
-      forksCount: 0,
-      role: "Windowing & Input",
-      summary: "Lightweight Linux windowing library in H speaking native binary Wayland over AF_UNIX alongside dynamic X11/XWayland.",
-      architecture: [
-        "Implements a @[nogc] Wayland wire client with double-buffered memfd wl_shm swapchains, xdg-shell, cursor shapes, fractional scale, and syncobj detection.",
-        "Falls back automatically to dynamic libX11.so.6 X11/XWayland under a unified Window interface."
-      ],
-      related: ["hlgraphics", "hlgui", "YTHC"],
-      snippetPath: "src/wayland.hln",
-      snippet: `const af_unix: I32 = 1
-const sock_stream: I32 = 1
-const sock_cloexec: I32 = 0x80000
-const sol_socket: I32 = 1
-const scm_rights: I32 = 1
-const msg_nosignal: I32 = 0x4000`
-    },
-    {
-      name: "hlgraphics",
-      category: "graphics-apps",
-      language: "H",
-      stack: ["H", "2D SDF", "Vulkan"],
-      license: "MIT",
-      release: "",
-      homepage: "",
-      url: "https://github.com/buntatoes/hlgraphics",
-      pushedAt: "2026-12-08T06:05:31Z",
-      fork: false,
-      stars: 0,
-      forksCount: 0,
-      role: "2D Canvas & GPU Probe",
-      summary: "ARGB8888 @[nogc] 2D SDF canvas, FreeType typography, and Vulkan hardware/WSI capability library written in H.",
-      architecture: [
-        "Renders clip-stacked gradients, SDF rounded rectangles, multi-layer shadows, and headless PPM exports without GC allocations.",
-        "Rasterizes glyphs dynamically via libfreetype.so.6 with an embedded 8x8 fallback font and probes libvulkan.so.1 vendor quirks."
-      ],
-      related: ["hlwin", "hlgui", "hlshaders"],
-      snippetPath: "src/canvas.hln",
-      snippet: `const max_clip_depth: Usize = 16
-
-struct Rect
-  x: I32
-  y: I32
-  w: I32
-  h: I32
-end`
-    },
-    {
-      name: "hlgui",
-      category: "graphics-apps",
-      language: "H",
-      stack: ["H", "GUI", "Wayland"],
-      license: "MIT",
-      release: "",
-      homepage: "",
-      url: "https://github.com/buntatoes/hlgui",
-      pushedAt: "2026-12-08T06:10:31Z",
-      fork: false,
-      stars: 0,
-      forksCount: 0,
-      role: "Immediate-Mode GUI",
-      summary: "Immediate-mode GUI prototype written from scratch in H on top of hlwin and hlgraphics.",
-      architecture: [
-        "Combines a low-level @[nogc] Wayland + wl_shm SDF framebuffer pipeline with an ergonomic high-level H widget layer.",
-        "Supports vstack/hstack layout frames, labels, buttons, checkboxes, sliders, progress bars, and text inputs."
-      ],
-      related: ["hlwin", "hlgraphics", "h-lang"],
-      snippetPath: "src/ui.hln",
-      snippet: `@[repr(U32)]
-enum LayoutDir
-  vertical = 0
-  horizontal = 1
+def blake3_hash(data: Slice[U8]) -> StaticArray[U8, 32]
+  blake3.hash(data)
 end
 
-class LayoutFrame
-  bounds: Rect
-  cursor_x: I32
-  cursor_y: I32
-  gap: I32
-end`
-    },
-    {
-      name: "hlshaders",
-      category: "graphics-apps",
-      language: "H",
-      stack: ["H", "SPIR-V", "Physics"],
-      license: "BSL-1.0",
-      release: "",
-      homepage: "",
-      url: "https://github.com/buntatoes/hlshaders",
-      pushedAt: "2026-12-08T14:40:13Z",
-      fork: false,
-      stars: 0,
-      forksCount: 0,
-      role: "SPIR-V Shaders & Physics",
-      summary: "Validated SPIR-V 1.0 shader packs, PBR material presets, Gerstner ocean geometry, and @[nogc] Verlet cloth physics in H.",
-      architecture: [
-        "Ships spirv-val-verified shaders for Cook-Torrance GGX PBR + IBL, raymarched SDF metaballs, and 4-octave Gerstner ocean waves.",
-        "Generates 48x48 3D ocean vertex grids and simulates 3D Verlet spring-mass cloth in @[nogc] H."
-      ],
-      related: ["hlgraphics", "bitters", "h-lang"],
-      snippetPath: "src/ocean.hln",
-      snippet: `@[nogc]
-def ocean_put_v(buf: Ptr[F32], idx: U32, x: F32, y: F32, z: F32, r: F32, g: F32, b: F32) -> Void
-  o = (idx.to_usize) * 9
-  buf[o] = x
-  buf[o + 1] = y
-  buf[o + 2] = z
-  buf[o + 3] = 0.0.to_f32
-  buf[o + 4] = 1.0.to_f32
-  buf[o + 5] = 0.0.to_f32
+def seal(key: Slice[U8], nonce: Slice[U8], plaintext: Slice[U8], aad: Slice[U8]) -> Result[Array[U8], String]
+  aead.seal(key, nonce, plaintext, aad)
+end
+
+def open(key: Slice[U8], nonce: Slice[U8], ciphertext_and_tag: Slice[U8], aad: Slice[U8]) -> Result[Array[U8], String]
+  aead.open(key, nonce, ciphertext_and_tag, aad)
 end`
     },
     {
@@ -577,7 +361,7 @@ end`
         "Integrates mpv over JSON IPC, yt-dlp stream resolution, D-Bus MPRIS2 media keys, and PipeWire/PulseAudio monitor capture.",
         "Decodes JPEG/PNG/WebP artwork, renders FreeType text (with 8x8 fallback), and supports OAuth2 device-code sign-in."
       ],
-      related: ["hlwin", "hlgraphics", "h-lang"],
+      related: ["hllibs", "h-lang"],
       snippetPath: "src/main.hln",
       snippet: `def main() -> I32
   args = env.args()
@@ -634,7 +418,7 @@ import "src/elevate/elevate" as elevate`
         "Covers bit-packed sieve, N-body, dense matmul, Mandelbrot, quicksort, SHA-256, hashmap, binary trees, JSON parse, Dijkstra, FFT, raytrace, LZ77, BLAKE3, and Thompson NFA.",
         "Validates exact RESULT= checksum parity across all eight languages before recording timings."
       ],
-      related: ["h-lang", "hl-zbench"],
+      related: ["h-lang", "hllibs"],
       snippetPath: "benchmarks/01_sieve/bench.hln",
       snippet: `@[nogc]
 def run_sieve(limit: Usize) -> SieveResult
@@ -746,11 +530,11 @@ end`
       stars: 0,
       forksCount: 0,
       role: "Upstream Fork",
-      summary: "Fork of libuv (cross-platform asynchronous I/O) used for reference alongside hlev.",
+      summary: "Fork of libuv (cross-platform asynchronous I/O) used for reference alongside hlev in hllibs.",
       architecture: [
         "Upstream C event loop library mirrored on GitHub."
       ],
-      related: ["hlev"],
+      related: ["hllibs"],
       snippetPath: "upstream",
       snippet: `/* Forked reference repository: https://github.com/buntatoes/libuv */`
     },
@@ -908,7 +692,7 @@ end`
     "HLZ1", "Q4_K", "SPIR-V 1.6", "Vulkan 1.4", "wl_shm", "xdg_wm_base",
     "DXGI", "d3d11.dll", "sapi.dll", "libdav1d", "libgraphene-1.0", "OpenXR 1.1",
     "CS=0x23", "0x1002", "0x10DE", "0x8086", "epoll", "IOCP", "tANS",
-    "OBU", "UDF 1.02", "hlc -O3", "hlpkg", "pisco-regress", "CorePolicy",
+    "OBU", "UDF 1.02", "hlc -O3", "hlpkg", "hllibs", "BLAKE3", "ChaCha20", "pisco-regress", "CorePolicy",
     "GameHooks", "BF16", "Q8_K", "0xdeadbeef", "bitcast", "comptime",
     "@[repr(C)]", "@[align(16)]", "end", "pub fn", "pub const", "std.mem"
   ]
