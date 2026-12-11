@@ -27,6 +27,9 @@ window.BUNTATOES_DATA = {
     "tumbler": ["#818cf8", "#4338ca"],
     "potato": ["#facc15", "#a16207"],
     "hllibs": ["#22d3ee", "#0e7490"],
+    "hlinfer": ["#f97316", "#c2410c"],
+    "hlsand": ["#fb923c", "#ea580c"],
+    "anvil-browser": ["#fb7185", "#e11d48"],
     "YTHC": ["#ff3b5c", "#c81e3d"],
     "cinderboot": ["#ff6b35", "#c2410c"],
     "hbench": ["#eab308", "#a16207"],
@@ -50,10 +53,10 @@ window.BUNTATOES_DATA = {
       language: "H",
       stack: ["H", "LLVM-C", "C11"],
       license: "Apache-2.0",
-      release: "v0.3.4",
+      release: "v0.4.0",
       homepage: "https://h-lang.dev",
       url: "https://github.com/buntatoes/h-lang",
-      pushedAt: "2026-12-09T22:01:00Z",
+      pushedAt: "2026-12-11T00:05:56Z",
       fork: false,
       stars: 0,
       forksCount: 0,
@@ -62,9 +65,9 @@ window.BUNTATOES_DATA = {
       architecture: [
         "Self-hosted compiler (hlc), 42-module stdlib, formatter (hlfmt), package manager (hlpkg), and LSP (hl-lsp) written in H and bootstrapped via C11 snapshots.",
         "Compiles ahead of time through LLVM-C (-O0..-O3) plus an optional C11 bootstrap subset backend (--backend c).",
-        "Supports per-function @[nogc] checking, collector-free --no-gc builds, --freestanding output, Simd[T, N] vectors, C/C++ bitfields, runtime Interface dispatch, C/C++/V interop, and Linux/Windows cross-compilation."
+        "Supports per-function @[nogc] checking, collector-free --no-gc builds, --freestanding output, lexical arena lifetimes, Simd[T, N] vectors, C/C++ bitfields, runtime Interface dispatch, C/C++/V interop, and Linux/Windows cross-compilation."
       ],
-      related: ["hllibs", "hbench", "homebrew-tap", "cinderboot", "YTHC"],
+      related: ["hllibs", "hlinfer", "hlsand", "hbench", "homebrew-tap", "cinderboot", "YTHC"],
       snippetPath: "compiler/lexer.hln",
       snippet: `@[nogc]
 def is_upper(c: U8) -> Bool
@@ -84,18 +87,18 @@ end`
     {
       name: "vodka",
       category: "pisco-stack",
-      language: "H / Zig",
-      stack: ["H", "Zig", "Asm"],
+      language: "H / Asm",
+      stack: ["H", "Asm", "Vulkan 1.4"],
       license: "BSD-3-Clause",
       release: "",
       homepage: "",
       url: "https://github.com/buntatoes/vodka",
-      pushedAt: "2026-12-09T17:28:16Z",
+      pushedAt: "2026-12-10T21:57:30Z",
       fork: false,
       stars: 0,
       forksCount: 0,
       role: "Windows Compatibility Runtime",
-      summary: "Standalone Windows compatibility runtime built from scratch for Linux and Pisco with PE64/WoW64 loading and Vulkan WSI.",
+      summary: "Standalone Windows compatibility runtime built from scratch in H and inline assembly for Linux and Pisco with PE64/WoW64 loading and Vulkan WSI.",
       architecture: [
         "Includes freestanding ELF preloaders, the vodkaserver NT daemon, prefix bootstrapper, PE64 and hardware CS=0x23 PE32 (WoW64) loader, and SEH/VEH recovery.",
         "Provides X11/XWayland and opt-in native Wayland backends, Vulkan 1.4 WSI vendor quirks, PipeWire/ALSA WASAPI audio, evdev rumble, and WinSock2.",
@@ -123,7 +126,7 @@ const vk_driver_intel_open_source_mesa: U32 = 6`
       release: "",
       homepage: "https://buntatoes.dev/#pisco-games",
       url: "https://github.com/buntatoes/pisco",
-      pushedAt: "2026-12-09T17:19:02Z",
+      pushedAt: "2026-12-10T15:08:24Z",
       fork: false,
       stars: 0,
       forksCount: 0,
@@ -155,7 +158,7 @@ pub fn usageLine(prog: []const u8) void {
       release: "",
       homepage: "",
       url: "https://github.com/buntatoes/bitters",
-      pushedAt: "2026-12-08T14:43:27Z",
+      pushedAt: "2026-12-10T15:10:04Z",
       fork: false,
       stars: 0,
       forksCount: 0,
@@ -311,23 +314,23 @@ end`
       name: "hllibs",
       category: "h-core",
       language: "H",
-      stack: ["H", "Apache-2.0", "16 Pkgs"],
+      stack: ["H", "Apache-2.0", "28 Pkgs"],
       license: "Apache-2.0",
-      release: "",
-      homepage: "https://h-lang.dev/hllib/",
+      release: "v0.4.0",
+      homepage: "https://github.com/buntatoes/hllibs/wiki",
       url: "https://github.com/buntatoes/hllibs",
-      pushedAt: "2026-12-09T21:47:00Z",
+      pushedAt: "2026-12-11T18:05:53Z",
       fork: false,
       stars: 0,
       forksCount: 0,
-      role: "16-Package H Ecosystem",
-      summary: "Unified Apache-2.0 monorepo of 16 H libraries covering async I/O, compression, tensors, windowing, 2D/3D graphics, crypto, SQLite3, WebSockets, YAML, and linear algebra.",
+      role: "28-Package H Library Collection",
+      summary: "Unified Apache-2.0 monorepo of 28 H libraries covering async I/O, windowing, 2D/3D graphics, GUI, TUI, audio, physics, ECS, glTF 2.0, HTTP web, Redis, crypto, SQLite3, compression, and tensors.",
       architecture: [
-        "Graphics, windowing & math: hlwin (Wayland/X11), hlgraphics (2D SDF, FreeType, Vulkan), hlgui (immediate-mode GUI), hlshaders (SPIR-V PBR/ocean/cloth), hl_image (PNG/QOI/PPM), and hl_linalg (@[nogc] Vec/Mat4/Quat/Aabb).",
-        "Systems, networking & data: hlev (epoll/IOCP event loop + C11 ABI), hl_crypto (SHA-512, HMAC, HKDF, BLAKE3, ChaCha20-Poly1305), hl_ws (RFC 6455), hl_sqlite (dynamic libsqlite3), hl_yaml, hl_cli, and hl_datetime.",
-        "Compute & compression: hl_zip (parallel HLZ1 + tANS), hltensor (BF16/FP16 planes, Q8/Q4 GEMV/GEMM, safetensors, BPE), and hl_zbench (compression & tensor benchmarks). Pin full repo via hlpkg pin hllibs or any package via hlpkg pin <pkg>."
+        "Graphics, UI, audio & simulation: hlwin (Wayland/X11/Win32), hlgraphics (2D SDF, FreeType, CPU/Vulkan 3D), hlgui, hlshaders (SPIR-V), hl_image (PNG/JPEG/QOI/TGA/BMP/PPM), hl_gltf (glTF 2.0/GLB), hl_tui, hl_linalg, hl_audio, hl_ecs, hl_gamepad, and hl_physics.",
+        "Networking, storage & formats: hlev (epoll/IOCP + C11 ABI), hl_web (HTTP/1.1 router/SSE), hl_redis (RESP2/RESP3), hl_ws (RFC 6455), hl_sqlite, hl_crypto (SHA-384/512, SHA-3, Argon2id, BLAKE3, ChaCha20/AES-GCM, X25519, Ed25519), hl_pool, hl_yaml, hl_xml, hl_markdown, hl_wire (MsgPack/CBOR/Protobuf), hl_cli, and hl_datetime.",
+        "Compute & compression: hl_zip (parallel HLZ1, LZ4, Zstandard), hltensor (BF16/FP16 planes, Q8/Q4 GEMV/GEMM, safetensors, BPE), and hl_zbench. Each package includes a README, man(3) page, tests, and full guides in the GitHub Wiki."
       ],
-      related: ["h-lang", "YTHC", "bitters", "hbench", "libuv"],
+      related: ["h-lang", "hlinfer", "hlsand", "YTHC", "bitters", "hbench", "libuv"],
       snippetPath: "hl_crypto/src/lib.hln",
       snippet: `@[nogc]
 def blake3_hash(data: Slice[U8]) -> StaticArray[U8, 32]
@@ -341,6 +344,93 @@ end
 def open(key: Slice[U8], nonce: Slice[U8], ciphertext_and_tag: Slice[U8], aad: Slice[U8]) -> Result[Array[U8], String]
   aead.open(key, nonce, ciphertext_and_tag, aad)
 end`
+    },
+    {
+      name: "hlinfer",
+      category: "graphics-apps",
+      language: "H",
+      stack: ["H", "hltensor", "LLM"],
+      license: "MIT",
+      release: "v0.1.0",
+      homepage: "",
+      url: "https://github.com/buntatoes/hlinfer",
+      pushedAt: "2026-12-11T17:45:16Z",
+      fork: false,
+      stars: 0,
+      forksCount: 0,
+      role: "Local LLM Runner",
+      summary: "Standalone local LLM runner and Hugging Face safetensors inference engine written in H on top of hltensor (Linux x86_64).",
+      architecture: [
+        "Pulls .safetensors checkpoints from Hugging Face and quantizes weights to Q4_K, Q8_K, Q4_0, Q8_0, or FP32 on CPU without Python, PyTorch, CUDA, or C++.",
+        "Provides an interactive terminal chat UI, one-shot CLI generation, local model cache management, and a built-in GQA microbenchmark."
+      ],
+      related: ["hllibs", "h-lang"],
+      snippetPath: "src/hlinfer.hln",
+      snippet: `import "hltensor" as hlt
+import "hltensor/model" as hlm
+import "hltensor/quant" as hlq
+import "hltensor/safetensors" as hls
+import "hltensor/tokenizer" as hltok
+
+const version: String = "0.1.0"
+const quant_f32: I32 = hlt.gemv_mode_f32
+const quant_q8: I32 = hlt.gemv_mode_q8`
+    },
+    {
+      name: "hlsand",
+      category: "graphics-apps",
+      language: "H",
+      stack: ["H", "Wayland", "X11"],
+      license: "BSD-3-Clause",
+      release: "v0.1.0",
+      homepage: "",
+      url: "https://github.com/buntatoes/hlsand",
+      pushedAt: "2026-12-11T04:59:42Z",
+      fork: false,
+      stars: 0,
+      forksCount: 0,
+      role: "Falling-Sand Sandbox",
+      summary: "Multi-threaded 2M-pixel falling-sand and thermodynamics sandbox written in H using hlwin and hlgraphics (Linux x86_64).",
+      architecture: [
+        "Steps a default 1920x1080 cellular grid across a 4-phase checkerboard 32x32 chunk worker pool with @[nogc] simulation and scanline rendering loops.",
+        "Supports Wayland wl_shm and X11/XWayland windowing, 1x-12x camera zoom/pan, tornado/vortex/black-hole/repulsor forces, procedural worlds, and headless benchmarking."
+      ],
+      related: ["hllibs", "h-lang"],
+      snippetPath: "src/hlsand.hln",
+      snippet: `const version: String = "0.1.0"
+const chunk_sz: I32 = 32
+const border_guard: I32 = 6
+
+const mat_empty: U8 = 0
+const mat_sand: U8 = 1
+const mat_water: U8 = 2
+const mat_oil: U8 = 3
+const mat_fire: U8 = 4`
+    },
+    {
+      name: "anvil-browser",
+      category: "graphics-apps",
+      language: "Rust / Go / C++",
+      stack: ["Rust", "Go", "C++20", "TS"],
+      license: "Apache-2.0",
+      release: "v.28",
+      homepage: "",
+      url: "https://github.com/buntatoes/anvil-browser",
+      pushedAt: "2026-11-29T09:26:48Z",
+      fork: false,
+      stars: 0,
+      forksCount: 0,
+      role: "Desktop Web Browser",
+      summary: "Experimental desktop web browser for Windows and Linux built in Rust, Go, C++20, and TypeScript with custom engines.",
+      architecture: [
+        "Runs its own Forge (HTML and layout), Prism (CSS), and Cinder (JavaScript and WebAssembly) engines alongside adblock-rust.",
+        "Isolates web tabs in sandboxed renderer worker processes with CPU, OpenGL, and Direct3D 11 compositor paths."
+      ],
+      related: [],
+      snippetPath: "crates/anvil-browser/src/main.rs",
+      snippet: `fn main() -> ExitCode {
+    // Quit immediately if mandatory OS sandbox limits cannot be set.
+    let _mandatory_sandbox = enforce_mandatory_sandbox_or_abort();`
     },
     {
       name: "YTHC",
@@ -408,7 +498,7 @@ import "src/elevate/elevate" as elevate`
       release: "",
       homepage: "",
       url: "https://github.com/buntatoes/hbench",
-      pushedAt: "2026-12-08T18:32:27Z",
+      pushedAt: "2026-12-10T17:12:29Z",
       fork: false,
       stars: 0,
       forksCount: 0,
